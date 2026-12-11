@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Left to the Reader (Math) | Rafid Bin Azad</title>
+  <meta name="description" content="Personal website of Rafid Bin Azad.">
+  <meta property="og:title" content="Left to the Reader (Math) | Rafid Bin Azad">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <div class="id">
+      <div class="monogram" aria-hidden="true">RA</div>
+      <div>
+        <h1 class="name"><a href="./">Rafid Bin Azad</a></h1>
+      </div>
+    </div>
+  </header>
+  <nav class="wrap" aria-label="Main">
+    <ul class="nav">
+      <li><a href="./">About</a></li>
+      <li><a href="left-to-the-reader.html" class="active">Left to the Reader (Math)</a></li>
+      <li><a href="left-to-the-reader-physics.html">Left to the Reader (Physics)</a></li>
+      <li><a href="old-problems.html">Old Problems</a></li>
+      <li><a href="old-notes.html">Old Notes</a></li>
+      <li><a href="youtube-videos.html">YouTube Videos</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <h1>Left to the Reader (Math)</h1>
+    <p class="lede">Proofs from the books I have studied, completed by me.</p>
+
+    <p>Books often leave out steps of a proof, give only a sketch, or leave a proof as an exercise. They
+    sometimes also contain grave mistakes. Here I have collected a few such proofs that I have completed,
+    together with my corrections. Most are complete; some are attempts, and in those the notes state where the
+    argument fails. Each entry has a short overview, my typeset notes, and the book
+    pages with my annotations.</p>
+
+    <div class="legend-row">
+      <div class="legend">
+        <span><span class="chip complete">Complete</span> completed proof</span>
+        <span><span class="chip partial">Attempt</span> attempted proof</span>
+      </div>
+      <button type="button" class="btn toggle-all" data-toggle-all>Expand all</button>
+    </div>
+
+    <details class="note" id="invariant-sets-and-ftoc">
+      <summary>
+        <span class="t">Invariant Sets and the Fundamental Theorem of Calculus</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, Supplement 4.1B, Thm. 4.1.28 &middot; Rudin, <i>Real and Complex Analysis</i>, Ch. 7</span>
+        <span class="field">Field: Dynamical systems and measure theory</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#invariant-sets-and-ftoc">rafid25git.github.io/left-to-the-reader.html#invariant-sets-and-ftoc</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#invariant-sets-and-ftoc">Copy link</button>
+        </div>
+        <p>Theorem 4.1.28 of Abraham, Marsden and Ratiu, a criterion going back to Nagumo, says when a
+        relatively closed set \(G\) is forward-invariant under the flow of a locally Lipschitz vector
+        field \(X\) on a Banach space: exactly when
+        $$\lim_{h\downarrow 0}\frac{d\big(x+hX(x),\,G\big)}{h}=0 \quad\text{locally uniformly on } G.$$
+        The book proves it only for \(E=\mathbb{R}^n\) and passes quickly over its final step. I worked
+        through the proof line by line and filled in both gaps.</p>
+
+        <p><b>The Banach-space case.</b> The proof uses a point of \(G\) nearest to \(F_t(x)\), which
+        exists in \(\mathbb{R}^n\) by compactness but may not exist in infinite dimensions. I replace it
+        with an almost-nearest point \(y_h\) chosen for each step size, and make every estimate uniform
+        over a neighbourhood, using the exponential Lipschitz bound on the flow and the integral form of
+        an integral curve. This is exactly where the hypothesis has to be locally uniform rather than
+        pointwise.</p>
+
+        <p><b>From the Dini bound to Gronwall.</b> With \(\varphi(t)=d(F_t(x),G)\), the book goes from
+        \(\limsup_{h\downarrow 0}\,\big(\varphi(t+h)-\varphi(t)\big)/h\le K\varphi(t)\) straight to
+        Gronwall's inequality, which needs the fundamental theorem of calculus for a function not known
+        to be differentiable. Using Chapter 7 of Rudin, I show that \(\varphi\) is absolutely continuous:
+        after adding a linear term it is nondecreasing (a lemma I prove with the intermediate value
+        theorem) and has bounded difference quotients, so it maps sets of measure zero to sets of measure zero (Lemma 7.25,
+        Theorem 7.18). FTOC then holds (Theorem 7.20), and Gronwall gives \(\varphi\equiv 0\).</p>
+
+        
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/invariant-sets-ftoc-notes.pdf" data-title="Invariant Sets and FTOC: notes" data-reader="reader-invariant-sets-ftoc" data-download="invariant-sets-ftoc-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/invariant-sets-ftoc-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 9 pages &middot; 290 KB</div>
+              <p>The full argument in both parts. Yellow boxes are my notes; green boxes connect the proof to Rudin.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/invariant-sets-ftoc-notes.pdf" data-title="Invariant Sets and FTOC: notes" data-reader="reader-invariant-sets-ftoc" data-download="invariant-sets-ftoc-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/invariant-sets-ftoc-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/invariant-sets-ftoc-notes.pdf" download="invariant-sets-ftoc-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/invariant-sets-ftoc-annotated.pdf" data-title="Invariant Sets and FTOC: annotated pages" data-reader="reader-invariant-sets-ftoc" data-download="invariant-sets-ftoc-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/invariant-sets-ftoc-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 4 pages &middot; 2.8 MB</div>
+              <p>Pages 228&ndash;229 of Abraham&ndash;Marsden&ndash;Ratiu and pages 146 and 153 of Rudin, with my notes in the margins.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/invariant-sets-ftoc-annotated.pdf" data-title="Invariant Sets and FTOC: annotated pages" data-reader="reader-invariant-sets-ftoc" data-download="invariant-sets-ftoc-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/invariant-sets-ftoc-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/invariant-sets-ftoc-annotated.pdf" download="invariant-sets-ftoc-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-invariant-sets-ftoc" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="automorphisms-of-function-algebras">
+      <summary>
+        <span class="t">Automorphisms of Function Algebras: Smoothness in the Banach Case</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, Supplement 4.2C, Thm. 4.2.36</span>
+        <span class="field">Field: Global analysis on Banach manifolds</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#automorphisms-of-function-algebras">rafid25git.github.io/left-to-the-reader.html#automorphisms-of-function-algebras</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#automorphisms-of-function-algebras">Copy link</button>
+        </div>
+        <p>Theorem 4.2.36 of Abraham, Marsden and Ratiu states that on a finite-dimensional, paracompact,
+        second countable manifold \(M\), every algebra automorphism \(\alpha\) of the algebra
+        \(\mathcal{F}(M)\) of smooth real functions is of the form \(\alpha(f)=f\circ\varphi\) for a unique
+        diffeomorphism \(\varphi\) of \(M\). The book remarks that a similar theorem holds for Banach
+        manifolds, and says only that the infinite-dimensional case proceeds in a similar way. I worked
+        through the whole proof and proved the step that is not given: the smoothness of \(\varphi\) when
+        \(M\) is a Banach manifold.</p>
+
+        <p><b>Smoothness in the Banach case.</b> Writing \(\varphi\) in charts as \(B\), the hypothesis
+        only gives that \(T\circ B\) is smooth for every continuous linear functional \(T\) on the model
+        space \(E\). To show that \(B\) itself is smooth, I treated the difference quotients of \(B\) as
+        elements of the bidual \(E^{**}\). The uniform boundedness principle turns the control for each
+        functional into bounds in norm, and with the Hahn&ndash;Banach theorem and the completeness of \(E\)
+        this gives a bounded G&acirc;teaux derivative. The same argument along convergent sequences shows
+        that this derivative is continuous in the operator norm, so \(B\) is \(C^1\); repeating it at every
+        order gives \(C^\infty\).</p>
+
+        <p>I also filled in the smaller steps of the book's argument: why every nonzero homomorphism
+        \(\mathcal{F}(M)\to\mathbb{R}\) is evaluation at a unique point (through maximal ideals), why
+        \(\alpha(1)=1\), and why this lemma carries over to Banach manifolds when bounded functions are
+        used.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/automorphisms-function-algebras-notes.pdf" data-title="Automorphisms of function algebras: notes" data-reader="reader-automorphisms-function-algebras" data-download="automorphisms-function-algebras-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/automorphisms-function-algebras-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 6 pages &middot; 280 KB</div>
+              <p>The full argument. Yellow boxes are my notes; the green box is my proof of the Banach case.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/automorphisms-function-algebras-notes.pdf" data-title="Automorphisms of function algebras: notes" data-reader="reader-automorphisms-function-algebras" data-download="automorphisms-function-algebras-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/automorphisms-function-algebras-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/automorphisms-function-algebras-notes.pdf" download="automorphisms-function-algebras-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/automorphisms-function-algebras-annotated.pdf" data-title="Automorphisms of function algebras: annotated pages" data-reader="reader-automorphisms-function-algebras" data-download="automorphisms-function-algebras-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/automorphisms-function-algebras-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 4 pages &middot; 1.9 MB</div>
+              <p>Pages 254&ndash;257 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/automorphisms-function-algebras-annotated.pdf" data-title="Automorphisms of function algebras: annotated pages" data-reader="reader-automorphisms-function-algebras" data-download="automorphisms-function-algebras-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/automorphisms-function-algebras-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/automorphisms-function-algebras-annotated.pdf" download="automorphisms-function-algebras-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-automorphisms-function-algebras" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="measure-and-volume-integral">
+      <summary>
+        <span class="t">Measure and the Volume Integral</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;8.1, Thm. 8.1.9, Props. 8.1.10&ndash;8.1.11 &middot; Rudin, <i>Real and Complex Analysis</i> &middot; 2026</span>
+        <span class="field">Field: Measure theory on manifolds</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#measure-and-volume-integral">rafid25git.github.io/left-to-the-reader.html#measure-and-volume-integral</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#measure-and-volume-integral">Copy link</button>
+        </div>
+        <p>Section 8.1 of Abraham, Marsden and Ratiu defines the integral \(\int_M f\mu\) of a compactly
+        supported function on a volume manifold \((M,\mu)\) and states that it comes from a unique measure
+        \(m_\mu\) (Theorem 8.1.9). Existence is left to books on measure theory and uniqueness is only
+        sketched. Propositions 8.1.10 and 8.1.11 then pass from continuous to integrable functions with only
+        &ldquo;as in the proof of Theorem 8.1.9&rdquo; and &ldquo;by uniqueness&rdquo;, and the proof of
+        8.1.11 ends with \(J_\mu F_t=1\) without an argument.</p>
+
+        <p><b>Connection with Rudin.</b> I showed that Theorem 8.1.9 is Rudin's Riesz representation theorem
+        (Theorem 2.14) in this setting: a manifold is locally compact and Hausdorff,
+        \(f\mapsto\int_M f\mu\) is a positive linear functional on \(C_c(M)\), and the measure obtained is
+        regular and unique.</p>
+
+        <p><b>The main lemma.</b> I proved the identity behind &ldquo;by uniqueness&rdquo;: if
+        \(\int f\mu=\int(f\circ F)H\mu\) for every continuous \(f\) with compact support, where \(F\) is a
+        homeomorphism and \(H\ge 0\) is continuous, then \(\int h\,dm_\mu=\int(h\circ F)H\,dm_\mu\) for every
+        measurable \(h\ge 0\), and hence for every \(h\in L^1(m_\mu)\). The proof treats \(H\,dm_\mu\) as a new
+        measure and uses monotone convergence, outer regularity and simple functions. The lemma gives
+        Propositions 8.1.10 and 8.1.11, and from it I proved that \(J_\mu F_t=1\). I also replaced a
+        decreasing sequence of functions used in the book, which cannot exist, by an increasing one.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/measure-volume-integral-notes.pdf" data-title="Measure and the volume integral: notes" data-reader="reader-measure-volume-integral" data-download="measure-volume-integral-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/measure-volume-integral-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 5 pages &middot; 280 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/measure-volume-integral-notes.pdf" data-title="Measure and the volume integral: notes" data-reader="reader-measure-volume-integral" data-download="measure-volume-integral-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/measure-volume-integral-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/measure-volume-integral-notes.pdf" download="measure-volume-integral-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/measure-volume-integral-annotated.pdf" data-title="Measure and the volume integral: annotated pages" data-reader="reader-measure-volume-integral" data-download="measure-volume-integral-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/measure-volume-integral-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 3 pages &middot; 770 KB</div>
+              <p>Pages 450&ndash;452 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/measure-volume-integral-annotated.pdf" data-title="Measure and the volume integral: annotated pages" data-reader="reader-measure-volume-integral" data-download="measure-volume-integral-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/measure-volume-integral-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/measure-volume-integral-annotated.pdf" download="measure-volume-integral-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-measure-volume-integral" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="lusins-theorem">
+      <summary>
+        <span class="t">Lusin&rsquo;s Theorem, and an Attempt to Improve Its Corollary</span>
+        <span class="chip partial">Attempt</span>
+        <span class="src">Rudin, <i>Real and Complex Analysis</i>, &sect;1.17 and &sect;&sect;2.24&ndash;2.25 &middot; 2022, 2024&ndash;25</span>
+        <span class="field">Field: Measure theory</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#lusins-theorem">rafid25git.github.io/left-to-the-reader.html#lusins-theorem</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#lusins-theorem">Copy link</button>
+        </div>
+        <p>Lusin's theorem says that a measurable function agrees with a continuous function outside a set
+        of arbitrarily small measure, and its corollary gives continuous functions that converge to it
+        almost everywhere. Rudin's proof is short and leaves many steps to the reader.</p>
+
+        <p><b>The proof (2022).</b> I worked out every step. The main one is Rudin's unexplained claim that
+        the functions \(2^n t_n\) are characteristic functions: \(2^n t_n(x)\) is the \(n\)-th binary digit
+        of \(f(x)\). I also checked where the compact and open sets come from (the regularity in
+        Theorem 2.14), why the sum of the bump functions is continuous with compact support (the
+        Weierstrass M-test), how each special assumption is removed, and the Borel&ndash;Cantelli step in the
+        corollary.</p>
+
+        <p><b>The attempt (2024&ndash;25).</b> I tried to improve the corollary from convergence almost
+        everywhere to convergence at every point, by choosing a subsequence with a transfinite diagonal
+        argument. The attempt fails, and the stronger statement is false: a limit of continuous functions at
+        every point is of Baire class one, and if a set \(E\) and its complement both have positive measure
+        in every interval, then \(\chi_E\) is not equal almost everywhere to such a limit. The notes show
+        where my argument breaks and what decides the question: an exceptional set of fewer than
+        \(\mathfrak{s}\) points (the splitting number), in particular a countable one, always works, while a
+        set of the size of the continuum can fail.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/lusin-theorem-notes.pdf" data-title="Lusin's theorem: notes" data-reader="reader-lusin-theorem" data-download="lusin-theorem-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/lusin-theorem-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 7 pages &middot; 320 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work; the orange box is my original 2024&ndash;25 attempt.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/lusin-theorem-notes.pdf" data-title="Lusin's theorem: notes" data-reader="reader-lusin-theorem" data-download="lusin-theorem-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/lusin-theorem-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/lusin-theorem-notes.pdf" download="lusin-theorem-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/lusin-theorem-annotated.pdf" data-title="Lusin's theorem: annotated pages" data-reader="reader-lusin-theorem" data-download="lusin-theorem-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/lusin-theorem-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 7 pages &middot; 3.1 MB</div>
+              <p>Pages 16 and 55&ndash;57 of Rudin with my notes, and pages of my working from 2022.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/lusin-theorem-annotated.pdf" data-title="Lusin's theorem: annotated pages" data-reader="reader-lusin-theorem" data-download="lusin-theorem-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/lusin-theorem-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/lusin-theorem-annotated.pdf" download="lusin-theorem-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-lusin-theorem" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="continuous-extension-of-functions">
+      <summary>
+        <span class="t">Continuous Extension of Functions, and the Fundamental Theorem of Calculus</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;2.3, Thm. 2.3.11 &middot; Rudin, <i>Real and Complex Analysis</i> &middot; 2024</span>
+        <span class="field">Field: Real analysis and calculus on Banach spaces</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#continuous-extension-of-functions">rafid25git.github.io/left-to-the-reader.html#continuous-extension-of-functions</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#continuous-extension-of-functions">Copy link</button>
+        </div>
+        <p>Abraham, Marsden and Ratiu prove the fundamental theorem of calculus for functions with values in
+        a Banach space (Theorem 2.3.11) in a few lines. I worked out the steps the proof leaves out: why
+        part (ii) needs the derivative to extend continuously to the closed interval (the book's integral is
+        defined only for continuous functions on a closed bounded interval), why \(t\mapsto\int_a^t g\) is
+        continuous up to the endpoints, and how the Hahn&ndash;Banach theorem reduces the final
+        &ldquo;elementary calculus&rdquo; to a real function with zero derivative.</p>
+
+        <p><b>A question of my own.</b> This led me to ask when a bounded continuous function on \((a,b)\)
+        with values in a Banach space extends continuously to \([a,b]\), and whether the extension is unique.
+        I tried three approaches: Lipschitz bounds with Cauchy sequences, which works; Lusin's and Tietze's
+        theorems from Rudin; and the Arzel&agrave;&ndash;Ascoli theorem. The last two do not work, and the
+        notes show where they go wrong. The answer is that the extension exists exactly when the function has
+        limits at \(a\) and \(b\), and it is then unique; the general version is Kuratowski's extension
+        theorem.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/continuous-extension-ftoc-notes.pdf" data-title="Continuous extension and the FTOC: notes" data-reader="reader-continuous-extension-ftoc" data-download="continuous-extension-ftoc-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/continuous-extension-ftoc-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 7 pages &middot; 320 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work; orange boxes are my original attempts that failed.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/continuous-extension-ftoc-notes.pdf" data-title="Continuous extension and the FTOC: notes" data-reader="reader-continuous-extension-ftoc" data-download="continuous-extension-ftoc-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/continuous-extension-ftoc-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/continuous-extension-ftoc-notes.pdf" download="continuous-extension-ftoc-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/continuous-extension-ftoc-annotated.pdf" data-title="Continuous extension and the FTOC: annotated pages" data-reader="reader-continuous-extension-ftoc" data-download="continuous-extension-ftoc-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/continuous-extension-ftoc-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 3 pages &middot; 740 KB</div>
+              <p>Pages 72&ndash;73 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, including my solutions to Exercises 2.3-1 and 2.3-5, continued on an extra page.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/continuous-extension-ftoc-annotated.pdf" data-title="Continuous extension and the FTOC: annotated pages" data-reader="reader-continuous-extension-ftoc" data-download="continuous-extension-ftoc-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/continuous-extension-ftoc-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/continuous-extension-ftoc-annotated.pdf" download="continuous-extension-ftoc-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-continuous-extension-ftoc" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="evaluation-map-and-cr-norm">
+      <summary>
+        <span class="t">The Evaluation Map, and the \(C^r\) Norm on Function Spaces</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;2.4, Thm. 2.4.20 and Exercise 2.4-8 &middot; 2024</span>
+        <span class="field">Field: Calculus on Banach spaces and function spaces</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#evaluation-map-and-cr-norm">rafid25git.github.io/left-to-the-reader.html#evaluation-map-and-cr-norm</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#evaluation-map-and-cr-norm">Copy link</button>
+        </div>
+        <p>At the end of Section 2.4, Abraham, Marsden and Ratiu use the converse of Taylor's theorem to show
+        that the evaluation map \(\mathrm{ev}(f,t)=f(t)\) on \(C^r\) maps of \(I=[0,1]\) is itself \(C^r\)
+        (Theorem 2.4.20). On the way they state that \(C^r(I;E)\) is a Banach space, leaving it as
+        Exercise 2.4-8, and that \(C^r(I;U)\) &ldquo;is checked to be open&rdquo;.</p>
+
+        <p><b>The space \(C^r(I;E)\).</b> The norm as printed takes the maximum over \(1\le i\le r\), which
+        gives only a seminorm; it must run over \(0\le i\le r\). I proved that \(C^r(I;E)\) is complete for
+        this norm, using uniform convergence of the derivatives, the integral form of the remainder and the
+        converse of Taylor's theorem, and filled in the book's second proof that \(D^rf(u)\) is symmetric.
+        My first proof that \(C^r(I;U)\) is open has a gap, which is marked; the notes give a short correct
+        proof, using that the \(C^r\) norm bounds the distance between two functions at every point and that
+        \(f(I)\) is at a positive distance from the complement of \(U\).</p>
+
+        <p><b>The evaluation map.</b> I treated the case \(r=0\) and the limit that the book states, and
+        observed that the converse of Taylor's theorem also needs the remainder to be continuous, which the
+        book does not check. The book's formula for the remainder has to be corrected, since as printed it is
+        not multilinear; with the corrected formula, continuity follows from the uniform continuity of
+        \(D^r(f+g)\) and \(D^rg\) on \(I\).</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/evaluation-map-cr-norm-notes.pdf" data-title="The evaluation map and the Cʳ norm: notes" data-reader="reader-evaluation-map-cr-norm" data-download="evaluation-map-cr-norm-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/evaluation-map-cr-norm-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 6 pages &middot; 250 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work; orange boxes are my original attempts that do not work as written.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/evaluation-map-cr-norm-notes.pdf" data-title="The evaluation map and the Cʳ norm: notes" data-reader="reader-evaluation-map-cr-norm" data-download="evaluation-map-cr-norm-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/evaluation-map-cr-norm-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/evaluation-map-cr-norm-notes.pdf" download="evaluation-map-cr-norm-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/evaluation-map-cr-norm-annotated.pdf" data-title="The evaluation map and the Cʳ norm: annotated pages" data-reader="reader-evaluation-map-cr-norm" data-download="evaluation-map-cr-norm-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/evaluation-map-cr-norm-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 3 pages &middot; 710 KB</div>
+              <p>Pages 90&ndash;91 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes continued on an extra page.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/evaluation-map-cr-norm-annotated.pdf" data-title="The evaluation map and the Cʳ norm: annotated pages" data-reader="reader-evaluation-map-cr-norm" data-download="evaluation-map-cr-norm-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/evaluation-map-cr-norm-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/evaluation-map-cr-norm-annotated.pdf" download="evaluation-map-cr-norm-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-evaluation-map-cr-norm" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="functional-derivatives-and-euler-lagrange">
+      <summary>
+        <span class="t">Functional Derivatives and the General Euler&ndash;Lagrange Equation</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, Supplement 2.4C &middot; 2024</span>
+        <span class="field">Field: Calculus of variations</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#functional-derivatives-and-euler-lagrange">rafid25git.github.io/left-to-the-reader.html#functional-derivatives-and-euler-lagrange</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#functional-derivatives-and-euler-lagrange">Copy link</button>
+        </div>
+        <p>Supplement 2.4C of Abraham, Marsden and Ratiu introduces pairings between Banach spaces, the
+        functional derivative \(\delta f/\delta\varphi\) and the Euler&ndash;Lagrange equation. The book
+        derives the equation only for a density with first derivatives in one variable; the case of \(n\)
+        variables and the case of higher derivatives in one variable are obtained &ldquo;by a similar
+        argument&rdquo; and &ldquo;by an analogous argument&rdquo;.</p>
+
+        <p><b>The general equation.</b> I derived the Euler&ndash;Lagrange equation for a density that depends
+        on all partial derivatives of \(\varphi\) up to any order \(p\), in \(n\) variables, which contains
+        both cases of the book:
+        $$\frac{\delta f}{\delta\varphi}=\frac{\partial F}{\partial\varphi}+\sum_{t=1}^{p}(-1)^t\sum_{i_1\le\cdots\le i_t}\frac{\partial^t}{\partial x^{i_1}\cdots\partial x^{i_t}}\left(\frac{\partial F}{\partial\big(\partial^t\varphi/\partial x^{i_1}\cdots\partial x^{i_t}\big)}\right).$$
+        I differentiated under the integral and integrated each term by parts once for every derivative,
+        using Stokes' formula on an \(n\)-cell, with variations that vanish on \(\partial\Omega\) together
+        with their derivatives up to order \(p-1\).</p>
+
+        <p>I also checked the facts about pairings (strong non-degeneracy implies weak, the Hahn&ndash;Banach
+        step, reflexivity), proved that the \(L^2\) pairing on continuous functions is non-degenerate,
+        computed the derivative of \(f(\varphi)=\int_\Omega\varphi^r\) with the omega lemma, and treated
+        functions of several fields.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/functional-derivative-euler-lagrange-notes.pdf" data-title="Functional derivatives and Euler–Lagrange: notes" data-reader="reader-functional-derivative-euler-lagrange" data-download="functional-derivative-euler-lagrange-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/functional-derivative-euler-lagrange-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 5 pages &middot; 280 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/functional-derivative-euler-lagrange-notes.pdf" data-title="Functional derivatives and Euler–Lagrange: notes" data-reader="reader-functional-derivative-euler-lagrange" data-download="functional-derivative-euler-lagrange-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/functional-derivative-euler-lagrange-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/functional-derivative-euler-lagrange-notes.pdf" download="functional-derivative-euler-lagrange-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/functional-derivative-euler-lagrange-annotated.pdf" data-title="Functional derivatives and Euler–Lagrange: annotated pages" data-reader="reader-functional-derivative-euler-lagrange" data-download="functional-derivative-euler-lagrange-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/functional-derivative-euler-lagrange-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 8 pages &middot; 970 KB</div>
+              <p>Pages 93&ndash;99 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes continued on an extra page.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/functional-derivative-euler-lagrange-annotated.pdf" data-title="Functional derivatives and Euler–Lagrange: annotated pages" data-reader="reader-functional-derivative-euler-lagrange" data-download="functional-derivative-euler-lagrange-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/functional-derivative-euler-lagrange-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/functional-derivative-euler-lagrange-annotated.pdf" download="functional-derivative-euler-lagrange-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-functional-derivative-euler-lagrange" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="integral-curves-near-the-boundary">
+      <summary>
+        <span class="t">Integral Curves Near the Boundary of a Manifold</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;8.2 &middot; 2026</span>
+        <span class="field">Field: Differential geometry (manifolds with boundary)</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#integral-curves-near-the-boundary">rafid25git.github.io/left-to-the-reader.html#integral-curves-near-the-boundary</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#integral-curves-near-the-boundary">Copy link</button>
+        </div>
+        <p>On a manifold with boundary, Abraham, Marsden and Ratiu warn that integral curves of a vector field
+        can run into the boundary in finite time, and add without proof that this does not happen when the
+        vector field is tangent to \(\partial M\). I proved this claim.</p>
+
+        <p><b>The proof.</b> Suppose an integral curve starting at an interior point \(p\) first reaches a
+        boundary point \(b\) at time \(t\), with \(X\) tangent to \(\partial M\) near \(b\). In a chart
+        \(\phi\) at \(b\), the flow map \(F_t\) sends an open neighbourhood of \(p\) into the half-space
+        \(\{\lambda\ge 0\}\) and sends \(p\) to the boundary \(\{\lambda=0\}\). So
+        \(\lambda\circ\phi\circ F_t\) has a minimum at \(p\), its derivative vanishes there, and
+        \(D(\phi\circ F_t)(p)\) maps into the hyperplane \(\ker\lambda\). This is impossible, because \(F_t\)
+        is a diffeomorphism. That the nearby flow lines stay in \(M\) follows from tangency and the uniqueness
+        of integral curves, which needs \(X\) to be \(C^1\).</p>
+
+        <p>The notes also show that curves starting on \(\partial M\) stay on \(\partial M\), and give
+        examples: tangency at a single boundary point is not enough, a curve can reach \(\partial M\) with
+        transversal velocity, and curves can approach \(\partial M\) without reaching it.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/integral-curves-boundary-notes.pdf" data-title="Integral curves near the boundary: notes" data-reader="reader-integral-curves-boundary" data-download="integral-curves-boundary-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/integral-curves-boundary-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 4 pages &middot; 220 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/integral-curves-boundary-notes.pdf" data-title="Integral curves near the boundary: notes" data-reader="reader-integral-curves-boundary" data-download="integral-curves-boundary-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/integral-curves-boundary-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/integral-curves-boundary-notes.pdf" download="integral-curves-boundary-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/integral-curves-boundary-annotated.pdf" data-title="Integral curves near the boundary: annotated pages" data-reader="reader-integral-curves-boundary" data-download="integral-curves-boundary-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/integral-curves-boundary-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 2 pages &middot; 850 KB</div>
+              <p>Pages 461&ndash;462 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/integral-curves-boundary-annotated.pdf" data-title="Integral curves near the boundary: annotated pages" data-reader="reader-integral-curves-boundary" data-download="integral-curves-boundary-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/integral-curves-boundary-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/integral-curves-boundary-annotated.pdf" download="integral-curves-boundary-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-integral-curves-boundary" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="stokes-theorem-on-nonorientable-manifolds">
+      <summary>
+        <span class="t">Stokes&rsquo; Theorem on Nonorientable Manifolds</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, Supplement 8.2A &middot; 2026</span>
+        <span class="field">Field: Differential geometry (integration on manifolds)</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#stokes-theorem-on-nonorientable-manifolds">rafid25git.github.io/left-to-the-reader.html#stokes-theorem-on-nonorientable-manifolds</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#stokes-theorem-on-nonorientable-manifolds">Copy link</button>
+        </div>
+        <p>Stokes' theorem \(\int_M d\omega=\int_{\partial M}i^*\omega\) requires an orientation; on a
+        nonorientable manifold there are no volume forms, and what can be integrated are densities.
+        Supplement 8.2A of Abraham, Marsden and Ratiu replaces forms by twisted forms, which take values in
+        the orientation line bundle \(\sigma(M)\), and states most of its steps without proof. I worked
+        through all of them.</p>
+
+        <p><b>The orientation bundle.</b> The book says that \(\sigma(M)\) is an orientable vector bundle when
+        \(M\) is paracompact. This holds only for \(\sigma(M)\) as an \((n+1)\)-dimensional manifold, which I
+        proved: its chart changes have Jacobian \(|\det D(\phi_i\circ\phi_j^{-1})|>0\). As a vector bundle,
+        \(\sigma(M)\) is trivial exactly when \(M\) is orientable; I proved both directions, without assuming
+        that \(M\) is connected.</p>
+
+        <p><b>Twisted forms, the boundary and the Gauss theorem.</b> I showed that twisted forms are locally
+        of the form \(\alpha\xi\), filled in the isomorphism \(\Phi\) between densities and twisted
+        \(n\)-forms with a local formula for \(\Phi^{-1}\), made the boundary pull-back \(i^*\rho\) precise and
+        derived its sign \((-1)^n\). The book says only that the corollaries go through; I proved the
+        nonorientable Gauss theorem from the twisted Stokes theorem, using
+        \((\operatorname{div}X)\rho=d(i_X\rho)\).</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/stokes-nonorientable-notes.pdf" data-title="Stokes' theorem on nonorientable manifolds: notes" data-reader="reader-stokes-nonorientable" data-download="stokes-nonorientable-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/stokes-nonorientable-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 7 pages &middot; 290 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/stokes-nonorientable-notes.pdf" data-title="Stokes' theorem on nonorientable manifolds: notes" data-reader="reader-stokes-nonorientable" data-download="stokes-nonorientable-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/stokes-nonorientable-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/stokes-nonorientable-notes.pdf" download="stokes-nonorientable-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/stokes-nonorientable-annotated.pdf" data-title="Stokes' theorem on nonorientable manifolds: annotated pages" data-reader="reader-stokes-nonorientable" data-download="stokes-nonorientable-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/stokes-nonorientable-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 4 pages &middot; 850 KB</div>
+              <p>Pages 466&ndash;469 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/stokes-nonorientable-annotated.pdf" data-title="Stokes' theorem on nonorientable manifolds: annotated pages" data-reader="reader-stokes-nonorientable" data-download="stokes-nonorientable-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/stokes-nonorientable-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/stokes-nonorientable-annotated.pdf" download="stokes-nonorientable-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-stokes-nonorientable" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="grassmann-manifolds">
+      <summary>
+        <span class="t">Grassmann Manifolds, Finite and Infinite Dimensional</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;3.1 and Supplement 3.1A &middot; 2023</span>
+        <span class="field">Field: Differential geometry (Banach manifolds)</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#grassmann-manifolds">rafid25git.github.io/left-to-the-reader.html#grassmann-manifolds</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#grassmann-manifolds">Copy link</button>
+        </div>
+        <p>The Grassmannian \(\mathbb{G}_n(\mathbb{R}^m)\) is the set of \(n\)-dimensional subspaces of
+        \(\mathbb{R}^m\); its infinite-dimensional version \(\mathbb{G}(E)\) is the set of split subspaces of
+        a Banach space \(E\). Abraham, Marsden and Ratiu only sketch the finite-dimensional case. In
+        Supplement 3.1A they prove that \(\mathbb{G}(E)\) is a \(C^\infty\) Banach manifold, leaving many
+        steps to the reader and ending with the claim that the proof shows that \(\mathbb{G}_n(E)\) and
+        \(\mathbb{G}^n(E)\) are connected components.</p>
+
+        <p><b>What I proved.</b> The final claim does not follow from the preceding argument. I proved that
+        \(\mathbb{G}_n(E)\), the \(n\)-dimensional subspaces, is open and closed in \(\mathbb{G}(E)\), hence a
+        component once it is connected, and that \(\mathbb{G}^n(E)\), the \(n\)-codimensional subspaces, is
+        open, closed and connected, hence a component. I also proved that the restricted projections used in
+        the charts are continuous isomorphisms (by the closed graph theorem) and that the graphs of linear
+        maps are closed; that the Grassmannian charts of \(\mathbb{RP}^n\) are the usual homogeneous charts;
+        and that \(\mathbb{G}_n(\mathbb{R}^m)\) is compact, because the set of orthonormal \(n\)-frames is
+        closed.</p>
+
+        <p>I also filled in the remaining steps of the book's chart and atlas proof. Some of my early
+        attempts did not work; they are kept in the notes, each with the correct reason.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/grassmann-manifolds-notes.pdf" data-title="Grassmann manifolds: notes" data-reader="reader-grassmann-manifolds" data-download="grassmann-manifolds-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/grassmann-manifolds-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 6 pages &middot; 280 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work; orange boxes are early attempts that did not work, with the correct reasons.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/grassmann-manifolds-notes.pdf" data-title="Grassmann manifolds: notes" data-reader="reader-grassmann-manifolds" data-download="grassmann-manifolds-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/grassmann-manifolds-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/grassmann-manifolds-notes.pdf" download="grassmann-manifolds-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/grassmann-manifolds-annotated.pdf" data-title="Grassmann manifolds: annotated pages" data-reader="reader-grassmann-manifolds" data-download="grassmann-manifolds-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/grassmann-manifolds-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 17 pages &middot; 5.2 MB</div>
+              <p>Pages 131&ndash;135 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and twelve pages of my handwritten working.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/grassmann-manifolds-annotated.pdf" data-title="Grassmann manifolds: annotated pages" data-reader="reader-grassmann-manifolds" data-download="grassmann-manifolds-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/grassmann-manifolds-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/grassmann-manifolds-annotated.pdf" download="grassmann-manifolds-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-grassmann-manifolds" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="isolated-singularities">
+      <summary>
+        <span class="t">Isolated Singularities</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Rudin, <i>Real and Complex Analysis</i>, Def. 10.19 and Thms. 10.20&ndash;10.21 &middot; 2023</span>
+        <span class="field">Field: Complex analysis</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#isolated-singularities">rafid25git.github.io/left-to-the-reader.html#isolated-singularities</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#isolated-singularities">Copy link</button>
+        </div>
+        <p>Pages 210&ndash;211 of Rudin's <i>Real and Complex Analysis</i> concern a function \(f\) that is
+        holomorphic in \(\Omega-\{a\}\), so that \(f\) has an isolated singularity at \(a\). Theorem 10.20
+        says that if \(f\) is bounded near \(a\), it extends to a holomorphic function in \(\Omega\);
+        Theorem 10.21 says that every isolated singularity is removable, a pole, or essential. I worked
+        through these pages in July 2023.</p>
+
+        <p><b>Removable singularities.</b> The proof of Theorem 10.20 puts \(h(z)=(z-a)^2f(z)\) and says only
+        that the boundedness of \(f\) gives \(h'(a)=0\). I wrote out the estimate: if \(|f|\le M\) near \(a\),
+        the difference quotient of \(h\) at \(a\) has absolute value \(|v|\,|f(a+v)|\le M|v|\), which tends to
+        \(0\). From this I read off why the power series of \(h\) starts at \((z-a)^2\) and why \(f(a)=c_2\)
+        gives the holomorphic extension.</p>
+
+        <p><b>Poles.</b> Rudin says it is clear that \(|f(z)|\to\infty\) at a pole. I proved it: \(f\) minus
+        its principal part \(P\) has a removable singularity, so it is bounded near \(a\), say by \(K\), while
+        \(|P(z)|\to\infty\); hence \(|f(z)|\ge|P(z)|-K\to\infty\). I also explained each step of the proof of
+        Theorem 10.21, including how \(c_k=b_{m-k}\) comes out, and gave an example of subtracting a
+        principal part.</p>
+
+        <p>Before the proof of Theorem 10.21, I also asked whether a holomorphic function could be infinite
+        at a point, and tried to show that it cannot with an argument along polygonal paths. The question
+        does not arise, since a holomorphic function is complex-valued by definition: finite at every point,
+        though not necessarily bounded. The notes keep this attempt, and state what the path argument does
+        prove, the estimate \(|f(p)-f(q)|\le M\sum_i|p_i-p_{i-1}|\).</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/isolated-singularities-notes.pdf" data-title="Isolated singularities: notes" data-reader="reader-isolated-singularities" data-download="isolated-singularities-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/isolated-singularities-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 7 pages &middot; 330 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work; orange boxes are my first attempts, with what was wrong in them.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/isolated-singularities-notes.pdf" data-title="Isolated singularities: notes" data-reader="reader-isolated-singularities" data-download="isolated-singularities-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/isolated-singularities-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/isolated-singularities-notes.pdf" download="isolated-singularities-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/isolated-singularities-annotated.pdf" data-title="Isolated singularities: annotated pages" data-reader="reader-isolated-singularities" data-download="isolated-singularities-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/isolated-singularities-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 4 pages &middot; 2.1 MB</div>
+              <p>Pages 210&ndash;211 of Rudin with my notes, and two inserted pages with a ProofWiki proof and my notes on it.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/isolated-singularities-annotated.pdf" data-title="Isolated singularities: annotated pages" data-reader="reader-isolated-singularities" data-download="isolated-singularities-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/isolated-singularities-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/isolated-singularities-annotated.pdf" download="isolated-singularities-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-isolated-singularities" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="vector-fields-as-derivations">
+      <summary>
+        <span class="t">Vector Fields as Derivations</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;4.2, Prop. 4.2.15 and Thm. 4.2.16 &middot; 2025</span>
+        <span class="field">Field: Differential geometry</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#vector-fields-as-derivations">rafid25git.github.io/left-to-the-reader.html#vector-fields-as-derivations</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#vector-fields-as-derivations">Copy link</button>
+        </div>
+        <p>A vector field \(X\) acts on functions by the Lie derivative \(\mathcal{L}_Xf=df\cdot X\), and
+        \(\mathcal{L}_X\) is a derivation: it is linear and satisfies the product rule. Pages 242&ndash;243
+        of Abraham, Marsden and Ratiu answer two questions. Does \(\mathcal{L}_X\) determine \(X\)
+        (Proposition 4.2.15)? And in the smooth case, is every derivation of the form \(\mathcal{L}_X\)
+        (Theorem 4.2.16, the Derivation Theorem)?</p>
+
+        <p><b>\(\mathcal{L}_X\) determines \(X\).</b> The proof of 4.2.15 works point by point, so
+        \(\mathcal{L}_Xf=0\) for all \(f\) implies \(X=0\) for a vector field of any smoothness. I showed
+        that it does not matter which test functions are used, as long as Corollary 4.2.14 can produce them,
+        and that real-valued ones are enough. Parts (i) and (ii) of the proposition are a trade-off: global
+        test functions need bump functions, and so a model space with a \(C^r\) norm, while asking for
+        \(\mathcal{L}_Xf=0\) on every open set removes that condition.</p>
+
+        <p><b>The vector field of a derivation.</b> I wrote the key formula (4.2.7) without coordinates:
+        for a derivation \(\theta\) and a chart \(\varphi\) at \(m\), with \(a=\varphi(m)\),
+        $$X(m)=T_a\varphi^{-1}\cdot(\theta\varphi)(m),$$
+        that is, \(\theta\) applied to the chart and brought back to \(T_mM\). I showed that this does not
+        depend on the chart and that it is unique by 4.2.15, and noted why part (ii) of the theorem needs
+        derivations of \(C^\infty(M,\mathbf{F})\) for every Banach space \(\mathbf{F}\). In the \(C^r\)
+        case I explained why a derivation from \(C^r\) to \(C^{r-1}\) functions gives a vector field that is
+        only \(C^{r-2}\), and why it is still unique. Together, the two results say that vector fields and
+        derivations are the same thing in the smooth case; for \(C^r\) manifolds two derivatives are
+        lost.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/vector-fields-derivations-notes.pdf" data-title="Vector fields as derivations: notes" data-reader="reader-vector-fields-derivations" data-download="vector-fields-derivations-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/vector-fields-derivations-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 5 pages &middot; 250 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/vector-fields-derivations-notes.pdf" data-title="Vector fields as derivations: notes" data-reader="reader-vector-fields-derivations" data-download="vector-fields-derivations-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/vector-fields-derivations-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/vector-fields-derivations-notes.pdf" download="vector-fields-derivations-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/vector-fields-derivations-annotated.pdf" data-title="Vector fields as derivations: annotated pages" data-reader="reader-vector-fields-derivations" data-download="vector-fields-derivations-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/vector-fields-derivations-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 2 pages &middot; 1.8 MB</div>
+              <p>Pages 242&ndash;243 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/vector-fields-derivations-annotated.pdf" data-title="Vector fields as derivations: annotated pages" data-reader="reader-vector-fields-derivations" data-download="vector-fields-derivations-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/vector-fields-derivations-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/vector-fields-derivations-annotated.pdf" download="vector-fields-derivations-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-vector-fields-derivations" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="stiefel-manifolds-and-orthogonal-group">
+      <summary>
+        <span class="t">Stiefel Manifolds and the Orthogonal Group</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;3.5, examples after Thm. 3.5.4 &middot; 2025</span>
+        <span class="field">Field: Differential geometry and Lie groups</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#stiefel-manifolds-and-orthogonal-group">rafid25git.github.io/left-to-the-reader.html#stiefel-manifolds-and-orthogonal-group</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#stiefel-manifolds-and-orthogonal-group">Copy link</button>
+        </div>
+        <p>Pages 177&ndash;178 of Abraham, Marsden and Ratiu use the submersion theorem (Theorem 3.5.4) to
+        show that four sets are submanifolds: the sphere \(S^n\subset\mathbb{R}^{n+1}\), the maps of rank
+        \(k\) in \(L(\mathbb{R}^m,\mathbb{R}^n)\) (the Stiefel manifold), the orthogonal group \(O(n)\),
+        and the orthonormal \(k\)-tuples in \(\mathbb{R}^n\) (the orthogonal Stiefel manifold). The
+        arguments are short, and I filled in what each step needs.</p>
+
+        <p><b>The Stiefel manifold.</b> The proof uses the set \(U\) of block matrices
+        \(\begin{bmatrix}x&amp;y\\z&amp;v\end{bmatrix}\) with \(x\) invertible, and says only that it is
+        open. I proved this: if \(B\) is close to \(A\) in operator norm, its top-left block \(x'\) is close
+        to \(x\), and with \(\epsilon=\|x^{-1}\|^{-1}/2\) every such \(x'\) is invertible. The book says
+        that \(f=v-zx^{-1}y\) is a submersion because \(v\mapsto v-zx^{-1}y\) is a diffeomorphism for fixed
+        \(x,y,z\). I proved that \(f\) is \(C^\infty\) and computed its full derivative,
+        $$Df\cdot e=v'-z'x^{-1}y+zx^{-1}x'x^{-1}y-zx^{-1}y',$$
+        which is onto already through \(v'\), and whose kernel splits.</p>
+
+        <p><b>The orthogonal Stiefel manifold.</b> For the orthonormal \(k\)-tuples, the book defines
+        \(f:O(n)\to O(n-k)\) by removing the first \(k\) rows and columns of \(Q\), and takes
+        \(f^{-1}(0)\). This does not work: the smaller matrix need not be orthogonal, and \(0\) is not even
+        in \(O(n-k)\). I gave my own proof that the orthonormal \(k\)-tuples form a compact submanifold of
+        \(L(\mathbb{R}^n,\mathbb{R}^n)\) of dimension \(nk-k(k+1)/2\), using \(f([A\;B])=(B,A^TA)\) in the
+        same way as for the Stiefel manifold, and related it to the quotient \(O(n)/O(n-k)\). I also
+        explained the smaller steps, among them the derivative of \(QQ^T\), the dimension of \(O(n)\), and
+        why \(O(n)\) is compact.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/stiefel-manifolds-notes.pdf" data-title="Stiefel manifolds and the orthogonal group: notes" data-reader="reader-stiefel-manifolds" data-download="stiefel-manifolds-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/stiefel-manifolds-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 6 pages &middot; 270 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work; orange boxes show what does not work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/stiefel-manifolds-notes.pdf" data-title="Stiefel manifolds and the orthogonal group: notes" data-reader="reader-stiefel-manifolds" data-download="stiefel-manifolds-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/stiefel-manifolds-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/stiefel-manifolds-notes.pdf" download="stiefel-manifolds-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/stiefel-manifolds-annotated.pdf" data-title="Stiefel manifolds and the orthogonal group: annotated pages" data-reader="reader-stiefel-manifolds" data-download="stiefel-manifolds-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/stiefel-manifolds-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 2 pages &middot; 760 KB</div>
+              <p>Pages 177&ndash;178 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/stiefel-manifolds-annotated.pdf" data-title="Stiefel manifolds and the orthogonal group: annotated pages" data-reader="reader-stiefel-manifolds" data-download="stiefel-manifolds-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/stiefel-manifolds-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/stiefel-manifolds-annotated.pdf" download="stiefel-manifolds-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-stiefel-manifolds" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="method-of-characteristics">
+      <summary>
+        <span class="t">The Method of Characteristics</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, Supplement 4.2B and Example 4.2.35 &middot; 2026</span>
+        <span class="field">Field: Partial differential equations</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#method-of-characteristics">rafid25git.github.io/left-to-the-reader.html#method-of-characteristics</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#method-of-characteristics">Copy link</button>
+        </div>
+        <p>Supplement 4.2B of Abraham, Marsden and Ratiu solves a first-order quasi-linear equation
+        $$\sum_{i=1}^{n}X^i(x,f)\,\frac{\partial f}{\partial x^i}=Y(x,f)$$
+        on \(\mathbb{R}^n\) by flowing an initial \((n-1)\)-dimensional manifold
+        \(\Gamma\subset\mathbb{R}^{n+1}\) along the characteristic vector field
+        \(Z=\sum_i X^i\,\partial/\partial x^i+Y\,\partial/\partial f\); the swept-out set \(S\) is the graph
+        of the solution. The book states each of the key facts in a sentence.</p>
+
+        <p><b>Why \(S\) is \(n\)-dimensional.</b> The book says that, because \(Z\) is never tangent to
+        \(\Gamma\), the flow drags \(\Gamma\) into an \(n\)-dimensional manifold. I wrote \(S\) as the image
+        of \(H(t_1,\dots,t_{n-1},t)=F_t(G(t_1,\dots,t_{n-1}))\) and proved that \(DH\) has rank \(n\) at
+        every point, not only on \(\Gamma\): the flow carries \(Z\) to itself,
+        \((DF_{t'})^{-1}Z(F_{t'}(p))=Z(p)\), so a tangency anywhere on \(S\) would give a tangency on
+        \(\Gamma\). I also showed why the book's non-tangency matrix has rank \(n\).</p>
+
+        <p><b>Why the graph solves the equation.</b> The book says that \(Z\) is perpendicular to the normal
+        \((\partial f/\partial x^1,\dots,\partial f/\partial x^n,-1)\). I wrote the graph as the level set
+        \(\pi^{-1}(0)\) of \(\pi(x,z)=f(x)-z\): \(0\) is a regular value, the tangent space of \(S\) is
+        \(\ker D\pi\), and \(Z\) being tangent to \(S\) means \(D\pi\cdot Z=0\), which is exactly the
+        equation. I also sorted out which of the sets are submanifolds (\(\Gamma\), given by an injective
+        immersion, is in general only an immersed manifold), and filled in the inverse function theorem step
+        that gives \(f\) implicitly and the steps of Example 4.2.35.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/method-of-characteristics-notes.pdf" data-title="The method of characteristics: notes" data-reader="reader-method-of-characteristics" data-download="method-of-characteristics-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/method-of-characteristics-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 4 pages &middot; 240 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/method-of-characteristics-notes.pdf" data-title="The method of characteristics: notes" data-reader="reader-method-of-characteristics" data-download="method-of-characteristics-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/method-of-characteristics-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/method-of-characteristics-notes.pdf" download="method-of-characteristics-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/method-of-characteristics-annotated.pdf" data-title="The method of characteristics: annotated pages" data-reader="reader-method-of-characteristics" data-download="method-of-characteristics-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/method-of-characteristics-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 3 pages &middot; 1.6 MB</div>
+              <p>Pages 252&ndash;254 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/method-of-characteristics-annotated.pdf" data-title="The method of characteristics: annotated pages" data-reader="reader-method-of-characteristics" data-download="method-of-characteristics-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/method-of-characteristics-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/method-of-characteristics-annotated.pdf" download="method-of-characteristics-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-method-of-characteristics" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="poisson-brackets-and-symplectic-maps">
+      <summary>
+        <span class="t">Poisson Brackets and Symplectic Maps</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;9.1, Prop. 9.1.10 and Cor. 9.1.11 &middot; 2026</span>
+        <span class="field">Field: Symplectic geometry</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#poisson-brackets-and-symplectic-maps">rafid25git.github.io/left-to-the-reader.html#poisson-brackets-and-symplectic-maps</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#poisson-brackets-and-symplectic-maps">Copy link</button>
+        </div>
+        <p>On a symplectic manifold \((P,\omega)\) every local function \(f\) has a Hamiltonian vector field
+        \(X_f\), given by \(i_{X_f}\omega=df\), and the Poisson bracket of two local functions is
+        \(\{f,g\}=\omega(X_f,X_g)\). Pages 536&ndash;537 of Abraham, Marsden and Ratiu compute \(\{f,g\}\)
+        with Lie derivatives and prove Proposition 9.1.10: for a diffeomorphism \(\varphi:P_1\to P_2\),
+        being symplectic, preserving Poisson brackets, and preserving Hamilton's equations are the same
+        thing. Corollary 9.1.11 generalizes conservation of energy. The book gives each step in a line.</p>
+
+        <p><b>What preserving Hamilton's equations means.</b> The book says that
+        \(\varphi^*X_f=X_{\varphi^*f}\) means that \(\varphi\) preserves Hamilton's equations. I worked out
+        what this says: if \(G_t\) is the flow of \(X_{\varphi^*f}\) on \(P_1\) and \(F_t\) the flow of
+        \(X_f\) on \(P_2\), then \(\varphi\circ G_t\) is an integral curve of \(X_f\), and by uniqueness of
+        integral curves \(F_t=\varphi\circ G_t\). So \(\varphi\) carries the solutions of Hamilton's
+        equations for \(f\circ\varphi\) to the solutions for \(f\); I also wrote this in canonical
+        coordinates.</p>
+
+        <p><b>Symplectic maps.</b> I wrote out why \(\varphi\) is symplectic if and only if
+        \(\varphi^*X_f=X_{\varphi^*f}\) for all local \(f\), in both directions, from
+        \(i_{X_{\varphi^*f}}\omega_1=i_{\varphi^*X_f}\varphi^*\omega_2\), the fact that every tangent
+        vector of \(P_1\) is the value of some \(X_{\varphi^*f}\), and the nondegeneracy of \(\omega_1\). I
+        also explained why \(L_{X_f}g=i_{X_f}dg\) (Cartan's formula), what preserving the bracket means, and
+        how the second equality of Corollary 9.1.11 follows from Proposition 9.1.10 and conservation of
+        energy. Two lines on p. 536 miss a minus sign, which I added on the page.</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/poisson-brackets-symplectic-maps-notes.pdf" data-title="Poisson brackets and symplectic maps: notes" data-reader="reader-poisson-brackets-symplectic-maps" data-download="poisson-brackets-symplectic-maps-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/poisson-brackets-symplectic-maps-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 4 pages &middot; 250 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/poisson-brackets-symplectic-maps-notes.pdf" data-title="Poisson brackets and symplectic maps: notes" data-reader="reader-poisson-brackets-symplectic-maps" data-download="poisson-brackets-symplectic-maps-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/poisson-brackets-symplectic-maps-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/poisson-brackets-symplectic-maps-notes.pdf" download="poisson-brackets-symplectic-maps-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/poisson-brackets-symplectic-maps-annotated.pdf" data-title="Poisson brackets and symplectic maps: annotated pages" data-reader="reader-poisson-brackets-symplectic-maps" data-download="poisson-brackets-symplectic-maps-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/poisson-brackets-symplectic-maps-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 2 pages &middot; 3.4 MB</div>
+              <p>Pages 536&ndash;537 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and three handwritten pages.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/poisson-brackets-symplectic-maps-annotated.pdf" data-title="Poisson brackets and symplectic maps: annotated pages" data-reader="reader-poisson-brackets-symplectic-maps" data-download="poisson-brackets-symplectic-maps-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/poisson-brackets-symplectic-maps-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/poisson-brackets-symplectic-maps-annotated.pdf" download="poisson-brackets-symplectic-maps-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-poisson-brackets-symplectic-maps" hidden></div>
+      </div>
+    </details>
+
+    <details class="note" id="holder-spaces-are-banach">
+      <summary>
+        <span class="t">The H&ouml;lder Space \(C^{k,\gamma}(\bar U)\) Is a Banach Space</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Evans, <i>Partial Differential Equations</i>, &sect;5.1, Thm. 1 &middot; Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, p. 90 &middot; 2025</span>
+        <span class="field">Field: Functional analysis and partial differential equations</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#holder-spaces-are-banach">rafid25git.github.io/left-to-the-reader.html#holder-spaces-are-banach</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#holder-spaces-are-banach">Copy link</button>
+        </div>
+        <p>In Section 5.1 of Evans' <i>Partial Differential Equations</i>, Theorem 1 says that the
+        H&ouml;lder space \(C^{k,\gamma}(\bar U)\) is a Banach space with the norm
+        $$\|u\|_{C^{k,\gamma}(\bar U)}=\sum_{|\alpha|\le k}\|D^\alpha u\|_{C(\bar U)}
+        +\sum_{|\alpha|=k}[D^\alpha u]_{C^{0,\gamma}(\bar U)},$$
+        and leaves the proof as an exercise (Problem 1). I proved it.</p>
+
+        <p><b>The proof.</b> A Cauchy sequence in \(C^{k,\gamma}(\bar U)\) is also Cauchy in
+        \(C^k(\bar U)\), which is complete (p. 90 of Abraham, Marsden and Ratiu), so it converges to some
+        \(u\), with all derivatives up to order \(k\) converging uniformly. For each derivative
+        \(f=D^\alpha u\) of order \(k\), I showed that the H&ouml;lder seminorms of the \(f_n=D^\alpha u_n\)
+        are bounded and that \(f\) has a finite H&ouml;lder seminorm.</p>
+
+        <p><b>Convergence in the H&ouml;lder seminorm.</b> The last step is that \(f_n\to f\) in the
+        seminorm. The answers on Mathematics Stack Exchange did not argue this step correctly, so I posted
+        <a href="https://math.stackexchange.com/a/5101952/684764" target="_blank" rel="noopener">my own
+        answer</a>. The seminorm is a supremum over pairs \(x\ne y\), and uniform convergence alone says
+        nothing about \(|v_n(x)-v(x)|/|x-y|^\gamma\) when \(x\) and \(y\) are close: the Cauchy condition
+        controls all pairs at once, while uniform convergence controls one pair at a time. Fixing the pair
+        first and combining the two gives a contradiction if \([v_n-v]\) tended to some \(r>0\).</p>
+
+        <p class="ext-links">
+          <a class="btn" href="https://math.stackexchange.com/a/5101952/684764" target="_blank" rel="noopener">My answer on Mathematics Stack Exchange &#8599;</a>
+        </p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/holder-spaces-banach-notes.pdf" data-title="Hölder spaces are Banach spaces: notes" data-reader="reader-holder-spaces-banach" data-download="holder-spaces-banach-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/holder-spaces-banach-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 4 pages &middot; 300 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/holder-spaces-banach-notes.pdf" data-title="Hölder spaces are Banach spaces: notes" data-reader="reader-holder-spaces-banach" data-download="holder-spaces-banach-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/holder-spaces-banach-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/holder-spaces-banach-notes.pdf" download="holder-spaces-banach-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/holder-spaces-banach-annotated.pdf" data-title="Hölder spaces are Banach spaces: annotated pages" data-reader="reader-holder-spaces-banach" data-download="holder-spaces-banach-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/holder-spaces-banach-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 2 pages &middot; 390 KB</div>
+              <p>My answer on Mathematics Stack Exchange, and the page of Evans with Theorem 1 and my notes.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/holder-spaces-banach-annotated.pdf" data-title="Hölder spaces are Banach spaces: annotated pages" data-reader="reader-holder-spaces-banach" data-download="holder-spaces-banach-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/holder-spaces-banach-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/holder-spaces-banach-annotated.pdf" download="holder-spaces-banach-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-holder-spaces-banach" hidden></div>
+      </div>
+    </details>
+
+    <!-- To add an entry, add a dict to ENTRIES in build.py (and the PDFs and covers to pdfs/), then run
+         python3 build.py .   -->
+  </main>
+  <footer class="wrap">
+    <span>&copy; 2026 Rafid Bin Azad &middot; Dhaka</span>
+    <ul class="social">
+        <li><a href="mailto:rafidbinazadon@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@rafidbinazad5321" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a></li>
+    </ul>
+  </footer>
+  <script src="assets/reader.js" defer></script>
+</body>
+</html>

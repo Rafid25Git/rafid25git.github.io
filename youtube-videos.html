@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Videos | Rafid Bin Azad</title>
+  <meta name="description" content="Personal website of Rafid Bin Azad.">
+  <meta property="og:title" content="YouTube Videos | Rafid Bin Azad">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <div class="id">
+      <div class="monogram" aria-hidden="true">RA</div>
+      <div>
+        <h1 class="name"><a href="./">Rafid Bin Azad</a></h1>
+      </div>
+    </div>
+  </header>
+  <nav class="wrap" aria-label="Main">
+    <ul class="nav">
+      <li><a href="./">About</a></li>
+      <li><a href="left-to-the-reader.html">Left to the Reader (Math)</a></li>
+      <li><a href="left-to-the-reader-physics.html">Left to the Reader (Physics)</a></li>
+      <li><a href="old-problems.html">Old Problems</a></li>
+      <li><a href="old-notes.html">Old Notes</a></li>
+      <li><a href="youtube-videos.html" class="active">YouTube Videos</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <h1>YouTube Videos</h1>
+    <p class="lede">Videos from my YouTube channel, with the notes I wrote for them.</p>
+
+    <p>In these videos I explain topics in mathematics, physics and engineering. Under each video, there are
+    notes I wrote for it in OneNote.</p>
+
+    <p><a class="btn" href="https://www.youtube.com/@rafidbinazad5321" target="_blank" rel="noopener">Visit the channel</a></p>
+
+    <article class="video" id="spectral-factorization-theorem">
+      <div class="video-main">
+        <a class="yt-thumb" href="https://www.youtube.com/watch?v=cst3seuOTI8" target="_blank" rel="noopener" aria-label="Watch Spectral Factorization Theorem on YouTube">
+          <img src="https://i.ytimg.com/vi/cst3seuOTI8/hqdefault.jpg" alt="" loading="lazy">
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-len">39:51</span>
+        </a>
+        <div class="video-head">
+          <div class="video-title" role="heading" aria-level="2"><a href="https://www.youtube.com/watch?v=cst3seuOTI8" target="_blank" rel="noopener">Spectral Factorization Theorem</a></div>
+          <div class="video-meta">Digital signal processing &middot; January 2025 &middot; 39:51</div>
+          <a class="btn" href="https://www.youtube.com/watch?v=cst3seuOTI8" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        <div class="video-desc">
+          <p>Following Hayes's <i>Statistical Digital Signal Processing and Modeling</i> (&sect;3.5), I
+          prove the spectral factorization theorem: if \(\ln P_y(z)\) is analytic in an annulus \(r<|z|<1/r\)
+          containing the unit circle, then
+          $$P_y(z)=\sigma_0^2\,Q(z)\,Q^*(1/z^*)$$
+          with \(Q\) a causal, stable, minimum-phase filter. So the process can be produced by passing white
+          noise of variance \(\sigma_0^2\) through \(Q\), and turned back into white noise by the stable inverse
+          filter \(1/Q\), even for a spectrum like \(\sin(\ln z)+2\), where no factorization can be seen by
+          eye.</p>
+          <p><b>How it is proved.</b> The tools are analyticity, power series and Laurent series. On the unit
+          circle the Laurent series of \(\ln P_y(z)\) is the Fourier series of the real function
+          \(\ln P_y(e^{j\omega})\), so its coefficients satisfy \(c^*(k)=c(-k)\). Splitting the series into
+          its negative and positive powers and exponentiating gives \(\sigma_0^2=e^{c(0)}\), \(Q(z)\) and
+          \(Q^*(1/z^*)\). Since \(\ln Q\) is analytic outside the disc of radius \(r\), \(Q\) has neither poles
+          nor zeros there: it is stable and minimum phase, with a stable inverse. Causality comes from the
+          power series of \(Q^*(1/z^*)\) about \(0\): the substitution \(p=1/z^*\) turns it into
+          \(Q(z)=\sum_{k\ge0}q(k)z^{-k}\), the z-transform of a unique causal sequence.</p>
+          <p><b>Along the way.</b> I show that a stable LTI filter keeps a zero-mean WSS input WSS with finite
+          variance, derive \(P_y(z)=P_x(z)H(z)H^*(1/z^*)\), and prove that a power spectrum is nonnegative: a
+          narrow bandpass filter makes every average of \(P_x(e^{j\omega})\) over an interval nonnegative, a
+          theorem of measure theory on averages then gives \(P_x\ge0\) almost everywhere, and continuity
+          gives it everywhere.</p>
+        </div>
+      </div>
+      <details class="video-notes">
+        <summary>My notes for this video</summary>
+        <div class="video-notes-body">
+          <div class="docs">
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-spectral-factorization-notes.pdf" data-title="Spectral Factorization Theorem: Spectral factorization" data-reader="reader-video-spectral-factorization-theorem" data-download="video-spectral-factorization-notes.pdf" aria-label="Read Spectral factorization here">
+                <img src="pdfs/video-spectral-factorization-notes.jpg" alt="First page of Spectral factorization" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Spectral factorization</div>
+                <div class="doc-meta">11 pages &middot; 2.5 MB</div>
+                <p>The proof as I wrote it for the video, from the background on WSS processes to the proof that a power spectrum is nonnegative.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-spectral-factorization-notes.pdf" data-title="Spectral Factorization Theorem: Spectral factorization" data-reader="reader-video-spectral-factorization-theorem" data-download="video-spectral-factorization-notes.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-spectral-factorization-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-spectral-factorization-notes.pdf" download="video-spectral-factorization-notes.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="reader" id="reader-video-spectral-factorization-theorem" hidden></div>
+        </div>
+      </details>
+    </article>
+    <article class="video" id="kronig-penney-model">
+      <div class="video-main">
+        <a class="yt-thumb" href="https://www.youtube.com/watch?v=XMIN2gyNuGM" target="_blank" rel="noopener" aria-label="Watch Kronig&ndash;Penney Model on YouTube">
+          <img src="https://i.ytimg.com/vi/XMIN2gyNuGM/hqdefault.jpg" alt="" loading="lazy">
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-len">27:37</span>
+        </a>
+        <div class="video-head">
+          <div class="video-title" role="heading" aria-level="2"><a href="https://www.youtube.com/watch?v=XMIN2gyNuGM" target="_blank" rel="noopener">Kronig&ndash;Penney Model</a></div>
+          <div class="video-meta">Solid-state physics &middot; January 2023 &middot; 27:37</div>
+          <a class="btn" href="https://www.youtube.com/watch?v=XMIN2gyNuGM" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        <div class="video-desc">
+          <p>The Kronig&ndash;Penney model of an electron in a periodic potential, here the Dirac comb
+          \(V(q)=D\sum_n\delta(q-na)\), solved completely.</p>
+          <p><b>Bloch's theorem from the symmetry.</b> Bloch's theorem is derived, not assumed. The Hamiltonian
+          is invariant under the translation \(q\mapsto q+a\), and with the translation operator
+          \(T(a)|q\rangle=|q+a\rangle\) I show that the probability density is periodic,
+          \(|\varphi(q+a)|^2=|\varphi(q)|^2\). So \(\varphi(q+a)=e^{i\theta}\varphi(q)\), and iterating gives
+          \(\varphi(q+na)=e^{iKna}\varphi(q)\), with the crystal wave number \(K\), which is not the
+          \(k=\sqrt{2mE}/\hbar\) of the free motion between the deltas.</p>
+          <p><b>Matching conditions and bands.</b> Integrating the Schr&ouml;dinger equation across each delta
+          shows that \(\varphi\) is continuous there and that \(\varphi'\) jumps by
+          \(\tfrac{2m}{\hbar^2}D\varphi(na)\). With Bloch's theorem only two coefficients remain, and these
+          conditions give a homogeneous \(2\times2\) system whose determinant must vanish:
+          $$\cos Ka=\cos ka+\frac{mD}{\hbar^2k}\sin ka.$$
+          The left side lies in \([-1,1]\), so only some energies are allowed: plotting the right side shows the
+          bands and the gaps, which begin at \(E_n=\hbar^2\pi^2n^2/(2ma^2)\). I plot \(E\) against \(K\) in the
+          extended and the reduced zone (the first Brillouin zone), and compare it with the free-electron
+          parabola.</p>
+          <p><b>The boundary condition.</b> The relation above does not fix \(K\). For a lattice of \(N\) sites,
+          large enough that its edges do not affect the wave function, the periodic boundary condition
+          \(\varphi(q+Na)=\varphi(q)\) gives \(e^{iKNa}=1\), so \(K=2\pi m/(Na)\): \(N\) allowed states in each
+          band.</p>
+        </div>
+      </div>
+      <details class="video-notes">
+        <summary>My notes for this video</summary>
+        <div class="video-notes-body">
+          <div class="docs">
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-kronig-penney-model.pdf" data-title="Kronig&ndash;Penney Model: Kronig&ndash;Penney model" data-reader="reader-video-kronig-penney-model" data-download="video-kronig-penney-model.pdf" aria-label="Read Kronig&ndash;Penney model here">
+                <img src="pdfs/video-kronig-penney-model.jpg" alt="First page of Kronig&ndash;Penney model" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Kronig&ndash;Penney model</div>
+                <div class="doc-meta">9 pages &middot; 1.3 MB</div>
+                <p>The model, the matching conditions at the deltas, Bloch's theorem, the band condition and its plots, and the periodic boundary condition.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-kronig-penney-model.pdf" data-title="Kronig&ndash;Penney Model: Kronig&ndash;Penney model" data-reader="reader-video-kronig-penney-model" data-download="video-kronig-penney-model.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-kronig-penney-model.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-kronig-penney-model.pdf" download="video-kronig-penney-model.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-kronig-penney-invariance-periodicity.pdf" data-title="Kronig&ndash;Penney Model: Invariance of the Hamiltonian and periodicity" data-reader="reader-video-kronig-penney-model" data-download="video-kronig-penney-invariance-periodicity.pdf" aria-label="Read Invariance of the Hamiltonian and periodicity here">
+                <img src="pdfs/video-kronig-penney-invariance-periodicity.jpg" alt="First page of Invariance of the Hamiltonian and periodicity" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Invariance of the Hamiltonian and periodicity</div>
+                <div class="doc-meta">2 pages &middot; 280 KB</div>
+                <p>Why the invariance of the Hamiltonian under translations makes the probability density periodic.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-kronig-penney-invariance-periodicity.pdf" data-title="Kronig&ndash;Penney Model: Invariance of the Hamiltonian and periodicity" data-reader="reader-video-kronig-penney-model" data-download="video-kronig-penney-invariance-periodicity.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-kronig-penney-invariance-periodicity.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-kronig-penney-invariance-periodicity.pdf" download="video-kronig-penney-invariance-periodicity.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="reader" id="reader-video-kronig-penney-model" hidden></div>
+        </div>
+      </details>
+    </article>
+    <article class="video" id="why-wave-functions-are-continuous">
+      <div class="video-main">
+        <a class="yt-thumb" href="https://www.youtube.com/watch?v=tvzfx-iXeYk" target="_blank" rel="noopener" aria-label="Watch Why Wave Functions Are Continuous, and Solving the Schr&ouml;dinger Equation with Complete Rigour on YouTube">
+          <img src="https://i.ytimg.com/vi/tvzfx-iXeYk/hqdefault.jpg" alt="" loading="lazy">
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-len">1:04:08</span>
+        </a>
+        <div class="video-head">
+          <div class="video-title" role="heading" aria-level="2"><a href="https://www.youtube.com/watch?v=tvzfx-iXeYk" target="_blank" rel="noopener">Why Wave Functions Are Continuous, and Solving the Schr&ouml;dinger Equation with Complete Rigour</a></div>
+          <div class="video-meta">Quantum mechanics &middot; January 2023 &middot; 1:04:08</div>
+          <a class="btn" href="https://www.youtube.com/watch?v=tvzfx-iXeYk" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        <div class="video-desc">
+          <p>Why must a wave function be continuous, and when is its derivative continuous too? Textbooks
+          impose these as rules; here I derive them from the Schr&ouml;dinger equation with real analysis, and
+          then solve the standard problems rigorously.</p>
+          <p><b>Uniqueness.</b> Writing \(\varphi''=\tfrac{2m}{\hbar^2}(V-E)\varphi\) as a system of two
+          first-order equations, the contraction principle and Picard's theorem give a unique solution wherever
+          the right side is Lipschitz, which holds where \(V\) is differentiable. The initial conditions are
+          fixed indirectly, by how a wave function must behave.</p>
+          <p><b>How a wave function must behave.</b> From \(\int|\varphi|^2=1\): I prove that if \(f\to L\ne0\)
+          at infinity the integral diverges, and give a function with no limit at infinity whose integral still
+          converges, so a wave function is taken to vanish at \(\pm\infty\). With Lebesgue's criterion for
+          Riemann integrability (bounded, with a set of discontinuities of measure zero), an integrable
+          \(|\varphi|^2\) means that \(\varphi\) is finite, with at most a null set of discontinuities. I also
+          explain why the Dirac delta, integrable only as a distribution, cannot be a wave function.</p>
+          <p><b>Continuity from the fundamental theorem of calculus.</b> Where \(V\) is bounded,
+          \(\varphi''\) is Riemann integrable, so \(\varphi'=\int\varphi''\) is continuous and \(\varphi\) is
+          differentiable, hence continuous; for a finite well, \(\varphi\) and \(\varphi'\) are continuous
+          everywhere even though \(V\) jumps. I then solve the finite well, the infinite well as its limit
+          \(V_0\to\infty\), and the delta well \(V=-V_0\delta(q)\). There, integrating across \(0\) shows that
+          \(\varphi\) is still continuous while \(\varphi'\) jumps by \(-\tfrac{2m}{\hbar^2}V_0\varphi(0)\),
+          which leaves a single bound state, with \(E=-mV_0^2/(2\hbar^2)\).</p>
+        </div>
+      </div>
+      <details class="video-notes">
+        <summary>My notes for this video</summary>
+        <div class="video-notes-body">
+          <div class="docs">
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-wave-function-continuity.pdf" data-title="Why Wave Functions Are Continuous, and Solving the Schr&ouml;dinger Equation with Complete Rigour: Wave function&rsquo;s continuity" data-reader="reader-video-why-wave-functions-are-continuous" data-download="video-wave-function-continuity.pdf" aria-label="Read Wave function&rsquo;s continuity here">
+                <img src="pdfs/video-wave-function-continuity.jpg" alt="First page of Wave function&rsquo;s continuity" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Wave function&rsquo;s continuity</div>
+                <div class="doc-meta">15 pages &middot; 2.4 MB</div>
+                <p>Uniqueness, how a wave function must behave, why it is continuous, and the finite, infinite and delta wells.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-wave-function-continuity.pdf" data-title="Why Wave Functions Are Continuous, and Solving the Schr&ouml;dinger Equation with Complete Rigour: Wave function&rsquo;s continuity" data-reader="reader-video-why-wave-functions-are-continuous" data-download="video-wave-function-continuity.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-wave-function-continuity.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-wave-function-continuity.pdf" download="video-wave-function-continuity.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-wave-function-proof-of-the-theory.pdf" data-title="Why Wave Functions Are Continuous, and Solving the Schr&ouml;dinger Equation with Complete Rigour: Proof of the theory" data-reader="reader-video-why-wave-functions-are-continuous" data-download="video-wave-function-proof-of-the-theory.pdf" aria-label="Read Proof of the theory here">
+                <img src="pdfs/video-wave-function-proof-of-the-theory.jpg" alt="First page of Proof of the theory" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Proof of the theory</div>
+                <div class="doc-meta">2 pages &middot; 280 KB</div>
+                <p>Why a function with a nonzero limit at infinity cannot have a convergent integral, and a function with no limit whose integral converges.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-wave-function-proof-of-the-theory.pdf" data-title="Why Wave Functions Are Continuous, and Solving the Schr&ouml;dinger Equation with Complete Rigour: Proof of the theory" data-reader="reader-video-why-wave-functions-are-continuous" data-download="video-wave-function-proof-of-the-theory.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-wave-function-proof-of-the-theory.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-wave-function-proof-of-the-theory.pdf" download="video-wave-function-proof-of-the-theory.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="reader" id="reader-video-why-wave-functions-are-continuous" hidden></div>
+        </div>
+      </details>
+    </article>
+    <article class="video" id="implicit-function-theorem">
+      <div class="video-main">
+        <a class="yt-thumb" href="https://www.youtube.com/watch?v=vugPm-wI9Iw" target="_blank" rel="noopener" aria-label="Watch Intuition Behind the Implicit Function Theorem and Families of Curves on YouTube">
+          <img src="https://i.ytimg.com/vi/vugPm-wI9Iw/hqdefault.jpg" alt="" loading="lazy">
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-len">20:39</span>
+        </a>
+        <div class="video-head">
+          <div class="video-title" role="heading" aria-level="2"><a href="https://www.youtube.com/watch?v=vugPm-wI9Iw" target="_blank" rel="noopener">Intuition Behind the Implicit Function Theorem and Families of Curves</a></div>
+          <div class="video-meta">Calculus &middot; May 2022 &middot; 20:39</div>
+          <a class="btn" href="https://www.youtube.com/watch?v=vugPm-wI9Iw" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        <div class="video-desc">
+          <p>An introduction to families of curves and the implicit function theorem, built on the
+          derivative matrix.</p>
+          <p><b>The theorem.</b> The level curves \(f(x,y)=c\) form a family of curves that do not intersect,
+          and the question is when such a curve is, near a point, the graph of a function \(y=g(x)\). For
+          \(f:U\subset\mathbb{R}^{n+m}\to\mathbb{R}^m\) of class \(C^r\) with \(f(x_0,y_0)=z_0\), the implicit
+          function theorem gives a unique \(C^r\) function \(y=g(x)\) near \((x_0,y_0)\) with
+          \(f(x,g(x))=z_0\), whenever the \(m\times m\) matrix \([\partial f_i/\partial y_j]\) is invertible at
+          \((x_0,y_0)\). The uniqueness is only local: several branches can pass near the same point.</p>
+          <p><b>Worked examples.</b> For \(f(x,y)=xy+x^2y^3=c\), I check that the partial derivatives exist and
+          are continuous, so \(f\) is \(C^1\), and find where the theorem fails: \(\partial f/\partial
+          y=x+3x^2y^2=0\), on the line \(x=0\) and along the curve \(y^2=-1/(3x)\). The plots show exactly this:
+          the level curves turn back where they meet \(y^2=-1/(3x)\), so there \(y\) is not locally a function
+          of \(x\). For a change of variables \(x=f_1(s,t)\), \(y=f_2(s,t)\), the theorem applied to
+          \(F=(x-f_1,\,y-f_2)\) gives \(s\) and \(t\) as \(C^r\) functions of \(x\) and \(y\) wherever
+          \(\frac{\partial f_1}{\partial s}\frac{\partial f_2}{\partial t}\ne\frac{\partial f_1}{\partial t}
+          \frac{\partial f_2}{\partial s}\), and I compute the curve where this fails for a polynomial
+          example.</p>
+          <p><b>Optional sections.</b> The directional derivative and the derivative matrix \(T\), with
+          \(Df=Tu\); why a corner is not differentiable (the forward and backward slopes differ); that
+          continuous partial derivatives give differentiability; and that differentiability implies
+          continuity.</p>
+        </div>
+      </div>
+      <details class="video-notes">
+        <summary>My notes for this video</summary>
+        <div class="video-notes-body">
+          <div class="docs">
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-ift-motivation.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Motivation" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-motivation.pdf" aria-label="Read Motivation here">
+                <img src="pdfs/video-ift-motivation.jpg" alt="First page of Motivation" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Motivation</div>
+                <div class="doc-meta">4 pages &middot; 810 KB</div>
+                <p>Families of curves, and where the first example, xy + x&sup2;y&sup3; = c, defines y as a function of x.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-ift-motivation.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Motivation" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-motivation.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-ift-motivation.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-ift-motivation.pdf" download="video-ift-motivation.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-ift-implicit-function-theorem.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Implicit function theorem" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-implicit-function-theorem.pdf" aria-label="Read Implicit function theorem here">
+                <img src="pdfs/video-ift-implicit-function-theorem.jpg" alt="First page of Implicit function theorem" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Implicit function theorem</div>
+                <div class="doc-meta">4 pages &middot; 830 KB</div>
+                <p>The statement of the theorem and the uniqueness it gives.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-ift-implicit-function-theorem.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Implicit function theorem" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-implicit-function-theorem.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-ift-implicit-function-theorem.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-ift-implicit-function-theorem.pdf" download="video-ift-implicit-function-theorem.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-ift-examples-to-explore.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Examples to explore" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-examples-to-explore.pdf" aria-label="Read Examples to explore here">
+                <img src="pdfs/video-ift-examples-to-explore.jpg" alt="First page of Examples to explore" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Examples to explore</div>
+                <div class="doc-meta">1 page &middot; 190 KB</div>
+                <p>The two problems worked out in the video.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-ift-examples-to-explore.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Examples to explore" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-examples-to-explore.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-ift-examples-to-explore.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-ift-examples-to-explore.pdf" download="video-ift-examples-to-explore.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-ift-plot.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Plot" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-plot.pdf" aria-label="Read Plot here">
+                <img src="pdfs/video-ift-plot.jpg" alt="First page of Plot" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Plot</div>
+                <div class="doc-meta">2 pages &middot; 400 KB</div>
+                <p>The level curves of the first example, and where they turn back.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-ift-plot.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Plot" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-plot.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-ift-plot.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-ift-plot.pdf" download="video-ift-plot.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-ift-po.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: PO" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-po.pdf" aria-label="Read PO here">
+                <img src="pdfs/video-ift-po.jpg" alt="First page of PO" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">PO</div>
+                <div class="doc-meta">4 pages &middot; 580 KB</div>
+                <p>The second example: s and t as functions of x and y.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-ift-po.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: PO" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-po.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-ift-po.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-ift-po.pdf" download="video-ift-po.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-ift-differentiability-and-continuity.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Differentiability and continuity" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-differentiability-and-continuity.pdf" aria-label="Read Differentiability and continuity here">
+                <img src="pdfs/video-ift-differentiability-and-continuity.jpg" alt="First page of Differentiability and continuity" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Differentiability and continuity</div>
+                <div class="doc-meta">3 pages &middot; 580 KB</div>
+                <p>Directional derivatives, a corner that is not differentiable, and why differentiability implies continuity.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-ift-differentiability-and-continuity.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Differentiability and continuity" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-differentiability-and-continuity.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-ift-differentiability-and-continuity.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-ift-differentiability-and-continuity.pdf" download="video-ift-differentiability-and-continuity.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+            <figure class="doc">
+              <button class="thumb" type="button" data-pdf="pdfs/video-ift-derivative-matrix.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Derivative matrix" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-derivative-matrix.pdf" aria-label="Read Derivative matrix here">
+                <img src="pdfs/video-ift-derivative-matrix.jpg" alt="First page of Derivative matrix" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">Derivative matrix</div>
+                <div class="doc-meta">1 page &middot; 170 KB</div>
+                <p>The derivative matrix T, with Df = Tu.</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/video-ift-derivative-matrix.pdf" data-title="Intuition Behind the Implicit Function Theorem and Families of Curves: Derivative matrix" data-reader="reader-video-implicit-function-theorem" data-download="video-ift-derivative-matrix.pdf">Read here</button>
+                  <a class="btn" href="pdfs/video-ift-derivative-matrix.pdf" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="pdfs/video-ift-derivative-matrix.pdf" download="video-ift-derivative-matrix.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="reader" id="reader-video-implicit-function-theorem" hidden></div>
+        </div>
+      </details>
+    </article>
+  </main>
+  <footer class="wrap">
+    <span>&copy; 2026 Rafid Bin Azad &middot; Dhaka</span>
+    <ul class="social">
+        <li><a href="mailto:rafidbinazadon@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@rafidbinazad5321" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a></li>
+    </ul>
+  </footer>
+  <script src="assets/reader.js" defer></script>
+</body>
+</html>

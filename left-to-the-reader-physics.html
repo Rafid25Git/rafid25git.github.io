@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Left to the Reader (Physics) | Rafid Bin Azad</title>
+  <meta name="description" content="Personal website of Rafid Bin Azad.">
+  <meta property="og:title" content="Left to the Reader (Physics) | Rafid Bin Azad">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <div class="id">
+      <div class="monogram" aria-hidden="true">RA</div>
+      <div>
+        <h1 class="name"><a href="./">Rafid Bin Azad</a></h1>
+      </div>
+    </div>
+  </header>
+  <nav class="wrap" aria-label="Main">
+    <ul class="nav">
+      <li><a href="./">About</a></li>
+      <li><a href="left-to-the-reader.html">Left to the Reader (Math)</a></li>
+      <li><a href="left-to-the-reader-physics.html" class="active">Left to the Reader (Physics)</a></li>
+      <li><a href="old-problems.html">Old Problems</a></li>
+      <li><a href="old-notes.html">Old Notes</a></li>
+      <li><a href="youtube-videos.html">YouTube Videos</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <h1>Left to the Reader (Physics)</h1>
+    <p class="lede">Physics from the books I have studied, connected with mathematical rigour.</p>
+
+    <p>Here I have collected notes in which I connect the physics in the books I have studied with
+    mathematical rigour, and explain the physics in depth. Each entry has a short overview, my typeset
+    notes, and the book pages with my annotations.</p>
+
+    <div class="legend-row">
+      <div class="legend">
+        <span><span class="chip complete">Complete</span> completed work</span>
+        <span><span class="chip partial">Attempt</span> attempted work</span>
+      </div>
+      <button type="button" class="btn toggle-all" data-toggle-all>Expand all</button>
+    </div>
+
+    <details class="note" id="weinberg-symmetries-and-stones-theorem">
+      <summary>
+        <span class="t">From Weinberg&rsquo;s Symmetries to Stone&rsquo;s Theorem</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Weinberg, <i>The Quantum Theory of Fields</i>, Vol. 1, &sect;&sect;2.2&ndash;2.4; Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, &sect;5.3 and Supplements 8.4A&ndash;8.4B &middot; 2025</span>
+        <span class="field">Field: Quantum field theory and functional analysis</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#weinberg-symmetries-and-stones-theorem">rafid25git.github.io/left-to-the-reader-physics.html#weinberg-symmetries-and-stones-theorem</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader-physics.html#weinberg-symmetries-and-stones-theorem">Copy link</button>
+        </div>
+        <p>In Sections 2.2&ndash;2.4 of <i>The Quantum Theory of Fields</i>, Weinberg lets a symmetry act on
+        the Hilbert space of states by a unitary operator \(U(T(\theta))\), which near the identity he writes
+        as a power series \(1+i\theta^at_a+\cdots\) with Hermitian generators \(t_a\); for the
+        Poincar&eacute; group these are \(J^{\rho\sigma}\) and \(P^\rho\). He states these things the way a
+        physicist does. To understand them as mathematics, I read alongside them Section 5.3 of Abraham,
+        Marsden and Ratiu (the Lorentz group, and the unitary group of a Hilbert space with Stone's and
+        Nelson's theorems) and their Supplements 8.4A&ndash;8.4B on unbounded operators and Stone's
+        theorem. The notes match each piece of Weinberg with a piece of this mathematics.</p>
+
+        <p><b>From generators to Stone's theorem.</b> A unitary representation is an action of the group by
+        unitary maps, so each one-parameter subgroup \(t\mapsto\rho(\exp t\xi)\) is a continuous
+        one-parameter unitary group. By Stone's theorem it is \(e^{tA}\) with \(A=iA'\) skew-adjoint, and
+        \(A'\) is Weinberg's Hermitian generator. In infinite dimensions such generators are usually
+        unbounded, which is why closed operators, adjoints, and the difference between symmetric and
+        self-adjoint come first.</p>
+
+        <p><b>The Lorentz group.</b> From the Minkowski metric I derived \(L^TSL=S\), wrote the Lorentz group
+        as the level set of the submersion \(\psi(P)=P^TSP\), found its dimension \(16-10=6\) and its Lie
+        algebra \(SA+A^TS=0\), showed that conjugation preserves the Lie algebra, and found the block form of
+        its elements: three rotations and three boosts. This is Weinberg's antisymmetry
+        \(\omega_{\mu\nu}=-\omega_{\nu\mu}\), and the reason there are six \(J^{\rho\sigma}=-J^{\sigma\rho}\).</p>
+
+        <p><b>The power series, and the operator theory.</b> With Nelson's theorem and Varadarajan's product
+        of exponentials \(\exp(t_1X_1)\cdots\exp(t_mX_m)\), I showed that on Nelson's dense subspace
+        \(U(T(\theta))\psi\) is \(C^\infty\) in the parameters, so it has a Taylor expansion to any order;
+        the full series converges for analytic vectors, and for abelian groups
+        \(U(T(\theta))=\exp(it_a\theta^a)\) holds for all \(\theta\). I also proved the facts about unbounded
+        operators that the book calls easy to see (the closability criterion, the uniqueness of the adjoint,
+        that self-adjoint operators are closed, that symmetric operators are closable with symmetric
+        closure), a step of Proposition 8.4.12, and that \(\tfrac{d}{dt}U_tx=iAU_tx\) at every time, not
+        only at \(t=0\).</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/weinberg-symmetries-stone-notes.pdf" data-title="Weinberg's symmetries and Stone's theorem: notes" data-reader="reader-weinberg-symmetries-stone" data-download="weinberg-symmetries-stone-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/weinberg-symmetries-stone-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 11 pages &middot; 380 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work; orange boxes show what does not work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/weinberg-symmetries-stone-notes.pdf" data-title="Weinberg's symmetries and Stone's theorem: notes" data-reader="reader-weinberg-symmetries-stone" data-download="weinberg-symmetries-stone-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/weinberg-symmetries-stone-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/weinberg-symmetries-stone-notes.pdf" download="weinberg-symmetries-stone-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/weinberg-symmetries-stone-annotated.pdf" data-title="Weinberg's symmetries and Stone's theorem: annotated pages" data-reader="reader-weinberg-symmetries-stone" data-download="weinberg-symmetries-stone-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/weinberg-symmetries-stone-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 15 pages &middot; 2.6 MB</div>
+              <p>Pages 53&ndash;55 and 58&ndash;59 of Weinberg, and pages 337&ndash;338, 495&ndash;500 and 502&ndash;503 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/weinberg-symmetries-stone-annotated.pdf" data-title="Weinberg's symmetries and Stone's theorem: annotated pages" data-reader="reader-weinberg-symmetries-stone" data-download="weinberg-symmetries-stone-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/weinberg-symmetries-stone-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/weinberg-symmetries-stone-annotated.pdf" download="weinberg-symmetries-stone-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-weinberg-symmetries-stone" hidden></div>
+      </div>
+    </details>
+
+    <!-- To add an entry, add a dict to PHYSICS_ENTRIES in build.py (and the PDFs and covers to pdfs/), then
+         run python3 build.py .   -->
+  </main>
+  <footer class="wrap">
+    <span>&copy; 2026 Rafid Bin Azad &middot; Dhaka</span>
+    <ul class="social">
+        <li><a href="mailto:rafidbinazadon@gmail.com" title="Email" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@rafidbinazad5321" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a></li>
+    </ul>
+  </footer>
+  <script src="assets/reader.js" defer></script>
+</body>
+</html>

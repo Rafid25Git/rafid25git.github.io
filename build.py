@@ -1,0 +1,1122 @@
+"""Generate the static pages for rafid25git.github.io from one shared masthead.
+
+Edit the CONTENT strings below and re-run:  python3 build.py site
+"""
+import pathlib, sys
+
+OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "site")
+
+NAME = "Rafid Bin Azad"
+SITE_URL = "https://rafid25git.github.io"   # public address, used for the copyable entry links
+EMAIL = "rafidbinazadon@gmail.com"
+PHOTO = "assets/pfp.jpg"        # set HAS_PHOTO = True after uploading a photo here
+HAS_PHOTO = False
+
+PAGES = [
+    ("index.html", "About"),
+    ("left-to-the-reader.html", "Left to the Reader (Math)"),
+    ("left-to-the-reader-physics.html", "Left to the Reader (Physics)"),
+    ("old-problems.html", "Old Problems"),
+    ("old-notes.html", "Old Notes"),
+    ("youtube-videos.html", "YouTube Videos"),
+]
+# The Research page is removed for now. To restore it, add ("research.html", "Research") above
+# and the line page("research.html", "Research", RESEARCH) near the end of this file.
+
+ICONS = {
+    "email": '<svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>',
+    "github": '<svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>',
+    "youtube": '<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>',
+}
+
+SOCIAL = [("youtube", "https://www.youtube.com/@rafidbinazad5321", "YouTube")]   # footer icons; GitHub removed
+if EMAIL:
+    SOCIAL.insert(0, ("email", f"mailto:{EMAIL}", "Email"))
+
+KATEX = """  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\\\(',right:'\\\\)',display:false}]});"></script>"""
+
+
+def masthead(active):
+    initials = NAME.split()[0][0] + NAME.split()[-1][0]
+    mono = (f'<img class="monogram" src="{PHOTO}" alt="{NAME}">' if HAS_PHOTO
+            else f'<div class="monogram" aria-hidden="true">{initials}</div>')
+    nav = "\n".join(
+        f'      <li><a href="{"./" if f == "index.html" else f}"'
+        f'{" class=\"active\"" if f == active else ""}>{label}</a></li>'
+        for f, label in PAGES)
+    return f"""  <header class="masthead wrap">
+    <div class="id">
+      {mono}
+      <div>
+        <h1 class="name"><a href="./">{NAME}</a></h1>
+      </div>
+    </div>
+  </header>
+  <nav class="wrap" aria-label="Main">
+    <ul class="nav">
+{nav}
+    </ul>
+  </nav>"""
+
+
+VIEWER_JS = """  <script src="assets/reader.js" defer></script>"""
+
+
+def page(fname, title, body, math=False):
+    full_title = NAME if fname == "index.html" else f"{title} | {NAME}"
+    soc = "\n".join(
+        f'        <li><a href="{u}" title="{t}" aria-label="{t}"'
+        f'{"" if u.startswith("mailto") else " target=\"_blank\" rel=\"noopener\""}>{ICONS[k]}</a></li>'
+        for k, u, t in SOCIAL)
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{full_title}</title>
+  <meta name="description" content="Personal website of {NAME}.">
+  <meta property="og:title" content="{full_title}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="style.css">
+{KATEX if math else ""}
+</head>
+<body>
+{masthead(fname)}
+  <main class="wrap">
+{body}
+  </main>
+  <footer class="wrap">
+    <span>&copy; 2026 {NAME} &middot; Dhaka</span>
+    <ul class="social">
+{soc}
+    </ul>
+  </footer>
+{VIEWER_JS if 'data-pdf=' in body else ""}
+</body>
+</html>
+"""
+    (OUT / fname).write_text(html, encoding="utf-8")
+
+
+YOUTUBE_URL = "https://www.youtube.com/@rafidbinazad5321"
+
+ABOUT = f"""    <h1>About Me</h1>
+
+    <p>I am {NAME}, from Dhaka, Bangladesh. I hold an MSc in Theoretical Physics from the University of
+    Dhaka (2026) and a BSc in Electrical and Electronic Engineering from Bangladesh University of
+    Engineering and Technology, BUET (2024).</p>
+
+    <p>In <a href="left-to-the-reader.html">Left to the Reader (Math)</a>, I collect a few of the many
+    proofs I have worked out: proofs that the books I have studied leave unfinished, only sketch, or set as
+    exercises, together with corrections of mistakes I found in those books. In
+    <a href="left-to-the-reader-physics.html">Left to the Reader (Physics)</a>, I connect the physics in
+    books with mathematical rigour and explain the physics in depth. Every entry has a short overview, my
+    typeset notes, and the book pages with my annotations. <a href="old-notes.html">Old Notes</a>
+    currently holds my handwritten notes on number theory and combinatorics, written for mathematical
+    olympiads in school and college.</p>
+
+    <p>I also explain topics in mathematics, physics and engineering on YouTube; the videos, and the notes
+    I made for them, are on the <a href="youtube-videos.html">YouTube Videos</a> page.</p>
+
+    <p class="contact-lines">Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>
+    YouTube: <a href="{YOUTUBE_URL}" target="_blank" rel="noopener">youtube.com/@rafidbinazad5321</a></p>"""
+
+RESEARCH = """    <h1>Research</h1>
+    <p class="lede">Solution spaces of geometric field equations, and the symmetries that obstruct them.</p>
+
+    <h2>MSc Thesis &middot; 2026</h2>
+    <div class="entry">
+      <div class="when">Univ. of Dhaka</div>
+      <div>
+        <div class="title">Linearization Stability of the Bach Equation in Conformal Gravity</div>
+        <div class="meta">Supervisor: Dr. Siddiqur Rahman Milon, Oklahoma State University</div>
+      </div>
+    </div>
+    <blockquote class="abstract">
+      <span class="label">Summary</span>
+      An equation is linearization stable at a solution when every solution of its linearization is
+      tangent to a genuine curve of exact solutions. For the vacuum Einstein equations the obstruction
+      is governed by Killing fields. The thesis studies the corresponding problem for the Bach equation
+      of conformal (Weyl) gravity, and conjectures that the obstruction space is isomorphic to the space
+      of conformal Killing fields.
+    </blockquote>
+
+    <h2>Methods</h2>
+    <p>Sobolev spaces and elliptic regularity; the Fredholm alternative and spectral theory of
+    self-adjoint operators; the transverse-traceless decomposition of symmetric 2-tensors; Hodge theory;
+    and the implicit function and submersion theorems on Banach manifolds.</p>
+
+    <h2>Interests</h2>
+    <ul class="tags">
+      <li>Geometric analysis</li>
+      <li>Constraint equations</li>
+      <li>Linearization stability</li>
+      <li>Conformal method &amp; gluing</li>
+      <li>Lorentzian geometry</li>
+      <li>Weyl &amp; conformal gravity</li>
+      <li>Banach &amp; Fr&eacute;chet manifolds</li>
+      <li>Symmetric spaces</li>
+      <li>Clifford&ndash;Klein forms</li>
+    </ul>"""
+
+# ---- Left to the Reader: completed proofs from books -------------------------
+# Each entry has a short overview and two PDFs in pdfs/:
+#   pdfs/<slug>-notes.pdf      typeset notes        (+ pdfs/<slug>-notes.jpg, a cover image)
+#   pdfs/<slug>-annotated.pdf  book pages + notes   (+ pdfs/<slug>-annotated.jpg)
+# Status is "complete" or "attempt". Maths: \( ... \) inline, $$ ... $$ displayed.
+# Entries appear on the page in the order of this list.
+import os
+
+AMR = "Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>"
+RUDIN = "Rudin, <i>Real and Complex Analysis</i>"
+NOTES_STD = "Yellow boxes are my notes and green boxes my main work."
+
+ENTRIES = [
+    dict(
+        anchor="invariant-sets-and-ftoc",  # link: left-to-the-reader.html#invariant-sets-and-ftoc
+        slug="invariant-sets-ftoc", status="complete",
+        title="Invariant Sets and the Fundamental Theorem of Calculus",
+        short="Invariant Sets and FTOC",
+        field="Dynamical systems and measure theory",
+        src=AMR + ", Supplement 4.1B, Thm. 4.1.28 &middot; " + RUDIN + ", Ch. 7",
+        overview=r"""
+        <p>Theorem 4.1.28 of Abraham, Marsden and Ratiu, a criterion going back to Nagumo, says when a
+        relatively closed set \(G\) is forward-invariant under the flow of a locally Lipschitz vector
+        field \(X\) on a Banach space: exactly when
+        $$\lim_{h\downarrow 0}\frac{d\big(x+hX(x),\,G\big)}{h}=0 \quad\text{locally uniformly on } G.$$
+        The book proves it only for \(E=\mathbb{R}^n\) and passes quickly over its final step. I worked
+        through the proof line by line and filled in both gaps.</p>
+
+        <p><b>The Banach-space case.</b> The proof uses a point of \(G\) nearest to \(F_t(x)\), which
+        exists in \(\mathbb{R}^n\) by compactness but may not exist in infinite dimensions. I replace it
+        with an almost-nearest point \(y_h\) chosen for each step size, and make every estimate uniform
+        over a neighbourhood, using the exponential Lipschitz bound on the flow and the integral form of
+        an integral curve. This is exactly where the hypothesis has to be locally uniform rather than
+        pointwise.</p>
+
+        <p><b>From the Dini bound to Gronwall.</b> With \(\varphi(t)=d(F_t(x),G)\), the book goes from
+        \(\limsup_{h\downarrow 0}\,\big(\varphi(t+h)-\varphi(t)\big)/h\le K\varphi(t)\) straight to
+        Gronwall's inequality, which needs the fundamental theorem of calculus for a function not known
+        to be differentiable. Using Chapter 7 of Rudin, I show that \(\varphi\) is absolutely continuous:
+        after adding a linear term it is nondecreasing (a lemma I prove with the intermediate value
+        theorem) and has bounded difference quotients, so it maps sets of measure zero to sets of measure zero (Lemma 7.25,
+        Theorem 7.18). FTOC then holds (Theorem 7.20), and Gronwall gives \(\varphi\equiv 0\).</p>
+
+        """,
+        notes_pages=9, notes_desc="The full argument in both parts. Yellow boxes are my notes; green boxes connect the proof to Rudin.",
+        ann_pages=4, ann_desc="Pages 228&ndash;229 of Abraham&ndash;Marsden&ndash;Ratiu and pages 146 and 153 of Rudin, with my notes in the margins.",
+    ),
+    dict(
+        anchor="automorphisms-of-function-algebras",  # link: left-to-the-reader.html#automorphisms-of-function-algebras
+        slug="automorphisms-function-algebras", status="complete",
+        title="Automorphisms of Function Algebras: Smoothness in the Banach Case",
+        short="Automorphisms of function algebras",
+        field="Global analysis on Banach manifolds",
+        src=AMR + ", Supplement 4.2C, Thm. 4.2.36",
+        overview=r"""
+        <p>Theorem 4.2.36 of Abraham, Marsden and Ratiu states that on a finite-dimensional, paracompact,
+        second countable manifold \(M\), every algebra automorphism \(\alpha\) of the algebra
+        \(\mathcal{F}(M)\) of smooth real functions is of the form \(\alpha(f)=f\circ\varphi\) for a unique
+        diffeomorphism \(\varphi\) of \(M\). The book remarks that a similar theorem holds for Banach
+        manifolds, and says only that the infinite-dimensional case proceeds in a similar way. I worked
+        through the whole proof and proved the step that is not given: the smoothness of \(\varphi\) when
+        \(M\) is a Banach manifold.</p>
+
+        <p><b>Smoothness in the Banach case.</b> Writing \(\varphi\) in charts as \(B\), the hypothesis
+        only gives that \(T\circ B\) is smooth for every continuous linear functional \(T\) on the model
+        space \(E\). To show that \(B\) itself is smooth, I treated the difference quotients of \(B\) as
+        elements of the bidual \(E^{**}\). The uniform boundedness principle turns the control for each
+        functional into bounds in norm, and with the Hahn&ndash;Banach theorem and the completeness of \(E\)
+        this gives a bounded G&acirc;teaux derivative. The same argument along convergent sequences shows
+        that this derivative is continuous in the operator norm, so \(B\) is \(C^1\); repeating it at every
+        order gives \(C^\infty\).</p>
+
+        <p>I also filled in the smaller steps of the book's argument: why every nonzero homomorphism
+        \(\mathcal{F}(M)\to\mathbb{R}\) is evaluation at a unique point (through maximal ideals), why
+        \(\alpha(1)=1\), and why this lemma carries over to Banach manifolds when bounded functions are
+        used.</p>""",
+        notes_pages=6, notes_desc="The full argument. Yellow boxes are my notes; the green box is my proof of the Banach case.",
+        ann_pages=4, ann_desc="Pages 254&ndash;257 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="measure-and-volume-integral",  # link: left-to-the-reader.html#measure-and-volume-integral
+        slug="measure-volume-integral", status="complete",
+        title="Measure and the Volume Integral",
+        short="Measure and the volume integral",
+        field="Measure theory on manifolds",
+        src=AMR + ", &sect;8.1, Thm. 8.1.9, Props. 8.1.10&ndash;8.1.11 &middot; " + RUDIN + " &middot; 2026",
+        overview=r"""
+        <p>Section 8.1 of Abraham, Marsden and Ratiu defines the integral \(\int_M f\mu\) of a compactly
+        supported function on a volume manifold \((M,\mu)\) and states that it comes from a unique measure
+        \(m_\mu\) (Theorem 8.1.9). Existence is left to books on measure theory and uniqueness is only
+        sketched. Propositions 8.1.10 and 8.1.11 then pass from continuous to integrable functions with only
+        &ldquo;as in the proof of Theorem 8.1.9&rdquo; and &ldquo;by uniqueness&rdquo;, and the proof of
+        8.1.11 ends with \(J_\mu F_t=1\) without an argument.</p>
+
+        <p><b>Connection with Rudin.</b> I showed that Theorem 8.1.9 is Rudin's Riesz representation theorem
+        (Theorem 2.14) in this setting: a manifold is locally compact and Hausdorff,
+        \(f\mapsto\int_M f\mu\) is a positive linear functional on \(C_c(M)\), and the measure obtained is
+        regular and unique.</p>
+
+        <p><b>The main lemma.</b> I proved the identity behind &ldquo;by uniqueness&rdquo;: if
+        \(\int f\mu=\int(f\circ F)H\mu\) for every continuous \(f\) with compact support, where \(F\) is a
+        homeomorphism and \(H\ge 0\) is continuous, then \(\int h\,dm_\mu=\int(h\circ F)H\,dm_\mu\) for every
+        measurable \(h\ge 0\), and hence for every \(h\in L^1(m_\mu)\). The proof treats \(H\,dm_\mu\) as a new
+        measure and uses monotone convergence, outer regularity and simple functions. The lemma gives
+        Propositions 8.1.10 and 8.1.11, and from it I proved that \(J_\mu F_t=1\). I also replaced a
+        decreasing sequence of functions used in the book, which cannot exist, by an increasing one.</p>""",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=3, ann_desc="Pages 450&ndash;452 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="lusins-theorem",  # link: left-to-the-reader.html#lusins-theorem
+        slug="lusin-theorem", status="attempt",
+        title="Lusin&rsquo;s Theorem, and an Attempt to Improve Its Corollary",
+        short="Lusin's theorem",
+        field="Measure theory",
+        src=RUDIN + ", &sect;1.17 and &sect;&sect;2.24&ndash;2.25 &middot; 2022, 2024&ndash;25",
+        overview=r"""
+        <p>Lusin's theorem says that a measurable function agrees with a continuous function outside a set
+        of arbitrarily small measure, and its corollary gives continuous functions that converge to it
+        almost everywhere. Rudin's proof is short and leaves many steps to the reader.</p>
+
+        <p><b>The proof (2022).</b> I worked out every step. The main one is Rudin's unexplained claim that
+        the functions \(2^n t_n\) are characteristic functions: \(2^n t_n(x)\) is the \(n\)-th binary digit
+        of \(f(x)\). I also checked where the compact and open sets come from (the regularity in
+        Theorem 2.14), why the sum of the bump functions is continuous with compact support (the
+        Weierstrass M-test), how each special assumption is removed, and the Borel&ndash;Cantelli step in the
+        corollary.</p>
+
+        <p><b>The attempt (2024&ndash;25).</b> I tried to improve the corollary from convergence almost
+        everywhere to convergence at every point, by choosing a subsequence with a transfinite diagonal
+        argument. The attempt fails, and the stronger statement is false: a limit of continuous functions at
+        every point is of Baire class one, and if a set \(E\) and its complement both have positive measure
+        in every interval, then \(\chi_E\) is not equal almost everywhere to such a limit. The notes show
+        where my argument breaks and what decides the question: an exceptional set of fewer than
+        \(\mathfrak{s}\) points (the splitting number), in particular a countable one, always works, while a
+        set of the size of the continuum can fail.</p>""",
+        notes_pages=7, notes_desc="Yellow boxes are my notes and green boxes my main work; the orange box is my original 2024&ndash;25 attempt.",
+        ann_pages=7, ann_desc="Pages 16 and 55&ndash;57 of Rudin with my notes, and pages of my working from 2022.",
+    ),
+    dict(
+        anchor="continuous-extension-of-functions",  # link: left-to-the-reader.html#continuous-extension-of-functions
+        slug="continuous-extension-ftoc", status="complete",
+        title="Continuous Extension of Functions, and the Fundamental Theorem of Calculus",
+        short="Continuous extension and the FTOC",
+        field="Real analysis and calculus on Banach spaces",
+        src=AMR + ", &sect;2.3, Thm. 2.3.11 &middot; " + RUDIN + " &middot; 2024",
+        overview=r"""
+        <p>Abraham, Marsden and Ratiu prove the fundamental theorem of calculus for functions with values in
+        a Banach space (Theorem 2.3.11) in a few lines. I worked out the steps the proof leaves out: why
+        part (ii) needs the derivative to extend continuously to the closed interval (the book's integral is
+        defined only for continuous functions on a closed bounded interval), why \(t\mapsto\int_a^t g\) is
+        continuous up to the endpoints, and how the Hahn&ndash;Banach theorem reduces the final
+        &ldquo;elementary calculus&rdquo; to a real function with zero derivative.</p>
+
+        <p><b>A question of my own.</b> This led me to ask when a bounded continuous function on \((a,b)\)
+        with values in a Banach space extends continuously to \([a,b]\), and whether the extension is unique.
+        I tried three approaches: Lipschitz bounds with Cauchy sequences, which works; Lusin's and Tietze's
+        theorems from Rudin; and the Arzel&agrave;&ndash;Ascoli theorem. The last two do not work, and the
+        notes show where they go wrong. The answer is that the extension exists exactly when the function has
+        limits at \(a\) and \(b\), and it is then unique; the general version is Kuratowski's extension
+        theorem.</p>""",
+        notes_pages=7, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes are my original attempts that failed.",
+        ann_pages=3, ann_desc="Pages 72&ndash;73 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, including my solutions to Exercises 2.3-1 and 2.3-5, continued on an extra page.",
+    ),
+    dict(
+        anchor="evaluation-map-and-cr-norm",  # link: left-to-the-reader.html#evaluation-map-and-cr-norm
+        slug="evaluation-map-cr-norm", status="complete",
+        title=r"The Evaluation Map, and the \(C^r\) Norm on Function Spaces",
+        short="The evaluation map and the Cʳ norm",
+        field="Calculus on Banach spaces and function spaces",
+        src=AMR + ", &sect;2.4, Thm. 2.4.20 and Exercise 2.4-8 &middot; 2024",
+        overview=r"""
+        <p>At the end of Section 2.4, Abraham, Marsden and Ratiu use the converse of Taylor's theorem to show
+        that the evaluation map \(\mathrm{ev}(f,t)=f(t)\) on \(C^r\) maps of \(I=[0,1]\) is itself \(C^r\)
+        (Theorem 2.4.20). On the way they state that \(C^r(I;E)\) is a Banach space, leaving it as
+        Exercise 2.4-8, and that \(C^r(I;U)\) &ldquo;is checked to be open&rdquo;.</p>
+
+        <p><b>The space \(C^r(I;E)\).</b> The norm as printed takes the maximum over \(1\le i\le r\), which
+        gives only a seminorm; it must run over \(0\le i\le r\). I proved that \(C^r(I;E)\) is complete for
+        this norm, using uniform convergence of the derivatives, the integral form of the remainder and the
+        converse of Taylor's theorem, and filled in the book's second proof that \(D^rf(u)\) is symmetric.
+        My first proof that \(C^r(I;U)\) is open has a gap, which is marked; the notes give a short correct
+        proof, using that the \(C^r\) norm bounds the distance between two functions at every point and that
+        \(f(I)\) is at a positive distance from the complement of \(U\).</p>
+
+        <p><b>The evaluation map.</b> I treated the case \(r=0\) and the limit that the book states, and
+        observed that the converse of Taylor's theorem also needs the remainder to be continuous, which the
+        book does not check. The book's formula for the remainder has to be corrected, since as printed it is
+        not multilinear; with the corrected formula, continuity follows from the uniform continuity of
+        \(D^r(f+g)\) and \(D^rg\) on \(I\).</p>""",
+        notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes are my original attempts that do not work as written.",
+        ann_pages=3, ann_desc="Pages 90&ndash;91 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes continued on an extra page.",
+    ),
+    dict(
+        anchor="functional-derivatives-and-euler-lagrange",  # link: left-to-the-reader.html#functional-derivatives-and-euler-lagrange
+        slug="functional-derivative-euler-lagrange", status="complete",
+        title="Functional Derivatives and the General Euler&ndash;Lagrange Equation",
+        short="Functional derivatives and Euler–Lagrange",
+        field="Calculus of variations",
+        src=AMR + ", Supplement 2.4C &middot; 2024",
+        overview=r"""
+        <p>Supplement 2.4C of Abraham, Marsden and Ratiu introduces pairings between Banach spaces, the
+        functional derivative \(\delta f/\delta\varphi\) and the Euler&ndash;Lagrange equation. The book
+        derives the equation only for a density with first derivatives in one variable; the case of \(n\)
+        variables and the case of higher derivatives in one variable are obtained &ldquo;by a similar
+        argument&rdquo; and &ldquo;by an analogous argument&rdquo;.</p>
+
+        <p><b>The general equation.</b> I derived the Euler&ndash;Lagrange equation for a density that depends
+        on all partial derivatives of \(\varphi\) up to any order \(p\), in \(n\) variables, which contains
+        both cases of the book:
+        $$\frac{\delta f}{\delta\varphi}=\frac{\partial F}{\partial\varphi}+\sum_{t=1}^{p}(-1)^t\sum_{i_1\le\cdots\le i_t}\frac{\partial^t}{\partial x^{i_1}\cdots\partial x^{i_t}}\left(\frac{\partial F}{\partial\big(\partial^t\varphi/\partial x^{i_1}\cdots\partial x^{i_t}\big)}\right).$$
+        I differentiated under the integral and integrated each term by parts once for every derivative,
+        using Stokes' formula on an \(n\)-cell, with variations that vanish on \(\partial\Omega\) together
+        with their derivatives up to order \(p-1\).</p>
+
+        <p>I also checked the facts about pairings (strong non-degeneracy implies weak, the Hahn&ndash;Banach
+        step, reflexivity), proved that the \(L^2\) pairing on continuous functions is non-degenerate,
+        computed the derivative of \(f(\varphi)=\int_\Omega\varphi^r\) with the omega lemma, and treated
+        functions of several fields.</p>""",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=8, ann_desc="Pages 93&ndash;99 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes continued on an extra page.",
+    ),
+    dict(
+        anchor="integral-curves-near-the-boundary",  # link: left-to-the-reader.html#integral-curves-near-the-boundary
+        slug="integral-curves-boundary", status="complete",
+        title="Integral Curves Near the Boundary of a Manifold",
+        short="Integral curves near the boundary",
+        field="Differential geometry (manifolds with boundary)",
+        src=AMR + ", &sect;8.2 &middot; 2026",
+        overview=r"""
+        <p>On a manifold with boundary, Abraham, Marsden and Ratiu warn that integral curves of a vector field
+        can run into the boundary in finite time, and add without proof that this does not happen when the
+        vector field is tangent to \(\partial M\). I proved this claim.</p>
+
+        <p><b>The proof.</b> Suppose an integral curve starting at an interior point \(p\) first reaches a
+        boundary point \(b\) at time \(t\), with \(X\) tangent to \(\partial M\) near \(b\). In a chart
+        \(\phi\) at \(b\), the flow map \(F_t\) sends an open neighbourhood of \(p\) into the half-space
+        \(\{\lambda\ge 0\}\) and sends \(p\) to the boundary \(\{\lambda=0\}\). So
+        \(\lambda\circ\phi\circ F_t\) has a minimum at \(p\), its derivative vanishes there, and
+        \(D(\phi\circ F_t)(p)\) maps into the hyperplane \(\ker\lambda\). This is impossible, because \(F_t\)
+        is a diffeomorphism. That the nearby flow lines stay in \(M\) follows from tangency and the uniqueness
+        of integral curves, which needs \(X\) to be \(C^1\).</p>
+
+        <p>The notes also show that curves starting on \(\partial M\) stay on \(\partial M\), and give
+        examples: tangency at a single boundary point is not enough, a curve can reach \(\partial M\) with
+        transversal velocity, and curves can approach \(\partial M\) without reaching it.</p>""",
+        notes_pages=4, notes_desc=NOTES_STD,
+        ann_pages=2, ann_desc="Pages 461&ndash;462 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="stokes-theorem-on-nonorientable-manifolds",  # link: left-to-the-reader.html#stokes-theorem-on-nonorientable-manifolds
+        slug="stokes-nonorientable", status="complete",
+        title="Stokes&rsquo; Theorem on Nonorientable Manifolds",
+        short="Stokes' theorem on nonorientable manifolds",
+        field="Differential geometry (integration on manifolds)",
+        src=AMR + ", Supplement 8.2A &middot; 2026",
+        overview=r"""
+        <p>Stokes' theorem \(\int_M d\omega=\int_{\partial M}i^*\omega\) requires an orientation; on a
+        nonorientable manifold there are no volume forms, and what can be integrated are densities.
+        Supplement 8.2A of Abraham, Marsden and Ratiu replaces forms by twisted forms, which take values in
+        the orientation line bundle \(\sigma(M)\), and states most of its steps without proof. I worked
+        through all of them.</p>
+
+        <p><b>The orientation bundle.</b> The book says that \(\sigma(M)\) is an orientable vector bundle when
+        \(M\) is paracompact. This holds only for \(\sigma(M)\) as an \((n+1)\)-dimensional manifold, which I
+        proved: its chart changes have Jacobian \(|\det D(\phi_i\circ\phi_j^{-1})|>0\). As a vector bundle,
+        \(\sigma(M)\) is trivial exactly when \(M\) is orientable; I proved both directions, without assuming
+        that \(M\) is connected.</p>
+
+        <p><b>Twisted forms, the boundary and the Gauss theorem.</b> I showed that twisted forms are locally
+        of the form \(\alpha\xi\), filled in the isomorphism \(\Phi\) between densities and twisted
+        \(n\)-forms with a local formula for \(\Phi^{-1}\), made the boundary pull-back \(i^*\rho\) precise and
+        derived its sign \((-1)^n\). The book says only that the corollaries go through; I proved the
+        nonorientable Gauss theorem from the twisted Stokes theorem, using
+        \((\operatorname{div}X)\rho=d(i_X\rho)\).</p>""",
+        notes_pages=7, notes_desc=NOTES_STD,
+        ann_pages=4, ann_desc="Pages 466&ndash;469 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="grassmann-manifolds",  # link: left-to-the-reader.html#grassmann-manifolds
+        slug="grassmann-manifolds", status="complete",
+        title="Grassmann Manifolds, Finite and Infinite Dimensional",
+        short="Grassmann manifolds",
+        field="Differential geometry (Banach manifolds)",
+        src=AMR + ", &sect;3.1 and Supplement 3.1A &middot; 2023",
+        overview=r"""
+        <p>The Grassmannian \(\mathbb{G}_n(\mathbb{R}^m)\) is the set of \(n\)-dimensional subspaces of
+        \(\mathbb{R}^m\); its infinite-dimensional version \(\mathbb{G}(E)\) is the set of split subspaces of
+        a Banach space \(E\). Abraham, Marsden and Ratiu only sketch the finite-dimensional case. In
+        Supplement 3.1A they prove that \(\mathbb{G}(E)\) is a \(C^\infty\) Banach manifold, leaving many
+        steps to the reader and ending with the claim that the proof shows that \(\mathbb{G}_n(E)\) and
+        \(\mathbb{G}^n(E)\) are connected components.</p>
+
+        <p><b>What I proved.</b> The final claim does not follow from the preceding argument. I proved that
+        \(\mathbb{G}_n(E)\), the \(n\)-dimensional subspaces, is open and closed in \(\mathbb{G}(E)\), hence a
+        component once it is connected, and that \(\mathbb{G}^n(E)\), the \(n\)-codimensional subspaces, is
+        open, closed and connected, hence a component. I also proved that the restricted projections used in
+        the charts are continuous isomorphisms (by the closed graph theorem) and that the graphs of linear
+        maps are closed; that the Grassmannian charts of \(\mathbb{RP}^n\) are the usual homogeneous charts;
+        and that \(\mathbb{G}_n(\mathbb{R}^m)\) is compact, because the set of orthonormal \(n\)-frames is
+        closed.</p>
+
+        <p>I also filled in the remaining steps of the book's chart and atlas proof. Some of my early
+        attempts did not work; they are kept in the notes, each with the correct reason.</p>""",
+        notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes are early attempts that did not work, with the correct reasons.",
+        ann_pages=17, ann_desc="Pages 131&ndash;135 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and twelve pages of my handwritten working.",
+    ),
+    dict(
+        anchor="isolated-singularities",  # link: left-to-the-reader.html#isolated-singularities
+        slug="isolated-singularities", status="complete",
+        title="Isolated Singularities",
+        short="Isolated singularities",
+        field="Complex analysis",
+        src=RUDIN + ", Def. 10.19 and Thms. 10.20&ndash;10.21 &middot; 2023",
+        overview=r"""
+        <p>Pages 210&ndash;211 of Rudin's <i>Real and Complex Analysis</i> concern a function \(f\) that is
+        holomorphic in \(\Omega-\{a\}\), so that \(f\) has an isolated singularity at \(a\). Theorem 10.20
+        says that if \(f\) is bounded near \(a\), it extends to a holomorphic function in \(\Omega\);
+        Theorem 10.21 says that every isolated singularity is removable, a pole, or essential. I worked
+        through these pages in July 2023.</p>
+
+        <p><b>Removable singularities.</b> The proof of Theorem 10.20 puts \(h(z)=(z-a)^2f(z)\) and says only
+        that the boundedness of \(f\) gives \(h'(a)=0\). I wrote out the estimate: if \(|f|\le M\) near \(a\),
+        the difference quotient of \(h\) at \(a\) has absolute value \(|v|\,|f(a+v)|\le M|v|\), which tends to
+        \(0\). From this I read off why the power series of \(h\) starts at \((z-a)^2\) and why \(f(a)=c_2\)
+        gives the holomorphic extension.</p>
+
+        <p><b>Poles.</b> Rudin says it is clear that \(|f(z)|\to\infty\) at a pole. I proved it: \(f\) minus
+        its principal part \(P\) has a removable singularity, so it is bounded near \(a\), say by \(K\), while
+        \(|P(z)|\to\infty\); hence \(|f(z)|\ge|P(z)|-K\to\infty\). I also explained each step of the proof of
+        Theorem 10.21, including how \(c_k=b_{m-k}\) comes out, and gave an example of subtracting a
+        principal part.</p>
+
+        <p>Before the proof of Theorem 10.21, I also asked whether a holomorphic function could be infinite
+        at a point, and tried to show that it cannot with an argument along polygonal paths. The question
+        does not arise, since a holomorphic function is complex-valued by definition: finite at every point,
+        though not necessarily bounded. The notes keep this attempt, and state what the path argument does
+        prove, the estimate \(|f(p)-f(q)|\le M\sum_i|p_i-p_{i-1}|\).</p>""",
+        notes_pages=7, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes are my first attempts, with what was wrong in them.",
+        ann_pages=4, ann_desc="Pages 210&ndash;211 of Rudin with my notes, and two inserted pages with a ProofWiki proof and my notes on it.",
+    ),
+    dict(
+        anchor="vector-fields-as-derivations",  # link: left-to-the-reader.html#vector-fields-as-derivations
+        slug="vector-fields-derivations", status="complete",
+        title="Vector Fields as Derivations",
+        short="Vector fields as derivations",
+        field="Differential geometry",
+        src=AMR + ", &sect;4.2, Prop. 4.2.15 and Thm. 4.2.16 &middot; 2025",
+        overview=r"""
+        <p>A vector field \(X\) acts on functions by the Lie derivative \(\mathcal{L}_Xf=df\cdot X\), and
+        \(\mathcal{L}_X\) is a derivation: it is linear and satisfies the product rule. Pages 242&ndash;243
+        of Abraham, Marsden and Ratiu answer two questions. Does \(\mathcal{L}_X\) determine \(X\)
+        (Proposition 4.2.15)? And in the smooth case, is every derivation of the form \(\mathcal{L}_X\)
+        (Theorem 4.2.16, the Derivation Theorem)?</p>
+
+        <p><b>\(\mathcal{L}_X\) determines \(X\).</b> The proof of 4.2.15 works point by point, so
+        \(\mathcal{L}_Xf=0\) for all \(f\) implies \(X=0\) for a vector field of any smoothness. I showed
+        that it does not matter which test functions are used, as long as Corollary 4.2.14 can produce them,
+        and that real-valued ones are enough. Parts (i) and (ii) of the proposition are a trade-off: global
+        test functions need bump functions, and so a model space with a \(C^r\) norm, while asking for
+        \(\mathcal{L}_Xf=0\) on every open set removes that condition.</p>
+
+        <p><b>The vector field of a derivation.</b> I wrote the key formula (4.2.7) without coordinates:
+        for a derivation \(\theta\) and a chart \(\varphi\) at \(m\), with \(a=\varphi(m)\),
+        $$X(m)=T_a\varphi^{-1}\cdot(\theta\varphi)(m),$$
+        that is, \(\theta\) applied to the chart and brought back to \(T_mM\). I showed that this does not
+        depend on the chart and that it is unique by 4.2.15, and noted why part (ii) of the theorem needs
+        derivations of \(C^\infty(M,\mathbf{F})\) for every Banach space \(\mathbf{F}\). In the \(C^r\)
+        case I explained why a derivation from \(C^r\) to \(C^{r-1}\) functions gives a vector field that is
+        only \(C^{r-2}\), and why it is still unique. Together, the two results say that vector fields and
+        derivations are the same thing in the smooth case; for \(C^r\) manifolds two derivatives are
+        lost.</p>""",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=2, ann_desc="Pages 242&ndash;243 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="stiefel-manifolds-and-orthogonal-group",  # link: left-to-the-reader.html#stiefel-manifolds-and-orthogonal-group
+        slug="stiefel-manifolds", status="complete",
+        title="Stiefel Manifolds and the Orthogonal Group",
+        short="Stiefel manifolds and the orthogonal group",
+        field="Differential geometry and Lie groups",
+        src=AMR + ", &sect;3.5, examples after Thm. 3.5.4 &middot; 2025",
+        overview=r"""
+        <p>Pages 177&ndash;178 of Abraham, Marsden and Ratiu use the submersion theorem (Theorem 3.5.4) to
+        show that four sets are submanifolds: the sphere \(S^n\subset\mathbb{R}^{n+1}\), the maps of rank
+        \(k\) in \(L(\mathbb{R}^m,\mathbb{R}^n)\) (the Stiefel manifold), the orthogonal group \(O(n)\),
+        and the orthonormal \(k\)-tuples in \(\mathbb{R}^n\) (the orthogonal Stiefel manifold). The
+        arguments are short, and I filled in what each step needs.</p>
+
+        <p><b>The Stiefel manifold.</b> The proof uses the set \(U\) of block matrices
+        \(\begin{bmatrix}x&amp;y\\z&amp;v\end{bmatrix}\) with \(x\) invertible, and says only that it is
+        open. I proved this: if \(B\) is close to \(A\) in operator norm, its top-left block \(x'\) is close
+        to \(x\), and with \(\epsilon=\|x^{-1}\|^{-1}/2\) every such \(x'\) is invertible. The book says
+        that \(f=v-zx^{-1}y\) is a submersion because \(v\mapsto v-zx^{-1}y\) is a diffeomorphism for fixed
+        \(x,y,z\). I proved that \(f\) is \(C^\infty\) and computed its full derivative,
+        $$Df\cdot e=v'-z'x^{-1}y+zx^{-1}x'x^{-1}y-zx^{-1}y',$$
+        which is onto already through \(v'\), and whose kernel splits.</p>
+
+        <p><b>The orthogonal Stiefel manifold.</b> For the orthonormal \(k\)-tuples, the book defines
+        \(f:O(n)\to O(n-k)\) by removing the first \(k\) rows and columns of \(Q\), and takes
+        \(f^{-1}(0)\). This does not work: the smaller matrix need not be orthogonal, and \(0\) is not even
+        in \(O(n-k)\). I gave my own proof that the orthonormal \(k\)-tuples form a compact submanifold of
+        \(L(\mathbb{R}^n,\mathbb{R}^n)\) of dimension \(nk-k(k+1)/2\), using \(f([A\;B])=(B,A^TA)\) in the
+        same way as for the Stiefel manifold, and related it to the quotient \(O(n)/O(n-k)\). I also
+        explained the smaller steps, among them the derivative of \(QQ^T\), the dimension of \(O(n)\), and
+        why \(O(n)\) is compact.</p>""",
+        notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes show what does not work.",
+        ann_pages=2, ann_desc="Pages 177&ndash;178 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="method-of-characteristics",  # link: left-to-the-reader.html#method-of-characteristics
+        slug="method-of-characteristics", status="complete",
+        title="The Method of Characteristics",
+        short="The method of characteristics",
+        field="Partial differential equations",
+        src=AMR + ", Supplement 4.2B and Example 4.2.35 &middot; 2026",
+        overview=r"""
+        <p>Supplement 4.2B of Abraham, Marsden and Ratiu solves a first-order quasi-linear equation
+        $$\sum_{i=1}^{n}X^i(x,f)\,\frac{\partial f}{\partial x^i}=Y(x,f)$$
+        on \(\mathbb{R}^n\) by flowing an initial \((n-1)\)-dimensional manifold
+        \(\Gamma\subset\mathbb{R}^{n+1}\) along the characteristic vector field
+        \(Z=\sum_i X^i\,\partial/\partial x^i+Y\,\partial/\partial f\); the swept-out set \(S\) is the graph
+        of the solution. The book states each of the key facts in a sentence.</p>
+
+        <p><b>Why \(S\) is \(n\)-dimensional.</b> The book says that, because \(Z\) is never tangent to
+        \(\Gamma\), the flow drags \(\Gamma\) into an \(n\)-dimensional manifold. I wrote \(S\) as the image
+        of \(H(t_1,\dots,t_{n-1},t)=F_t(G(t_1,\dots,t_{n-1}))\) and proved that \(DH\) has rank \(n\) at
+        every point, not only on \(\Gamma\): the flow carries \(Z\) to itself,
+        \((DF_{t'})^{-1}Z(F_{t'}(p))=Z(p)\), so a tangency anywhere on \(S\) would give a tangency on
+        \(\Gamma\). I also showed why the book's non-tangency matrix has rank \(n\).</p>
+
+        <p><b>Why the graph solves the equation.</b> The book says that \(Z\) is perpendicular to the normal
+        \((\partial f/\partial x^1,\dots,\partial f/\partial x^n,-1)\). I wrote the graph as the level set
+        \(\pi^{-1}(0)\) of \(\pi(x,z)=f(x)-z\): \(0\) is a regular value, the tangent space of \(S\) is
+        \(\ker D\pi\), and \(Z\) being tangent to \(S\) means \(D\pi\cdot Z=0\), which is exactly the
+        equation. I also sorted out which of the sets are submanifolds (\(\Gamma\), given by an injective
+        immersion, is in general only an immersed manifold), and filled in the inverse function theorem step
+        that gives \(f\) implicitly and the steps of Example 4.2.35.</p>""",
+        notes_pages=4, notes_desc=NOTES_STD,
+        ann_pages=3, ann_desc="Pages 252&ndash;254 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="poisson-brackets-and-symplectic-maps",  # link: left-to-the-reader.html#poisson-brackets-and-symplectic-maps
+        slug="poisson-brackets-symplectic-maps", status="complete",
+        title="Poisson Brackets and Symplectic Maps",
+        short="Poisson brackets and symplectic maps",
+        field="Symplectic geometry",
+        src=AMR + ", &sect;9.1, Prop. 9.1.10 and Cor. 9.1.11 &middot; 2026",
+        overview=r"""
+        <p>On a symplectic manifold \((P,\omega)\) every local function \(f\) has a Hamiltonian vector field
+        \(X_f\), given by \(i_{X_f}\omega=df\), and the Poisson bracket of two local functions is
+        \(\{f,g\}=\omega(X_f,X_g)\). Pages 536&ndash;537 of Abraham, Marsden and Ratiu compute \(\{f,g\}\)
+        with Lie derivatives and prove Proposition 9.1.10: for a diffeomorphism \(\varphi:P_1\to P_2\),
+        being symplectic, preserving Poisson brackets, and preserving Hamilton's equations are the same
+        thing. Corollary 9.1.11 generalizes conservation of energy. The book gives each step in a line.</p>
+
+        <p><b>What preserving Hamilton's equations means.</b> The book says that
+        \(\varphi^*X_f=X_{\varphi^*f}\) means that \(\varphi\) preserves Hamilton's equations. I worked out
+        what this says: if \(G_t\) is the flow of \(X_{\varphi^*f}\) on \(P_1\) and \(F_t\) the flow of
+        \(X_f\) on \(P_2\), then \(\varphi\circ G_t\) is an integral curve of \(X_f\), and by uniqueness of
+        integral curves \(F_t=\varphi\circ G_t\). So \(\varphi\) carries the solutions of Hamilton's
+        equations for \(f\circ\varphi\) to the solutions for \(f\); I also wrote this in canonical
+        coordinates.</p>
+
+        <p><b>Symplectic maps.</b> I wrote out why \(\varphi\) is symplectic if and only if
+        \(\varphi^*X_f=X_{\varphi^*f}\) for all local \(f\), in both directions, from
+        \(i_{X_{\varphi^*f}}\omega_1=i_{\varphi^*X_f}\varphi^*\omega_2\), the fact that every tangent
+        vector of \(P_1\) is the value of some \(X_{\varphi^*f}\), and the nondegeneracy of \(\omega_1\). I
+        also explained why \(L_{X_f}g=i_{X_f}dg\) (Cartan's formula), what preserving the bracket means, and
+        how the second equality of Corollary 9.1.11 follows from Proposition 9.1.10 and conservation of
+        energy. Two lines on p. 536 miss a minus sign, which I added on the page.</p>""",
+        notes_pages=4, notes_desc=NOTES_STD,
+        ann_pages=2, ann_desc="Pages 536&ndash;537 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and three handwritten pages.",
+    ),
+    dict(
+        anchor="holder-spaces-are-banach",  # link: left-to-the-reader.html#holder-spaces-are-banach
+        slug="holder-spaces-banach", status="complete",
+        title=r"The H&ouml;lder Space \(C^{k,\gamma}(\bar U)\) Is a Banach Space",
+        short="Hölder spaces are Banach spaces",
+        field="Functional analysis and partial differential equations",
+        src="Evans, <i>Partial Differential Equations</i>, &sect;5.1, Thm. 1 &middot; " + AMR + ", p. 90 &middot; 2025",
+        overview=r"""
+        <p>In Section 5.1 of Evans' <i>Partial Differential Equations</i>, Theorem 1 says that the
+        H&ouml;lder space \(C^{k,\gamma}(\bar U)\) is a Banach space with the norm
+        $$\|u\|_{C^{k,\gamma}(\bar U)}=\sum_{|\alpha|\le k}\|D^\alpha u\|_{C(\bar U)}
+        +\sum_{|\alpha|=k}[D^\alpha u]_{C^{0,\gamma}(\bar U)},$$
+        and leaves the proof as an exercise (Problem 1). I proved it.</p>
+
+        <p><b>The proof.</b> A Cauchy sequence in \(C^{k,\gamma}(\bar U)\) is also Cauchy in
+        \(C^k(\bar U)\), which is complete (p. 90 of Abraham, Marsden and Ratiu), so it converges to some
+        \(u\), with all derivatives up to order \(k\) converging uniformly. For each derivative
+        \(f=D^\alpha u\) of order \(k\), I showed that the H&ouml;lder seminorms of the \(f_n=D^\alpha u_n\)
+        are bounded and that \(f\) has a finite H&ouml;lder seminorm.</p>
+
+        <p><b>Convergence in the H&ouml;lder seminorm.</b> The last step is that \(f_n\to f\) in the
+        seminorm. The answers on Mathematics Stack Exchange did not argue this step correctly, so I posted
+        <a href="https://math.stackexchange.com/a/5101952/684764" target="_blank" rel="noopener">my own
+        answer</a>. The seminorm is a supremum over pairs \(x\ne y\), and uniform convergence alone says
+        nothing about \(|v_n(x)-v(x)|/|x-y|^\gamma\) when \(x\) and \(y\) are close: the Cauchy condition
+        controls all pairs at once, while uniform convergence controls one pair at a time. Fixing the pair
+        first and combining the two gives a contradiction if \([v_n-v]\) tended to some \(r>0\).</p>""",
+        links=[("My answer on Mathematics Stack Exchange", "https://math.stackexchange.com/a/5101952/684764")],
+        notes_pages=4, notes_desc=NOTES_STD,
+        ann_pages=2, ann_desc="My answer on Mathematics Stack Exchange, and the page of Evans with Theorem 1 and my notes.",
+    ),
+]
+
+STATUS = {"complete": ("complete", "Complete"), "attempt": ("partial", "Attempt")}
+
+
+def _size(path):
+    full = OUT / path
+    if not full.exists():
+        return ""
+    n = full.stat().st_size
+    return f"{n / 1048576:.1f} MB" if n >= 1048576 else f"{round(n / 1024, -1):.0f} KB"
+
+
+def _card(e, kind):
+    slug, rid = e["slug"], "reader-" + e["slug"]
+    pdf, jpg = f"pdfs/{slug}-{kind}.pdf", f"pdfs/{slug}-{kind}.jpg"
+    if kind == "notes":
+        label, pages, desc = "Notes", e["notes_pages"], e["notes_desc"]
+        meta = f"Typeset write-up &middot; {pages} pages &middot; {_size(pdf)}"
+        rtitle, alt = f"{e['short']}: notes", "First page of the typeset notes"
+    else:
+        label, pages, desc = "Annotated pages", e["ann_pages"], e["ann_desc"]
+        meta = f"Book pages with my notes &middot; {pages} pages &middot; {_size(pdf)}"
+        rtitle, alt = f"{e['short']}: annotated pages", "Part of the first annotated page"
+    rtitle = rtitle.replace('"', "&quot;")
+    dl = f"{slug}-{kind}.pdf"
+    attrs = f'data-pdf="{pdf}" data-title="{rtitle}" data-reader="{rid}" data-download="{dl}"'
+    return f"""          <figure class="doc">
+            <button class="thumb" type="button" {attrs} aria-label="Read {label.lower()} here">
+              <img src="{jpg}" alt="{alt}" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">{label}</div>
+              <div class="doc-meta">{meta}</div>
+              <p>{desc}</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" {attrs}>Read here</button>
+                <a class="btn" href="{pdf}" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="{pdf}" download="{dl}">Download</a>
+              </div>
+            </figcaption>
+          </figure>"""
+
+
+def _ext_links(e):
+    """Optional outside links for an entry, e.g. links=[("My answer on Mathematics Stack Exchange", url)]."""
+    if not e.get("links"):
+        return ""
+    items = "\n".join(f'          <a class="btn" href="{url}" target="_blank" rel="noopener">{label} &#8599;</a>'
+                      for label, url in e["links"])
+    return f"""
+
+        <p class="ext-links">
+{items}
+        </p>"""
+
+
+def _entry(e, page_file="left-to-the-reader.html"):
+    chip_class, chip_label = STATUS[e["status"]]
+    link = f"{SITE_URL}/{page_file}#{e['anchor']}"
+    return f"""
+    <details class="note" id="{e['anchor']}">
+      <summary>
+        <span class="t">{e['title']}</span>
+        <span class="chip {chip_class}">{chip_label}</span>
+        <span class="src">{e['src']}</span>
+        <span class="field">Field: {e['field']}</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#{e['anchor']}">{link.split("://", 1)[1]}</a>
+          <button type="button" class="copy-link" data-copy="{link}">Copy link</button>
+        </div>{e['overview']}{_ext_links(e)}
+
+        <div class="docs">
+{_card(e, "notes")}
+
+{_card(e, "annotated")}
+        </div>
+
+        <div class="reader" id="reader-{e['slug']}" hidden></div>
+      </div>
+    </details>"""
+
+
+READER = r"""    <h1>Left to the Reader (Math)</h1>
+    <p class="lede">Proofs from the books I have studied, completed by me.</p>
+
+    <p>Books often leave out steps of a proof, give only a sketch, or leave a proof as an exercise. They
+    sometimes also contain grave mistakes. Here I have collected a few such proofs that I have completed,
+    together with my corrections. Most are complete; some are attempts, and in those the notes state where the
+    argument fails. Each entry has a short overview, my typeset notes, and the book
+    pages with my annotations.</p>
+
+    <div class="legend-row">
+      <div class="legend">
+        <span><span class="chip complete">Complete</span> completed proof</span>
+        <span><span class="chip partial">Attempt</span> attempted proof</span>
+      </div>
+      <button type="button" class="btn toggle-all" data-toggle-all>Expand all</button>
+    </div>
+""" + "\n".join(_entry(e) for e in ENTRIES) + r"""
+
+    <!-- To add an entry, add a dict to ENTRIES in build.py (and the PDFs and covers to pdfs/), then run
+         python3 build.py .   -->"""
+
+# ---- Left to the Reader (Physics) ---------------------------------------------
+WEINBERG = "Weinberg, <i>The Quantum Theory of Fields</i>, Vol. 1"
+
+PHYSICS_ENTRIES = [
+    dict(
+        anchor="weinberg-symmetries-and-stones-theorem",  # link: left-to-the-reader-physics.html#weinberg-symmetries-and-stones-theorem
+        slug="weinberg-symmetries-stone", status="complete",
+        title="From Weinberg&rsquo;s Symmetries to Stone&rsquo;s Theorem",
+        short="Weinberg's symmetries and Stone's theorem",
+        field="Quantum field theory and functional analysis",
+        src=WEINBERG + ", &sect;&sect;2.2&ndash;2.4; " + AMR + ", &sect;5.3 and Supplements 8.4A&ndash;8.4B &middot; 2025",
+        overview=r"""
+        <p>In Sections 2.2&ndash;2.4 of <i>The Quantum Theory of Fields</i>, Weinberg lets a symmetry act on
+        the Hilbert space of states by a unitary operator \(U(T(\theta))\), which near the identity he writes
+        as a power series \(1+i\theta^at_a+\cdots\) with Hermitian generators \(t_a\); for the
+        Poincar&eacute; group these are \(J^{\rho\sigma}\) and \(P^\rho\). He states these things the way a
+        physicist does. To understand them as mathematics, I read alongside them Section 5.3 of Abraham,
+        Marsden and Ratiu (the Lorentz group, and the unitary group of a Hilbert space with Stone's and
+        Nelson's theorems) and their Supplements 8.4A&ndash;8.4B on unbounded operators and Stone's
+        theorem. The notes match each piece of Weinberg with a piece of this mathematics.</p>
+
+        <p><b>From generators to Stone's theorem.</b> A unitary representation is an action of the group by
+        unitary maps, so each one-parameter subgroup \(t\mapsto\rho(\exp t\xi)\) is a continuous
+        one-parameter unitary group. By Stone's theorem it is \(e^{tA}\) with \(A=iA'\) skew-adjoint, and
+        \(A'\) is Weinberg's Hermitian generator. In infinite dimensions such generators are usually
+        unbounded, which is why closed operators, adjoints, and the difference between symmetric and
+        self-adjoint come first.</p>
+
+        <p><b>The Lorentz group.</b> From the Minkowski metric I derived \(L^TSL=S\), wrote the Lorentz group
+        as the level set of the submersion \(\psi(P)=P^TSP\), found its dimension \(16-10=6\) and its Lie
+        algebra \(SA+A^TS=0\), showed that conjugation preserves the Lie algebra, and found the block form of
+        its elements: three rotations and three boosts. This is Weinberg's antisymmetry
+        \(\omega_{\mu\nu}=-\omega_{\nu\mu}\), and the reason there are six \(J^{\rho\sigma}=-J^{\sigma\rho}\).</p>
+
+        <p><b>The power series, and the operator theory.</b> With Nelson's theorem and Varadarajan's product
+        of exponentials \(\exp(t_1X_1)\cdots\exp(t_mX_m)\), I showed that on Nelson's dense subspace
+        \(U(T(\theta))\psi\) is \(C^\infty\) in the parameters, so it has a Taylor expansion to any order;
+        the full series converges for analytic vectors, and for abelian groups
+        \(U(T(\theta))=\exp(it_a\theta^a)\) holds for all \(\theta\). I also proved the facts about unbounded
+        operators that the book calls easy to see (the closability criterion, the uniqueness of the adjoint,
+        that self-adjoint operators are closed, that symmetric operators are closable with symmetric
+        closure), a step of Proposition 8.4.12, and that \(\tfrac{d}{dt}U_tx=iAU_tx\) at every time, not
+        only at \(t=0\).</p>""",
+        notes_pages=11, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes show what does not work.",
+        ann_pages=15, ann_desc="Pages 53&ndash;55 and 58&ndash;59 of Weinberg, and pages 337&ndash;338, 495&ndash;500 and 502&ndash;503 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes.",
+    ),
+]
+
+PHYSICS = r"""    <h1>Left to the Reader (Physics)</h1>
+    <p class="lede">Physics from the books I have studied, connected with mathematical rigour.</p>
+
+    <p>Here I have collected notes in which I connect the physics in the books I have studied with
+    mathematical rigour, and explain the physics in depth. Each entry has a short overview, my typeset
+    notes, and the book pages with my annotations.</p>
+
+    <div class="legend-row">
+      <div class="legend">
+        <span><span class="chip complete">Complete</span> completed work</span>
+        <span><span class="chip partial">Attempt</span> attempted work</span>
+      </div>
+      <button type="button" class="btn toggle-all" data-toggle-all>Expand all</button>
+    </div>
+""" + "\n".join(_entry(e, "left-to-the-reader-physics.html") for e in PHYSICS_ENTRIES) + r"""
+
+    <!-- To add an entry, add a dict to PHYSICS_ENTRIES in build.py (and the PDFs and covers to pdfs/), then
+         run python3 build.py .   -->"""
+
+# ---- Old Problems -------------------------------------------------------------
+PROBLEMS = r"""    <h1>Old Problems</h1>
+
+    <div class="empty">Problems will be added here.</div>
+
+    <!-- Template for a new problem (remove the "empty" line above once there is one):
+    <details class="note" id="short-name-of-the-problem">
+      <summary>
+        <span class="t">Title of the problem</span>
+        <span class="src">Source, if any</span>
+      </summary>
+      <div class="body">
+        <p class="stmt">Statement, with inline maths \( ... \) and display maths $$ ... $$.</p>
+        <p><b>Solution.</b> ...</p>
+      </div>
+    </details>
+    -->"""
+
+# ---- Old Notes ----------------------------------------------------------------
+def _old_note(slug, title, meta, desc, pages, alt):
+    pdf, jpg, rid = f"pdfs/{slug}.pdf", f"pdfs/{slug}.jpg", f"reader-{slug}"
+    attrs = (f'data-pdf="{pdf}" data-title="{title}" data-reader="{rid}" '
+             f'data-download="{slug}.pdf"')
+    return f"""    <div class="docs single">
+      <figure class="doc wide">
+        <button class="thumb" type="button" {attrs} aria-label="Read {title} here">
+          <img src="{jpg}" alt="{alt}" loading="lazy">
+        </button>
+        <figcaption>
+          <div class="doc-title">{title}</div>
+          <div class="doc-meta">{meta} &middot; {pages} pages &middot; {_size(pdf)}</div>
+          <p>{desc}</p>
+          <div class="actions">
+            <button type="button" class="btn primary" aria-expanded="false" {attrs}>Read here</button>
+            <a class="btn" href="{pdf}" target="_blank" rel="noopener">New tab</a>
+            <a class="btn" href="{pdf}" download="{slug}.pdf">Download</a>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="reader" id="{rid}" hidden></div>"""
+
+
+OLD_NOTES = """    <h1>Old Notes</h1>
+    <p class="lede">Older notes only.</p>
+
+""" + _old_note(
+    "olympiad-notes-number-theory-combinatorics",
+    "Number Theory and Combinatorics",
+    "Handwritten olympiad notes",
+    "Notes I wrote for mathematical olympiads during school and college, in English and Bangla: gcd and "
+    "lcm, congruences and modular inverses, cycles of powers modulo <i>m</i>, Euler&rsquo;s and Fermat&rsquo;s "
+    "theorems, the totient function and inclusion&ndash;exclusion, last digits and card shuffling.",
+    60, "The page on modular arithmetic") + """
+
+    <!-- To add another set of notes, put <slug>.pdf and a cover <slug>.jpg in pdfs/ and add
+         another _old_note(...) block above in build.py. -->"""
+
+# ---- YouTube Videos ---------------------------------------------------------------
+# One dict per video, newest first. To give a video its notes, put <slug>.pdf and a cover <slug>.jpg
+# (an image of the first page) in pdfs/, and add to that video's notes list:
+#     dict(slug="<slug>", title="OneNote notes", pages=<number of pages>, desc="One line on what they contain"),
+# then rebuild. A video whose notes list is empty shows a short placeholder in its "My notes" menu.
+CHANNEL_URL = "https://www.youtube.com/@rafidbinazad5321"
+
+VIDEOS = [
+    dict(
+        id="cst3seuOTI8", anchor="spectral-factorization-theorem",
+        title="Spectral Factorization Theorem",
+        topic="Digital signal processing", date="January 2025", length="39:51",
+        description=r"""<p>Following Hayes's <i>Statistical Digital Signal Processing and Modeling</i> (&sect;3.5), I
+          prove the spectral factorization theorem: if \(\ln P_y(z)\) is analytic in an annulus \(r<|z|<1/r\)
+          containing the unit circle, then
+          $$P_y(z)=\sigma_0^2\,Q(z)\,Q^*(1/z^*)$$
+          with \(Q\) a causal, stable, minimum-phase filter. So the process can be produced by passing white
+          noise of variance \(\sigma_0^2\) through \(Q\), and turned back into white noise by the stable inverse
+          filter \(1/Q\), even for a spectrum like \(\sin(\ln z)+2\), where no factorization can be seen by
+          eye.</p>
+          <p><b>How it is proved.</b> The tools are analyticity, power series and Laurent series. On the unit
+          circle the Laurent series of \(\ln P_y(z)\) is the Fourier series of the real function
+          \(\ln P_y(e^{j\omega})\), so its coefficients satisfy \(c^*(k)=c(-k)\). Splitting the series into
+          its negative and positive powers and exponentiating gives \(\sigma_0^2=e^{c(0)}\), \(Q(z)\) and
+          \(Q^*(1/z^*)\). Since \(\ln Q\) is analytic outside the disc of radius \(r\), \(Q\) has neither poles
+          nor zeros there: it is stable and minimum phase, with a stable inverse. Causality comes from the
+          power series of \(Q^*(1/z^*)\) about \(0\): the substitution \(p=1/z^*\) turns it into
+          \(Q(z)=\sum_{k\ge0}q(k)z^{-k}\), the z-transform of a unique causal sequence.</p>
+          <p><b>Along the way.</b> I show that a stable LTI filter keeps a zero-mean WSS input WSS with finite
+          variance, derive \(P_y(z)=P_x(z)H(z)H^*(1/z^*)\), and prove that a power spectrum is nonnegative: a
+          narrow bandpass filter makes every average of \(P_x(e^{j\omega})\) over an interval nonnegative, a
+          theorem of measure theory on averages then gives \(P_x\ge0\) almost everywhere, and continuity
+          gives it everywhere.</p>""",
+        notes=[
+            dict(slug="video-spectral-factorization-notes", title="Spectral factorization", pages=11,
+                 desc="The proof as I wrote it for the video, from the background on WSS processes to the proof that a power spectrum is nonnegative."),
+        ],
+    ),
+    dict(
+        id="XMIN2gyNuGM", anchor="kronig-penney-model",
+        title="Kronig&ndash;Penney Model",
+        topic="Solid-state physics", date="January 2023", length="27:37",
+        description=r"""<p>The Kronig&ndash;Penney model of an electron in a periodic potential, here the Dirac comb
+          \(V(q)=D\sum_n\delta(q-na)\), solved completely.</p>
+          <p><b>Bloch's theorem from the symmetry.</b> Bloch's theorem is derived, not assumed. The Hamiltonian
+          is invariant under the translation \(q\mapsto q+a\), and with the translation operator
+          \(T(a)|q\rangle=|q+a\rangle\) I show that the probability density is periodic,
+          \(|\varphi(q+a)|^2=|\varphi(q)|^2\). So \(\varphi(q+a)=e^{i\theta}\varphi(q)\), and iterating gives
+          \(\varphi(q+na)=e^{iKna}\varphi(q)\), with the crystal wave number \(K\), which is not the
+          \(k=\sqrt{2mE}/\hbar\) of the free motion between the deltas.</p>
+          <p><b>Matching conditions and bands.</b> Integrating the Schr&ouml;dinger equation across each delta
+          shows that \(\varphi\) is continuous there and that \(\varphi'\) jumps by
+          \(\tfrac{2m}{\hbar^2}D\varphi(na)\). With Bloch's theorem only two coefficients remain, and these
+          conditions give a homogeneous \(2\times2\) system whose determinant must vanish:
+          $$\cos Ka=\cos ka+\frac{mD}{\hbar^2k}\sin ka.$$
+          The left side lies in \([-1,1]\), so only some energies are allowed: plotting the right side shows the
+          bands and the gaps, which begin at \(E_n=\hbar^2\pi^2n^2/(2ma^2)\). I plot \(E\) against \(K\) in the
+          extended and the reduced zone (the first Brillouin zone), and compare it with the free-electron
+          parabola.</p>
+          <p><b>The boundary condition.</b> The relation above does not fix \(K\). For a lattice of \(N\) sites,
+          large enough that its edges do not affect the wave function, the periodic boundary condition
+          \(\varphi(q+Na)=\varphi(q)\) gives \(e^{iKNa}=1\), so \(K=2\pi m/(Na)\): \(N\) allowed states in each
+          band.</p>""",
+        notes=[
+            dict(slug="video-kronig-penney-model", title="Kronig&ndash;Penney model", pages=9,
+                 desc="The model, the matching conditions at the deltas, Bloch's theorem, the band condition and its plots, and the periodic boundary condition."),
+            dict(slug="video-kronig-penney-invariance-periodicity", title="Invariance of the Hamiltonian and periodicity", pages=2,
+                 desc="Why the invariance of the Hamiltonian under translations makes the probability density periodic."),
+        ],
+    ),
+    dict(
+        id="tvzfx-iXeYk", anchor="why-wave-functions-are-continuous",
+        title="Why Wave Functions Are Continuous, and Solving the Schr&ouml;dinger Equation with Complete Rigour",
+        topic="Quantum mechanics", date="January 2023", length="1:04:08",
+        description=r"""<p>Why must a wave function be continuous, and when is its derivative continuous too? Textbooks
+          impose these as rules; here I derive them from the Schr&ouml;dinger equation with real analysis, and
+          then solve the standard problems rigorously.</p>
+          <p><b>Uniqueness.</b> Writing \(\varphi''=\tfrac{2m}{\hbar^2}(V-E)\varphi\) as a system of two
+          first-order equations, the contraction principle and Picard's theorem give a unique solution wherever
+          the right side is Lipschitz, which holds where \(V\) is differentiable. The initial conditions are
+          fixed indirectly, by how a wave function must behave.</p>
+          <p><b>How a wave function must behave.</b> From \(\int|\varphi|^2=1\): I prove that if \(f\to L\ne0\)
+          at infinity the integral diverges, and give a function with no limit at infinity whose integral still
+          converges, so a wave function is taken to vanish at \(\pm\infty\). With Lebesgue's criterion for
+          Riemann integrability (bounded, with a set of discontinuities of measure zero), an integrable
+          \(|\varphi|^2\) means that \(\varphi\) is finite, with at most a null set of discontinuities. I also
+          explain why the Dirac delta, integrable only as a distribution, cannot be a wave function.</p>
+          <p><b>Continuity from the fundamental theorem of calculus.</b> Where \(V\) is bounded,
+          \(\varphi''\) is Riemann integrable, so \(\varphi'=\int\varphi''\) is continuous and \(\varphi\) is
+          differentiable, hence continuous; for a finite well, \(\varphi\) and \(\varphi'\) are continuous
+          everywhere even though \(V\) jumps. I then solve the finite well, the infinite well as its limit
+          \(V_0\to\infty\), and the delta well \(V=-V_0\delta(q)\). There, integrating across \(0\) shows that
+          \(\varphi\) is still continuous while \(\varphi'\) jumps by \(-\tfrac{2m}{\hbar^2}V_0\varphi(0)\),
+          which leaves a single bound state, with \(E=-mV_0^2/(2\hbar^2)\).</p>""",
+        notes=[
+            dict(slug="video-wave-function-continuity", title="Wave function&rsquo;s continuity", pages=15,
+                 desc="Uniqueness, how a wave function must behave, why it is continuous, and the finite, infinite and delta wells."),
+            dict(slug="video-wave-function-proof-of-the-theory", title="Proof of the theory", pages=2,
+                 desc="Why a function with a nonzero limit at infinity cannot have a convergent integral, and a function with no limit whose integral converges."),
+        ],
+    ),
+    dict(
+        id="vugPm-wI9Iw", anchor="implicit-function-theorem",
+        title="Intuition Behind the Implicit Function Theorem and Families of Curves",
+        topic="Calculus", date="May 2022", length="20:39",
+        description=r"""<p>An introduction to families of curves and the implicit function theorem, built on the
+          derivative matrix.</p>
+          <p><b>The theorem.</b> The level curves \(f(x,y)=c\) form a family of curves that do not intersect,
+          and the question is when such a curve is, near a point, the graph of a function \(y=g(x)\). For
+          \(f:U\subset\mathbb{R}^{n+m}\to\mathbb{R}^m\) of class \(C^r\) with \(f(x_0,y_0)=z_0\), the implicit
+          function theorem gives a unique \(C^r\) function \(y=g(x)\) near \((x_0,y_0)\) with
+          \(f(x,g(x))=z_0\), whenever the \(m\times m\) matrix \([\partial f_i/\partial y_j]\) is invertible at
+          \((x_0,y_0)\). The uniqueness is only local: several branches can pass near the same point.</p>
+          <p><b>Worked examples.</b> For \(f(x,y)=xy+x^2y^3=c\), I check that the partial derivatives exist and
+          are continuous, so \(f\) is \(C^1\), and find where the theorem fails: \(\partial f/\partial
+          y=x+3x^2y^2=0\), on the line \(x=0\) and along the curve \(y^2=-1/(3x)\). The plots show exactly this:
+          the level curves turn back where they meet \(y^2=-1/(3x)\), so there \(y\) is not locally a function
+          of \(x\). For a change of variables \(x=f_1(s,t)\), \(y=f_2(s,t)\), the theorem applied to
+          \(F=(x-f_1,\,y-f_2)\) gives \(s\) and \(t\) as \(C^r\) functions of \(x\) and \(y\) wherever
+          \(\frac{\partial f_1}{\partial s}\frac{\partial f_2}{\partial t}\ne\frac{\partial f_1}{\partial t}
+          \frac{\partial f_2}{\partial s}\), and I compute the curve where this fails for a polynomial
+          example.</p>
+          <p><b>Optional sections.</b> The directional derivative and the derivative matrix \(T\), with
+          \(Df=Tu\); why a corner is not differentiable (the forward and backward slopes differ); that
+          continuous partial derivatives give differentiability; and that differentiability implies
+          continuity.</p>""",
+        notes=[
+            dict(slug="video-ift-motivation", title="Motivation", pages=4,
+                 desc="Families of curves, and where the first example, xy + x&sup2;y&sup3; = c, defines y as a function of x."),
+            dict(slug="video-ift-implicit-function-theorem", title="Implicit function theorem", pages=4,
+                 desc="The statement of the theorem and the uniqueness it gives."),
+            dict(slug="video-ift-examples-to-explore", title="Examples to explore", pages=1,
+                 desc="The two problems worked out in the video."),
+            dict(slug="video-ift-plot", title="Plot", pages=2,
+                 desc="The level curves of the first example, and where they turn back."),
+            dict(slug="video-ift-po", title="PO", pages=4,
+                 desc="The second example: s and t as functions of x and y."),
+            dict(slug="video-ift-differentiability-and-continuity", title="Differentiability and continuity", pages=3,
+                 desc="Directional derivatives, a corner that is not differentiable, and why differentiability implies continuity."),
+            dict(slug="video-ift-derivative-matrix", title="Derivative matrix", pages=1,
+                 desc="The derivative matrix T, with Df = Tu."),
+        ],
+    ),
+]
+
+
+def _video_note_card(v, n):
+    pdf, jpg = f"pdfs/{n['slug']}.pdf", f"pdfs/{n['slug']}.jpg"
+    rid = f"reader-video-{v['anchor']}"
+    rtitle = f"{v['title']}: {n['title']}".replace('"', "&quot;")
+    attrs = (f'data-pdf="{pdf}" data-title="{rtitle}" data-reader="{rid}" '
+             f'data-download="{n["slug"]}.pdf"')
+    return f"""            <figure class="doc">
+              <button class="thumb" type="button" {attrs} aria-label="Read {n['title']} here">
+                <img src="{jpg}" alt="First page of {n['title']}" loading="lazy">
+              </button>
+              <figcaption>
+                <div class="doc-title">{n['title']}</div>
+                <div class="doc-meta">{n['pages']} page{"" if n['pages'] == 1 else "s"} &middot; {_size(pdf)}</div>
+                <p>{n['desc']}</p>
+                <div class="actions">
+                  <button type="button" class="btn primary" aria-expanded="false" {attrs}>Read here</button>
+                  <a class="btn" href="{pdf}" target="_blank" rel="noopener">New tab</a>
+                  <a class="btn" href="{pdf}" download="{n['slug']}.pdf">Download</a>
+                </div>
+              </figcaption>
+            </figure>"""
+
+
+def _video(v):
+    url = f"https://www.youtube.com/watch?v={v['id']}"
+    thumb = f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"
+    if v["notes"]:
+        notes_html = ("          <div class=\"docs\">\n"
+                      + "\n".join(_video_note_card(v, n) for n in v["notes"])
+                      + f"\n          </div>\n          <div class=\"reader\" id=\"reader-video-{v['anchor']}\" hidden></div>")
+    else:
+        notes_html = "          <p class=\"notes-empty\">The notes I wrote in OneNote for this video will be added here.</p>"
+    return f"""
+    <article class="video" id="{v['anchor']}">
+      <div class="video-main">
+        <a class="yt-thumb" href="{url}" target="_blank" rel="noopener" aria-label="Watch {v['title']} on YouTube">
+          <img src="{thumb}" alt="" loading="lazy">
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="yt-len">{v['length']}</span>
+        </a>
+        <div class="video-head">
+          <div class="video-title" role="heading" aria-level="2"><a href="{url}" target="_blank" rel="noopener">{v['title']}</a></div>
+          <div class="video-meta">{v['topic']} &middot; {v['date']} &middot; {v['length']}</div>
+          <a class="btn" href="{url}" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        <div class="video-desc">
+          {v['description']}
+        </div>
+      </div>
+      <details class="video-notes">
+        <summary>My notes for this video</summary>
+        <div class="video-notes-body">
+{notes_html}
+        </div>
+      </details>
+    </article>"""
+
+
+VIDEOS_PAGE = f"""    <h1>YouTube Videos</h1>
+    <p class="lede">Videos from my YouTube channel, with the notes I wrote for them.</p>
+
+    <p>In these videos I explain topics in mathematics, physics and engineering. Under each video, there are
+    notes I wrote for it in OneNote.</p>
+
+    <p><a class="btn" href="{CHANNEL_URL}" target="_blank" rel="noopener">Visit the channel</a></p>
+""" + "".join(_video(v) for v in VIDEOS)
+
+OUT.mkdir(parents=True, exist_ok=True)
+page("index.html", "About", ABOUT)
+page("left-to-the-reader.html", "Left to the Reader (Math)", READER, math=True)
+page("left-to-the-reader-physics.html", "Left to the Reader (Physics)", PHYSICS, math=True)
+page("old-problems.html", "Old Problems", PROBLEMS, math=True)
+page("old-notes.html", "Old Notes", OLD_NOTES)
+page("youtube-videos.html", "YouTube Videos", VIDEOS_PAGE, math=True)
+print("built", sorted(p.name for p in OUT.iterdir()))
