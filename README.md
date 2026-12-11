@@ -38,8 +38,9 @@ Small fixes can also be made directly in the `.html` files on GitHub.
   block in the "Old Notes" section of `build.py` and rebuild.
 - **Add a photo:** upload it as `assets/pfp.jpg`, then set `HAS_PHOTO = True` in `build.py` and rebuild.
 - **Email:** `EMAIL` in `build.py` sets the email shown on About and in the footer.
+- **Footer icons:** `SOCIAL` in `build.py` lists the footer links (Email, YouTube, Facebook). The YouTube and
+  Facebook icons are Simple Icons glyphs (CC0) loaded from jsDelivr by the `.brand-*` rules in `style.css`.
 
-## Going live
-GitHub Pages on a free account only serves **public** repositories. When ready:
-Settings → General → Change visibility → Public, then Settings → Pages → Source: *Deploy from a branch*, `main`, `/ (root)`.
-The site will appear at https://rafid25git.github.io within a minute or two.
+## Hosting
+GitHub Pages serves the site from the `main` branch, `/ (root)` folder (Settings → Pages).
+A commit to `main` updates https://rafid25git.github.io within a minute or two.

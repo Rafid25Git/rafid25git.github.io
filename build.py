@@ -23,13 +23,17 @@ PAGES = [
 # The Research page is removed for now. To restore it, add ("research.html", "Research") above
 # and the line page("research.html", "Research", RESEARCH) near the end of this file.
 
+# Footer icons. The envelope is drawn here. The YouTube and Facebook icons are the Simple Icons
+# (CC0) glyphs, loaded from jsDelivr by the .brand-youtube and .brand-facebook rules in style.css.
 ICONS = {
     "email": '<svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>',
-    "github": '<svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>',
-    "youtube": '<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg>',
+    "youtube": '<span class="brand brand-youtube" aria-hidden="true"></span>',
+    "facebook": '<span class="brand brand-facebook" aria-hidden="true"></span>',
 }
 
-SOCIAL = [("youtube", "https://www.youtube.com/@rafidbinazad5321", "YouTube")]   # footer icons; GitHub removed
+FACEBOOK_URL = "https://www.facebook.com/rafid.binazad/"
+SOCIAL = [("youtube", "https://www.youtube.com/@rafidbinazad5321", "YouTube"),   # footer icons, after Email
+          ("facebook", FACEBOOK_URL, "Facebook")]
 if EMAIL:
     SOCIAL.insert(0, ("email", f"mailto:{EMAIL}", "Email"))
 

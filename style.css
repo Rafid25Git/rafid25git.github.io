@@ -215,6 +215,21 @@ footer.wrap {
 .social a { color: var(--muted); border: 0; display: inline-flex; }
 .social a:hover { color: var(--accent); }
 .social svg { width: 18px; height: 18px; fill: currentColor; }
+/* YouTube and Facebook icons: Simple Icons 16.40.0 glyphs (CC0), painted in the link colour. */
+.social .brand {
+  display: inline-block; width: 18px; height: 18px; background-color: currentColor;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.social .brand-youtube {
+  -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/youtube.svg");
+  mask-image: url("https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/youtube.svg");
+}
+.social .brand-facebook {
+  -webkit-mask-image: url("https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/facebook.svg");
+  mask-image: url("https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/facebook.svg");
+}
 
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
