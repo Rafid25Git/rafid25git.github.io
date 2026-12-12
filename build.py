@@ -176,9 +176,53 @@ import os
 
 AMR = "Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>"
 RUDIN = "Rudin, <i>Real and Complex Analysis</i>"
+RUDIN_FA = "Rudin, <i>Functional Analysis</i>"
 NOTES_STD = "Yellow boxes are my notes and green boxes my main work."
 
 ENTRIES = [
+    dict(
+        anchor="plancherel-theorem",  # link: left-to-the-reader.html#plancherel-theorem
+        slug="plancherel-theorem", status="complete",
+        title="The Plancherel Theorem",
+        short="Plancherel theorem",
+        field="Functional analysis, Fourier analysis and measure theory",
+        src=RUDIN_FA + ", Thm. 7.9 &middot; " + RUDIN + ", Chs. 1, 3 and 8 &middot; " + AMR + ", 2.1.5 &middot; 2025",
+        overview=r"""
+        <p>Theorem 7.9 of Rudin's <i>Functional Analysis</i> is the Plancherel theorem: the Fourier
+        transform, first defined on the Schwartz space \(\mathscr{S}_n\), extends to a linear isometry
+        \(\Psi\) of \(L^2(\mathbb{R}^n)\) onto \(L^2(\mathbb{R}^n)\). Rudin proves that
+        \(\|\hat f\|_2=\|f\|_2\) on \(\mathscr{S}_n\) and leaves the rest to &ldquo;elementary metric
+        space arguments&rdquo;. He also states without proof that \(\Psi f=\hat f\) for every
+        \(f\in L^1\cap L^2\), and that Parseval's formula holds on all of \(L^2\). I proved all of these,
+        connecting Chapters 2, 6 and 7 of <i>Functional Analysis</i> with Chapters 1, 3 and 8 of
+        <i>Real and Complex Analysis</i>.</p>
+
+        <p><b>Building \(\Psi\).</b> For \(f\in L^2\) I took Schwartz functions \(f_i\to f\). The
+        transform keeps \(L^2\) norms on \(\mathscr{S}_n\), so the \(\hat f_i\) form a Cauchy sequence,
+        and I defined \(\Psi f\) as its limit. I showed that the limit does not depend on the sequence,
+        that \(\Psi\) is linear, continuous by the closed graph theorem, and unique, that it keeps norms,
+        and that it is onto: every Schwartz function \(g\) is the transform of \(\Phi^3 g\), where
+        \(\Phi\) is the transform on \(\mathscr{S}_n\) and \(\Phi^4=I\) by the inversion theorem.</p>
+
+        <p><b>Parseval's formula on all of \(L^2\).</b> The polarization identity writes the inner
+        product of \(L^2\) through four norms, and \(\Psi\) keeps each of them, so
+        $$\int_{\mathbb{R}^n} f\,\overline{g}\,dm_n=\int_{\mathbb{R}^n}\hat f\,\overline{\hat g}\,dm_n
+        \qquad (f,g\in L^2(\mathbb{R}^n)).$$</p>
+
+        <p><b>\(\Psi f=\hat f\) on \(L^1\cap L^2\).</b> Rudin's reason is one sentence: \(\mathscr{S}_n\)
+        is dense in \(L^2\) as well as in \(L^1\). Two things are hidden in it. One needs a single
+        sequence of test functions that converges to \(f\) in both norms at once, and the two limits are
+        of different kinds: in \(L^2\) the transforms converge to \(\Psi f\), while \(L^1\) convergence
+        makes them converge uniformly to \(\hat f\). I compared the two along a subsequence that converges
+        almost everywhere (Theorem 3.12 of <i>Real and Complex Analysis</i>).</p>
+
+        <p><b>One sequence for both norms.</b> I truncated \(f\) to balls and mollified. The truncated
+        functions are not continuous, so the uniform approximation I had did not apply to them. I proved
+        \(\|u*\rho_\varepsilon\|_p\le\|u\|_p\) with Jensen's inequality and Fubini's theorem, and
+        combined it with the density of \(C_c\) in \(L^p\).</p>""",
+        notes_pages=8, notes_desc=NOTES_STD,
+        ann_pages=15, ann_desc="Pages 188&ndash;189 of Rudin's <i>Functional Analysis</i>, the outline and proof I pasted in, and six pages of <i>Real and Complex Analysis</i>, all with my notes.",
+    ),
     dict(
         anchor="invariant-sets-and-ftoc",  # link: left-to-the-reader.html#invariant-sets-and-ftoc
         slug="invariant-sets-ftoc", status="complete",

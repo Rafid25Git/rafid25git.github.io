@@ -50,6 +50,90 @@
       <button type="button" class="btn toggle-all" data-toggle-all>Expand all</button>
     </div>
 
+    <details class="note" id="plancherel-theorem">
+      <summary>
+        <span class="t">The Plancherel Theorem</span>
+        <span class="chip complete">Complete</span>
+        <span class="src">Rudin, <i>Functional Analysis</i>, Thm. 7.9 &middot; Rudin, <i>Real and Complex Analysis</i>, Chs. 1, 3 and 8 &middot; Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>, 2.1.5 &middot; 2025</span>
+        <span class="field">Field: Functional analysis, Fourier analysis and measure theory</span>
+      </summary>
+      <div class="body">
+        <div class="permalink">
+          <span class="permalink-label">Link to this entry</span>
+          <a href="#plancherel-theorem">rafid25git.github.io/left-to-the-reader.html#plancherel-theorem</a>
+          <button type="button" class="copy-link" data-copy="https://rafid25git.github.io/left-to-the-reader.html#plancherel-theorem">Copy link</button>
+        </div>
+        <p>Theorem 7.9 of Rudin's <i>Functional Analysis</i> is the Plancherel theorem: the Fourier
+        transform, first defined on the Schwartz space \(\mathscr{S}_n\), extends to a linear isometry
+        \(\Psi\) of \(L^2(\mathbb{R}^n)\) onto \(L^2(\mathbb{R}^n)\). Rudin proves that
+        \(\|\hat f\|_2=\|f\|_2\) on \(\mathscr{S}_n\) and leaves the rest to &ldquo;elementary metric
+        space arguments&rdquo;. He also states without proof that \(\Psi f=\hat f\) for every
+        \(f\in L^1\cap L^2\), and that Parseval's formula holds on all of \(L^2\). I proved all of these,
+        connecting Chapters 2, 6 and 7 of <i>Functional Analysis</i> with Chapters 1, 3 and 8 of
+        <i>Real and Complex Analysis</i>.</p>
+
+        <p><b>Building \(\Psi\).</b> For \(f\in L^2\) I took Schwartz functions \(f_i\to f\). The
+        transform keeps \(L^2\) norms on \(\mathscr{S}_n\), so the \(\hat f_i\) form a Cauchy sequence,
+        and I defined \(\Psi f\) as its limit. I showed that the limit does not depend on the sequence,
+        that \(\Psi\) is linear, continuous by the closed graph theorem, and unique, that it keeps norms,
+        and that it is onto: every Schwartz function \(g\) is the transform of \(\Phi^3 g\), where
+        \(\Phi\) is the transform on \(\mathscr{S}_n\) and \(\Phi^4=I\) by the inversion theorem.</p>
+
+        <p><b>Parseval's formula on all of \(L^2\).</b> The polarization identity writes the inner
+        product of \(L^2\) through four norms, and \(\Psi\) keeps each of them, so
+        $$\int_{\mathbb{R}^n} f\,\overline{g}\,dm_n=\int_{\mathbb{R}^n}\hat f\,\overline{\hat g}\,dm_n
+        \qquad (f,g\in L^2(\mathbb{R}^n)).$$</p>
+
+        <p><b>\(\Psi f=\hat f\) on \(L^1\cap L^2\).</b> Rudin's reason is one sentence: \(\mathscr{S}_n\)
+        is dense in \(L^2\) as well as in \(L^1\). Two things are hidden in it. One needs a single
+        sequence of test functions that converges to \(f\) in both norms at once, and the two limits are
+        of different kinds: in \(L^2\) the transforms converge to \(\Psi f\), while \(L^1\) convergence
+        makes them converge uniformly to \(\hat f\). I compared the two along a subsequence that converges
+        almost everywhere (Theorem 3.12 of <i>Real and Complex Analysis</i>).</p>
+
+        <p><b>One sequence for both norms.</b> I truncated \(f\) to balls and mollified. The truncated
+        functions are not continuous, so the uniform approximation I had did not apply to them. I proved
+        \(\|u*\rho_\varepsilon\|_p\le\|u\|_p\) with Jensen's inequality and Fubini's theorem, and
+        combined it with the density of \(C_c\) in \(L^p\).</p>
+
+        <div class="docs">
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/plancherel-theorem-notes.pdf" data-title="Plancherel theorem: notes" data-reader="reader-plancherel-theorem" data-download="plancherel-theorem-notes.pdf" aria-label="Read notes here">
+              <img src="pdfs/plancherel-theorem-notes.jpg" alt="First page of the typeset notes" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Notes</div>
+              <div class="doc-meta">Typeset write-up &middot; 8 pages &middot; 330 KB</div>
+              <p>Yellow boxes are my notes and green boxes my main work.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/plancherel-theorem-notes.pdf" data-title="Plancherel theorem: notes" data-reader="reader-plancherel-theorem" data-download="plancherel-theorem-notes.pdf">Read here</button>
+                <a class="btn" href="pdfs/plancherel-theorem-notes.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/plancherel-theorem-notes.pdf" download="plancherel-theorem-notes.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="doc">
+            <button class="thumb" type="button" data-pdf="pdfs/plancherel-theorem-annotated.pdf" data-title="Plancherel theorem: annotated pages" data-reader="reader-plancherel-theorem" data-download="plancherel-theorem-annotated.pdf" aria-label="Read annotated pages here">
+              <img src="pdfs/plancherel-theorem-annotated.jpg" alt="Part of the first annotated page" loading="lazy">
+            </button>
+            <figcaption>
+              <div class="doc-title">Annotated pages</div>
+              <div class="doc-meta">Book pages with my notes &middot; 15 pages &middot; 4.7 MB</div>
+              <p>Pages 188&ndash;189 of Rudin's <i>Functional Analysis</i>, the outline and proof I pasted in, and six pages of <i>Real and Complex Analysis</i>, all with my notes.</p>
+              <div class="actions">
+                <button type="button" class="btn primary" aria-expanded="false" data-pdf="pdfs/plancherel-theorem-annotated.pdf" data-title="Plancherel theorem: annotated pages" data-reader="reader-plancherel-theorem" data-download="plancherel-theorem-annotated.pdf">Read here</button>
+                <a class="btn" href="pdfs/plancherel-theorem-annotated.pdf" target="_blank" rel="noopener">New tab</a>
+                <a class="btn" href="pdfs/plancherel-theorem-annotated.pdf" download="plancherel-theorem-annotated.pdf">Download</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="reader" id="reader-plancherel-theorem" hidden></div>
+      </div>
+    </details>
+
     <details class="note" id="invariant-sets-and-ftoc">
       <summary>
         <span class="t">Invariant Sets and the Fundamental Theorem of Calculus</span>
