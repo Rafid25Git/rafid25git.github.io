@@ -21,7 +21,9 @@ Small fixes can also be made directly in the `.html` files on GitHub.
   (`<slug>-notes.pdf`, `<slug>-annotated.pdf`, and a `.jpg` of each first page), add a `dict(...)` for it to
   `ENTRIES` in `build.py` (title, source, status `complete` or `attempt`, overview, page counts, card
   descriptions, and `anchor`, the entry's link name), then run `python3 build.py .`. Entries appear in the
-  order of `ENTRIES`. For the Physics page, add the dict to `PHYSICS_ENTRIES` instead.
+  order of `ENTRIES`. For the Physics page, add the dict to `PHYSICS_ENTRIES` instead. Optional keys:
+  `corrects=True` adds the "Corrects the book" chip (put the correction in a `<p class="fix">` paragraph of the
+  overview), `used="..."` adds a "Mathematics I used" line, and `links=[(label, url)]` adds outside links.
 - **Links to entries:** each entry has its own address, for example
   `https://rafid25git.github.io/left-to-the-reader.html#measure-and-volume-integral`, which opens that entry
   directly. The page shows it in each entry with a "Copy link" button. The links work once the site is public.

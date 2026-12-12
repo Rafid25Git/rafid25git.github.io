@@ -376,7 +376,7 @@ ENTRIES = [
     ),
     dict(
         anchor="evaluation-map-and-cr-norm",  # link: left-to-the-reader.html#evaluation-map-and-cr-norm
-        slug="evaluation-map-cr-norm", status="complete",
+        slug="evaluation-map-cr-norm", status="complete", corrects=True,
         title=r"The Evaluation Map, and the \(C^r\) Norm on Function Spaces",
         short="The evaluation map and the Cʳ norm",
         field="Calculus on Banach spaces and function spaces",
@@ -715,6 +715,151 @@ ENTRIES = [
         notes_pages=4, notes_desc=NOTES_STD,
         ann_pages=2, ann_desc="My answer on Mathematics Stack Exchange, and the page of Evans with Theorem 1 and my notes.",
     ),
+    dict(
+        anchor="orientation-and-the-double-covering",  # link: left-to-the-reader.html#orientation-and-the-double-covering
+        slug="orientation-double-covering", status="complete", corrects=True,
+        title="Orientation and Volume Manifolds, and the Orientable Double Covering",
+        short="Orientation and the double covering",
+        field="Differential geometry (orientation and covering spaces)",
+        src=AMR + ", &sect;7.5, Props. 7.5.2 and 7.5.7 &middot; 2026",
+        overview=r"""
+        <p>Section 7.5 of Abraham, Marsden and Ratiu defines volume forms and orientation. Proposition 7.5.2
+        says that a manifold \(M\) is orientable if and only if it has an atlas whose overlap maps have
+        positive Jacobian determinant (the converse for paracompact \(M\)), and Proposition 7.5.7 that its
+        orientable double covering \(\tilde M\) is connected if and only if \(M\) is not orientable. The book
+        leaves the computations and several checks to the reader. I wrote them out, corrected a formula, and
+        went one step further than the book.</p>
+
+        <p class="fix"><b>Correction to the book.</b> In the converse of 7.5.2(ii) the volume form is glued
+        with a partition of unity, \(\mu=\sum_i g_i\mu_i\) with \(\mu_i=\varphi_i^*(dx^1\wedge\cdots\wedge
+        dx^n)\). The book's displayed formula for \(\mu(m)\) leaves out the \(g_i\) and counts the term
+        \(\mu_{i_0}(m)\) once for each \(k=1,\dots,N\) instead of once in all:
+        $$\text{book:}\quad\mu(m)=\sum_{k=0}^{N}\mu_{i_k}(m)=\Big\{\sum_{k=1}^{N}\big(1+a_{i_ki_0}(m)\big)\Big\}\,\mu_{i_0}(m).$$
+        My note has the correct sum, a positive multiple of \(\mu_i(m)\):
+        $$\text{corrected:}\quad\mu(m)=\Big(\sum_{k}g_{i_k}(m)\,a_{i_k i}(m)\Big)\,\mu_i(m)\qquad(a_{ii}=1),$$
+        which also shows that every chart of the atlas is positively oriented for \(\mu\).</p>
+
+        <p><b>The overlap formula, derived.</b> The book states that the overlap maps carry
+        \(dx^1\wedge\cdots\wedge dx^n\) to \((f_i/f_j)\,dx^1\wedge\cdots\wedge dx^n\), where
+        \((\varphi_i)_*\mu=f_i\,dx^1\wedge\cdots\wedge dx^n\). I derived it from the rule that a linear map
+        pulls an \(n\)-form back by its determinant: the push-forward of \(dx^1\wedge\cdots\wedge dx^n\) by a
+        chart is \(\det D(\varphi_i^{-1})\) times it, so \((\varphi_j^{-1})^*(dx^1\wedge\cdots\wedge
+        dx^n)=\mu/f_j\) and \((\varphi_i)_*(\mu/f_j)=(f_i/f_j)\,dx^1\wedge\cdots\wedge dx^n\). I also showed
+        how a reflection \(R\) turns \(f_i\) into \(-(f_i\circ R)\).</p>
+
+        <p><b>Beyond the book: overlap maps of determinant 1.</b> Once \(f_i>0\), I changed each chart by
+        $$h^{-1}(x)=\Big(\int_0^{x^1}f_i(t,x^2,\dots,x^n)\,dt,\;x^2,\dots,x^n\Big),$$
+        whose Jacobian determinant is \(f_i\) by the fundamental theorem of calculus. By the change of
+        variables for \(n\)-forms, \(\mu\) is then exactly \(dx^1\wedge\cdots\wedge dx^n\) in every chart, so
+        every overlap map has Jacobian determinant 1.</p>
+
+        <p><b>What the connected charts are for.</b> The book takes the chart images connected so that each
+        \(f_i\) has one sign. I noticed that (ii) only needs \(f_i\) and \(f_j\) to have the same sign where
+        the charts overlap, so the signs may differ on different components of \(M\), and in the end the
+        chart domains need not be connected.</p>
+
+        <p><b>The double covering.</b> The book says that \(\tilde M\) is orientable &ldquo;since the atlas
+        formed by the charts \((U^\pm,\varphi^\pm)\) is orientable&rdquo;. I showed why: in a chart
+        \(\psi^-=A\circ\psi\) the orientation-reversing \(A\) makes \((A\circ\psi)^*\omega\) a negative
+        multiple of \(\psi^*\omega\), which cancels the minus sign in the definition of \(U^-\), so all the
+        charts at a point pull \(\omega\) back into the same class and the converse of 7.5.2(ii) applies. For
+        Proposition 7.5.7 the book gets the direction &ldquo;\(\tilde M\) connected \(\Rightarrow\) \(M\)
+        nonorientable&rdquo; from Proposition 7.5.4 in one sentence. I proved it directly: a volume form
+        \(\mu\) splits \(\tilde M\) into \(P=\{(u,[\mu_u])\}\) and \(Q=\{(u,[-\mu_u])\}\), which are disjoint
+        and, by the continuity of \(\mu\) in the charts, open. This direction does not need \(M\) to be
+        connected.</p>""",
+        used=r"pull-backs of \(n\)-forms and determinants, change of variables for \(n\)-forms, the fundamental theorem of calculus, partitions of unity, connectedness, covering maps.",
+        notes_pages=7, notes_desc=NOTES_STD,
+        ann_pages=4, ann_desc="Pages 434&ndash;437 of Abraham&ndash;Marsden&ndash;Ratiu with my notes.",
+    ),
+    dict(
+        anchor="partitions-of-unity",  # link: left-to-the-reader.html#partitions-of-unity
+        slug="partitions-of-unity", status="complete", corrects=True,
+        title="Partitions of Unity",
+        short="Partitions of unity",
+        field="General topology and differential geometry",
+        src=AMR + ", &sect;6.5, Props. 6.5.5&ndash;6.5.6 and Thm. 6.5.7 &middot; 2026",
+        overview=r"""
+        <p>Section 6.5 of Abraham, Marsden and Ratiu shows that second-countable, locally compact Hausdorff
+        spaces are paracompact (6.5.5), that paracompact spaces are normal (6.5.6), and that a
+        second-countable manifold admits partitions of unity (6.5.7). The proofs are sketches. I wrote out
+        every step the book leaves to the reader, and found what the last proof is missing.</p>
+
+        <p class="fix"><b>Correction to the book.</b> In the proof of 6.5.7 the book only asks for a nonzero
+        \(h_i\ge 0\) with support in \(V_i\), and sets \(g_i=h_i/\sum_j h_j\). That is not enough:
+        \(\sum_j h_j\) can vanish at a point, and then \(g_i\) is not defined. The proof needs \(h_i=1\) on
+        the smaller sets \(V_i'=\varphi_i^{-1}(D_1(0))\), and needs these smaller sets to cover \(M\). Then
+        every point has some \(h_i=1\), so \(\sum_j h_j>0\) and \(\sum_i g_i=1\).</p>
+
+        <p><b>Why the refinement in 6.5.5 is locally finite.</b> The book exhausts the space by open sets
+        \(U_n\) with compact closures, covers each compact ring \(K_n=\mathrm{cl}(U_n)\setminus U_{n-1}\) by
+        finitely many open sets, and says that their union &ldquo;yields the desired refinement&rdquo;. I
+        proved that it is locally finite: the sets chosen for \(K_n\) lie in \(U_{n+1}\) and miss
+        \(\mathrm{cl}(U_{n-2})\), so the set that contains a point of \(K_t\) meets no set of the rings
+        \(K_{t+3},K_{t+4},\dots\), and the rings up to \(K_{t+2}\) give only finitely many sets. I also
+        showed where the countable cover comes from (Lindel&ouml;f's lemma) and why each \(K_n\) is
+        compact.</p>
+
+        <p><b>Paracompact spaces are normal: the case left to the reader.</b> The book proves regularity and
+        leaves the case of two disjoint closed sets to the reader. I proved it: regularity at every point of
+        \(A\) gives a locally finite refinement and an open set \(P\supset A\), and shrinking finitely many
+        times at every point of \(B\) gives an open set \(Q\supset B\) with \(P\cap Q=\varnothing\).</p>
+
+        <p><b>The charts of Theorem 6.5.7.</b> The book says that the proof of 6.5.5 &ldquo;shows&rdquo; a
+        locally finite refinement by charts \((V_i,\varphi_i)\) with \(\varphi_i(V_i)\) the disk of radius 3
+        and the sets \(\varphi_i^{-1}(D_1(0))\) covering \(M\). I built it: I rescaled a chart around each
+        point onto the disk of radius 3 and took finitely many for each ring \(K_n\), as in 6.5.5.</p>
+
+        <p><b>Beyond the book.</b> The last step uses only such a refinement and bump functions equal to 1
+        on the sets \(V_i'\). So it works in the same way on any paracompact Hausdorff manifold, also one
+        modelled on a \(C^r\) Banach space (Lemma 4.2.13), once such a refinement and such functions are
+        given.</p>""",
+        used=r"Lindel&ouml;f's lemma, compactness (a closed subset of a compact set is compact), exhaustion by compact sets, local finiteness, regularity and normality, bump functions.",
+        notes_pages=6, notes_desc=NOTES_STD,
+        ann_pages=3, ann_desc="Pages 372&ndash;374 of Abraham&ndash;Marsden&ndash;Ratiu with my notes.",
+    ),
+    dict(
+        anchor="rodrigues-formula-and-so3-as-rp3",  # link: left-to-the-reader.html#rodrigues-formula-and-so3-as-rp3
+        slug="rodrigues-so3-rp3", status="complete",
+        title=r"Rodrigues' Formula, and \(SO(3)\) as \(\mathbb{RP}^3\)",
+        short="Rodrigues' formula and SO(3) as RP³",
+        field="Lie groups and differential geometry",
+        src=AMR + ", &sect;5.2, (5.2.8)&ndash;(5.2.11) and Prop. 5.2.10 &middot; 2025",
+        overview=r"""
+        <p>Section 5.2 of Abraham, Marsden and Ratiu derives Rodrigues' formula for \(\exp\hat v\) and proves
+        that the rotation group \(SO(3)\) is diffeomorphic to \(\mathbb{RP}^3\) (Proposition 5.2.10). The
+        proof sends a point \(w\) of the closed unit ball \(D\) to the rotation \(\exp(\pi\hat w)\) about
+        \(w\) by the angle \(\pi\|w\|\), which gives a smooth bijection from \(D'\), the ball with antipodal
+        points of its boundary identified, onto \(SO(3)\). The book calls the smoothness of the inverse
+        &ldquo;a straightforward exercise&rdquo;. The work is near the boundary of \(D\), where the angle is
+        \(\pi\) and the local inverse of \(\exp\) at 0 does not apply. I proved it with quaternions.</p>
+
+        <p><b>The inverse is smooth, by quaternions.</b> I moved the question to the centre of \(D\): the
+        rotations near \(g=\exp(\pi\hat w_g)\) are \(\exp(\pi\hat w_g)\exp(\pi\hat w)\) with \(w\) near 0,
+        and each of them is \(\exp(\pi\hat w')\) for one \(w'\in D'\). What has to be shown is that \(w'\)
+        depends smoothly on \(w\). Composing rotations by the Hamilton product of their unit quaternions, I
+        wrote the quaternion of the product explicitly in terms of \(w_g\) and \(w\). It is \(\pm\) the
+        quaternion of \(w'\), the sign being exactly the identification of antipodal points, and it is
+        \(C^r\) in \(w\), also at \(w=0\), because \(\sin(\pi t/2)/t\) is an even smooth function.</p>
+
+        <p><b>The derivative of \(\exp\) is invertible on all of \(D'\).</b> Differentiating
+        \(\exp\big(\pi\,\widehat{g''(w)}\big)=\exp(\pi\hat w_g)\exp(\pi\hat w)\) at \(w=0\) and taking
+        determinants, the right side is invertible (a left translation, \(D\exp\) at 0 and the hat map), so
+        \(D\exp(\pi\hat w_g)\) is invertible for every \(w_g\in D'\). A continuous bijection from the compact
+        \(D'\) onto the Hausdorff \(SO(3)\) is a homeomorphism, and the inverse function theorem makes it a
+        diffeomorphism.</p>
+
+        <p><b>A failed first attempt, kept.</b> The implicit function theorem gave the dependence the wrong
+        way round, \(w\) as a \(C^r\) function of \(w'\). The notes keep this attempt, in an orange box.</p>
+
+        <p><b>Smaller steps.</b> Where the matrix \(\mathbf n\otimes\mathbf n\) in the second form of
+        Rodrigues' formula comes from (it is \(\langle\mathbf n,\cdot\rangle\,\mathbf n\), with entries
+        \(n^in^j\)), why \(A(P)=P\) in Euler's theorem, and how the equator of the upper hemisphere of
+        \(S^3\) comes from the boundary of \(D\).</p>""",
+        used=r"Lie groups and the exponential map, left translation, unit quaternions and the Hamilton product, the implicit and inverse function theorems, compact and Hausdorff spaces, real projective space.",
+        notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; the orange box is my first attempt, which failed.",
+        ann_pages=4, ann_desc="Pages 311&ndash;313 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and a page on quaternions with my proof below it.",
+    ),
 ]
 
 STATUS = {"complete": ("complete", "Complete"), "attempt": ("partial", "Attempt")}
@@ -772,14 +917,24 @@ def _ext_links(e):
         </p>"""
 
 
+def _used(e):
+    """Optional line naming the mathematics used, e.g. used="Lindel&ouml;f's lemma, compactness, ..."."""
+    if not e.get("used"):
+        return ""
+    return f"""
+
+        <p class="used"><b>Mathematics I used:</b> {e['used']}</p>"""
+
+
 def _entry(e, page_file="left-to-the-reader.html"):
     chip_class, chip_label = STATUS[e["status"]]
+    fix = '<span class="chip fix">Corrects the book</span>' if e.get("corrects") else ""
     link = f"{SITE_URL}/{page_file}#{e['anchor']}"
     return f"""
     <details class="note" id="{e['anchor']}">
       <summary>
         <span class="t">{e['title']}</span>
-        <span class="chip {chip_class}">{chip_label}</span>
+        <span class="chips"><span class="chip {chip_class}">{chip_label}</span>{fix}</span>
         <span class="src">{e['src']}</span>
         <span class="field">Field: {e['field']}</span>
       </summary>
@@ -788,7 +943,7 @@ def _entry(e, page_file="left-to-the-reader.html"):
           <span class="permalink-label">Link to this entry</span>
           <a href="#{e['anchor']}">{link.split("://", 1)[1]}</a>
           <button type="button" class="copy-link" data-copy="{link}">Copy link</button>
-        </div>{e['overview']}{_ext_links(e)}
+        </div>{e['overview']}{_used(e)}{_ext_links(e)}
 
         <div class="docs">
 {_card(e, "notes")}
@@ -814,6 +969,7 @@ READER = r"""    <h1>Left to the Reader (Math)</h1>
       <div class="legend">
         <span><span class="chip complete">Complete</span> completed proof</span>
         <span><span class="chip partial">Attempt</span> attempted proof</span>
+        <span><span class="chip fix">Corrects the book</span> fixes a mistake in the book</span>
       </div>
       <button type="button" class="btn toggle-all" data-toggle-all>Expand all</button>
     </div>
