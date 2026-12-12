@@ -220,6 +220,7 @@ ENTRIES = [
         functions are not continuous, so the uniform approximation I had did not apply to them. I proved
         \(\|u*\rho_\varepsilon\|_p\le\|u\|_p\) with Jensen's inequality and Fubini's theorem, and
         combined it with the density of \(C_c\) in \(L^p\).</p>""",
+        used=r"the closed graph theorem, Fourier inversion on the Schwartz space, almost everywhere convergent subsequences (Rudin, Theorem 3.12), mollifiers, Jensen's inequality, Fubini's theorem, the density of \(C_c\) in \(L^p\).",
         notes_pages=8, notes_desc=NOTES_STD,
         ann_pages=15, ann_desc="Pages 188&ndash;189 of Rudin's <i>Functional Analysis</i>, the outline and proof I pasted in, and six pages of <i>Real and Complex Analysis</i>, all with my notes.",
     ),
@@ -254,6 +255,7 @@ ENTRIES = [
         Theorem 7.18). FTOC then holds (Theorem 7.20), and Gronwall gives \(\varphi\equiv 0\).</p>
 
         """,
+        used=r"Lipschitz estimates for flows on Banach spaces, Dini derivatives, absolute continuity and the fundamental theorem of calculus for the Lebesgue integral (Rudin, Theorems 7.18 and 7.20, Lemma 7.25), Gronwall's inequality.",
         notes_pages=9, notes_desc="The full argument in both parts. Yellow boxes are my notes; green boxes connect the proof to Rudin.",
         ann_pages=4, ann_desc="Pages 228&ndash;229 of Abraham&ndash;Marsden&ndash;Ratiu and pages 146 and 153 of Rudin, with my notes in the margins.",
     ),
@@ -286,12 +288,13 @@ ENTRIES = [
         \(\mathcal{F}(M)\to\mathbb{R}\) is evaluation at a unique point (through maximal ideals), why
         \(\alpha(1)=1\), and why this lemma carries over to Banach manifolds when bounded functions are
         used.</p>""",
+        used=r"the uniform boundedness principle, the Hahn&ndash;Banach theorem, the bidual \(E^{**}\), G&acirc;teaux and Fr&eacute;chet derivatives, maximal ideals of function algebras, bump functions on Banach manifolds.",
         notes_pages=6, notes_desc="The full argument. Yellow boxes are my notes; the green box is my proof of the Banach case.",
         ann_pages=4, ann_desc="Pages 254&ndash;257 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
     ),
     dict(
         anchor="measure-and-volume-integral",  # link: left-to-the-reader.html#measure-and-volume-integral
-        slug="measure-volume-integral", status="complete",
+        slug="measure-volume-integral", status="complete", corrects=True,
         title="Measure and the Volume Integral",
         short="Measure and the volume integral",
         field="Measure theory on manifolds",
@@ -304,6 +307,12 @@ ENTRIES = [
         &ldquo;as in the proof of Theorem 8.1.9&rdquo; and &ldquo;by uniqueness&rdquo;, and the proof of
         8.1.11 ends with \(J_\mu F_t=1\) without an argument.</p>
 
+        <p class="fix"><b>Correction to the book.</b> For the uniqueness in Theorem 8.1.9 the book takes smooth
+        functions \(\varphi_n\) with compact support that decrease to the characteristic function \(C_U\) of an
+        open set \(U\). Such a sequence cannot exist: \(\varphi_n\ge 1\) on \(U\) gives \(\varphi_n\ge 1\) on the
+        closure of \(U\), while \(C_U=0\) on its boundary. I used \(\varphi_n\uparrow C_U\) instead, with the
+        monotone convergence theorem.</p>
+
         <p><b>Connection with Rudin.</b> I showed that Theorem 8.1.9 is Rudin's Riesz representation theorem
         (Theorem 2.14) in this setting: a manifold is locally compact and Hausdorff,
         \(f\mapsto\int_M f\mu\) is a positive linear functional on \(C_c(M)\), and the measure obtained is
@@ -314,8 +323,8 @@ ENTRIES = [
         homeomorphism and \(H\ge 0\) is continuous, then \(\int h\,dm_\mu=\int(h\circ F)H\,dm_\mu\) for every
         measurable \(h\ge 0\), and hence for every \(h\in L^1(m_\mu)\). The proof treats \(H\,dm_\mu\) as a new
         measure and uses monotone convergence, outer regularity and simple functions. The lemma gives
-        Propositions 8.1.10 and 8.1.11, and from it I proved that \(J_\mu F_t=1\). I also replaced a
-        decreasing sequence of functions used in the book, which cannot exist, by an increasing one.</p>""",
+        Propositions 8.1.10 and 8.1.11, and from it I proved that \(J_\mu F_t=1\).</p>""",
+        used=r"the Riesz representation theorem, regularity of Borel measures, Urysohn's lemma, the monotone convergence theorem, the change of variables formula for integrals on manifolds.",
         notes_pages=5, notes_desc=NOTES_STD,
         ann_pages=3, ann_desc="Pages 450&ndash;452 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
     ),
@@ -346,6 +355,7 @@ ENTRIES = [
         where my argument breaks and what decides the question: an exceptional set of fewer than
         \(\mathfrak{s}\) points (the splitting number), in particular a countable one, always works, while a
         set of the size of the continuum can fail.</p>""",
+        used=r"regularity of Borel measures, Urysohn's lemma, the Weierstrass M-test, the Borel&ndash;Cantelli lemma, transfinite diagonal arguments, Baire class one functions, the splitting number \(\mathfrak{s}\).",
         notes_pages=7, notes_desc="Yellow boxes are my notes and green boxes my main work; the orange box is my original 2024&ndash;25 attempt.",
         ann_pages=7, ann_desc="Pages 16 and 55&ndash;57 of Rudin with my notes, and pages of my working from 2022.",
     ),
@@ -371,6 +381,7 @@ ENTRIES = [
         notes show where they go wrong. The answer is that the extension exists exactly when the function has
         limits at \(a\) and \(b\), and it is then unique; the general version is Kuratowski's extension
         theorem.</p>""",
+        used=r"the Hahn&ndash;Banach theorem, integrals of Banach-space-valued functions, Tietze's extension theorem, Lusin's theorem, the Arzel&agrave;&ndash;Ascoli theorem, Kuratowski's extension theorem.",
         notes_pages=7, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes are my original attempts that failed.",
         ann_pages=3, ann_desc="Pages 72&ndash;73 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, including my solutions to Exercises 2.3-1 and 2.3-5, continued on an extra page.",
     ),
@@ -387,9 +398,13 @@ ENTRIES = [
         (Theorem 2.4.20). On the way they state that \(C^r(I;E)\) is a Banach space, leaving it as
         Exercise 2.4-8, and that \(C^r(I;U)\) &ldquo;is checked to be open&rdquo;.</p>
 
-        <p><b>The space \(C^r(I;E)\).</b> The norm as printed takes the maximum over \(1\le i\le r\), which
-        gives only a seminorm; it must run over \(0\le i\le r\). I proved that \(C^r(I;E)\) is complete for
-        this norm, using uniform convergence of the derivatives, the integral form of the remainder and the
+        <p class="fix"><b>Corrections to the book.</b> The norm of \(C^r(I;E)\) as printed takes the maximum over
+        \(1\le i\le r\), which gives only a seminorm (a constant map would have norm 0); it must run over
+        \(0\le i\le r\). The formula for the remainder in the proof that the evaluation map is \(C^r\) is not
+        multilinear as printed, and has to be corrected. And the second proof that \(D^rf(u)\) is symmetric
+        cites Proposition 2.4.12, where the result it uses is the converse of Taylor's theorem.</p>
+
+        <p><b>The space \(C^r(I;E)\).</b> I proved that \(C^r(I;E)\) is complete for the corrected norm, using uniform convergence of the derivatives, the integral form of the remainder and the
         converse of Taylor's theorem, and filled in the book's second proof that \(D^rf(u)\) is symmetric.
         My first proof that \(C^r(I;U)\) is open has a gap, which is marked; the notes give a short correct
         proof, using that the \(C^r\) norm bounds the distance between two functions at every point and that
@@ -397,9 +412,10 @@ ENTRIES = [
 
         <p><b>The evaluation map.</b> I treated the case \(r=0\) and the limit that the book states, and
         observed that the converse of Taylor's theorem also needs the remainder to be continuous, which the
-        book does not check. The book's formula for the remainder has to be corrected, since as printed it is
-        not multilinear; with the corrected formula, continuity follows from the uniform continuity of
+        book does not check. With the corrected formula for the
+        remainder, continuity follows from the uniform continuity of
         \(D^r(f+g)\) and \(D^rg\) on \(I\).</p>""",
+        used=r"Taylor's theorem and its converse, the integral form of the remainder, the symmetry of higher derivatives.",
         notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes are my original attempts that do not work as written.",
         ann_pages=3, ann_desc="Pages 90&ndash;91 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes continued on an extra page.",
     ),
@@ -429,6 +445,7 @@ ENTRIES = [
         step, reflexivity), proved that the \(L^2\) pairing on continuous functions is non-degenerate,
         computed the derivative of \(f(\varphi)=\int_\Omega\varphi^r\) with the omega lemma, and treated
         functions of several fields.</p>""",
+        used=r"pairings and non-degeneracy, the Hahn&ndash;Banach theorem, reflexivity, differentiation under the integral sign, integration by parts with Stokes' formula on \(n\)-cells, the omega lemma.",
         notes_pages=5, notes_desc=NOTES_STD,
         ann_pages=8, ann_desc="Pages 93&ndash;99 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes continued on an extra page.",
     ),
@@ -456,12 +473,13 @@ ENTRIES = [
         <p>The notes also show that curves starting on \(\partial M\) stay on \(\partial M\), and give
         examples: tangency at a single boundary point is not enough, a curve can reach \(\partial M\) with
         transversal velocity, and curves can approach \(\partial M\) without reaching it.</p>""",
+        used=r"flows and the uniqueness of integral curves, charts of manifolds with boundary, a rank argument for the derivative of a diffeomorphism.",
         notes_pages=4, notes_desc=NOTES_STD,
         ann_pages=2, ann_desc="Pages 461&ndash;462 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
     ),
     dict(
         anchor="stokes-theorem-on-nonorientable-manifolds",  # link: left-to-the-reader.html#stokes-theorem-on-nonorientable-manifolds
-        slug="stokes-nonorientable", status="complete",
+        slug="stokes-nonorientable", status="complete", corrects=True,
         title="Stokes&rsquo; Theorem on Nonorientable Manifolds",
         short="Stokes' theorem on nonorientable manifolds",
         field="Differential geometry (integration on manifolds)",
@@ -473,11 +491,13 @@ ENTRIES = [
         the orientation line bundle \(\sigma(M)\), and states most of its steps without proof. I worked
         through all of them.</p>
 
-        <p><b>The orientation bundle.</b> The book says that \(\sigma(M)\) is an orientable vector bundle when
-        \(M\) is paracompact. This holds only for \(\sigma(M)\) as an \((n+1)\)-dimensional manifold, which I
-        proved: its chart changes have Jacobian \(|\det D(\phi_i\circ\phi_j^{-1})|>0\). As a vector bundle,
-        \(\sigma(M)\) is trivial exactly when \(M\) is orientable; I proved both directions, without assuming
-        that \(M\) is connected.</p>
+        <p class="fix"><b>Correction to the book.</b> The book says that \(\sigma(M)\) is an orientable vector
+        bundle when \(M\) is paracompact. This holds only for \(\sigma(M)\) as an \((n+1)\)-dimensional
+        manifold, which I proved: its chart changes have Jacobian \(|\det D(\phi_i\circ\phi_j^{-1})|>0\). As a
+        vector bundle, \(\sigma(M)\) is trivial exactly when \(M\) is orientable.</p>
+
+        <p><b>The orientation bundle.</b> I proved both directions of &ldquo;\(\sigma(M)\) is trivial if and
+        only if \(M\) is orientable&rdquo;, without assuming that \(M\) is connected.</p>
 
         <p><b>Twisted forms, the boundary and the Gauss theorem.</b> I showed that twisted forms are locally
         of the form \(\alpha\xi\), filled in the isomorphism \(\Phi\) between densities and twisted
@@ -485,12 +505,13 @@ ENTRIES = [
         derived its sign \((-1)^n\). The book says only that the corollaries go through; I proved the
         nonorientable Gauss theorem from the twisted Stokes theorem, using
         \((\operatorname{div}X)\rho=d(i_X\rho)\).</p>""",
+        used=r"the orientation bundle and twisted forms, densities and their integration, Stokes' theorem on manifolds with boundary, orientability through positive Jacobians (Proposition 7.5.2), the divergence of a vector field.",
         notes_pages=7, notes_desc=NOTES_STD,
         ann_pages=4, ann_desc="Pages 466&ndash;469 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
     ),
     dict(
         anchor="grassmann-manifolds",  # link: left-to-the-reader.html#grassmann-manifolds
-        slug="grassmann-manifolds", status="complete",
+        slug="grassmann-manifolds", status="complete", corrects=True,
         title="Grassmann Manifolds, Finite and Infinite Dimensional",
         short="Grassmann manifolds",
         field="Differential geometry (Banach manifolds)",
@@ -503,17 +524,19 @@ ENTRIES = [
         steps to the reader and ending with the claim that the proof shows that \(\mathbb{G}_n(E)\) and
         \(\mathbb{G}^n(E)\) are connected components.</p>
 
-        <p><b>What I proved.</b> The final claim does not follow from the preceding argument. I proved that
-        \(\mathbb{G}_n(E)\), the \(n\)-dimensional subspaces, is open and closed in \(\mathbb{G}(E)\), hence a
-        component once it is connected, and that \(\mathbb{G}^n(E)\), the \(n\)-codimensional subspaces, is
-        open, closed and connected, hence a component. I also proved that the restricted projections used in
-        the charts are continuous isomorphisms (by the closed graph theorem) and that the graphs of linear
-        maps are closed; that the Grassmannian charts of \(\mathbb{RP}^n\) are the usual homogeneous charts;
-        and that \(\mathbb{G}_n(\mathbb{R}^m)\) is compact, because the set of orthonormal \(n\)-frames is
-        closed.</p>
+        <p class="fix"><b>Correction to the book.</b> This final claim does not follow from the preceding
+        argument. I proved that \(\mathbb{G}_n(E)\), the \(n\)-dimensional subspaces, is open and closed in
+        \(\mathbb{G}(E)\), hence a component once it is connected, and that \(\mathbb{G}^n(E)\), the
+        \(n\)-codimensional subspaces, is open, closed and connected, hence a component.</p>
+
+        <p><b>What else I proved.</b> The restricted projections used in the charts are continuous
+        isomorphisms (by the closed graph theorem), and the graphs of linear maps are closed; the
+        Grassmannian charts of \(\mathbb{RP}^n\) are the usual homogeneous charts; and
+        \(\mathbb{G}_n(\mathbb{R}^m)\) is compact, because the set of orthonormal \(n\)-frames is closed.</p>
 
         <p>I also filled in the remaining steps of the book's chart and atlas proof. Some of my early
         attempts did not work; they are kept in the notes, each with the correct reason.</p>""",
+        used=r"split subspaces of Banach spaces, the closed graph theorem, graph charts, connectedness through open and closed sets, compactness of the set of orthonormal frames.",
         notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes are early attempts that did not work, with the correct reasons.",
         ann_pages=17, ann_desc="Pages 131&ndash;135 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and twelve pages of my handwritten working.",
     ),
@@ -548,6 +571,7 @@ ENTRIES = [
         does not arise, since a holomorphic function is complex-valued by definition: finite at every point,
         though not necessarily bounded. The notes keep this attempt, and state what the path argument does
         prove, the estimate \(|f(p)-f(q)|\le M\sum_i|p_i-p_{i-1}|\).</p>""",
+        used=r"power series of holomorphic functions, principal parts at a pole, the mean value inequality along polygonal paths.",
         notes_pages=7, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes are my first attempts, with what was wrong in them.",
         ann_pages=4, ann_desc="Pages 210&ndash;211 of Rudin with my notes, and two inserted pages with a ProofWiki proof and my notes on it.",
     ),
@@ -582,12 +606,13 @@ ENTRIES = [
         only \(C^{r-2}\), and why it is still unique. Together, the two results say that vector fields and
         derivations are the same thing in the smooth case; for \(C^r\) manifolds two derivatives are
         lost.</p>""",
+        used=r"Lie derivatives, bump functions on Banach manifolds (Corollary 4.2.14), the Hahn&ndash;Banach theorem, locality of derivations, tangent maps of charts.",
         notes_pages=5, notes_desc=NOTES_STD,
         ann_pages=2, ann_desc="Pages 242&ndash;243 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
     ),
     dict(
         anchor="stiefel-manifolds-and-orthogonal-group",  # link: left-to-the-reader.html#stiefel-manifolds-and-orthogonal-group
-        slug="stiefel-manifolds", status="complete",
+        slug="stiefel-manifolds", status="complete", corrects=True,
         title="Stiefel Manifolds and the Orthogonal Group",
         short="Stiefel manifolds and the orthogonal group",
         field="Differential geometry and Lie groups",
@@ -599,6 +624,14 @@ ENTRIES = [
         and the orthonormal \(k\)-tuples in \(\mathbb{R}^n\) (the orthogonal Stiefel manifold). The
         arguments are short, and I filled in what each step needs.</p>
 
+        <p class="fix"><b>Correction to the book: the orthogonal Stiefel manifold.</b> For the orthonormal
+        \(k\)-tuples, the book defines \(f:O(n)\to O(n-k)\) by removing the first \(k\) rows and columns of
+        \(Q\), and takes \(f^{-1}(0)\). This does not work: the smaller matrix need not be orthogonal, and \(0\)
+        is not even in \(O(n-k)\). I gave my own proof that the orthonormal \(k\)-tuples form a compact
+        submanifold of \(L(\mathbb{R}^n,\mathbb{R}^n)\) of dimension \(nk-k(k+1)/2\), using
+        \(f([A\;B])=(B,A^TA)\) in the same way as for the Stiefel manifold below, and related it to the
+        quotient \(O(n)/O(n-k)\).</p>
+
         <p><b>The Stiefel manifold.</b> The proof uses the set \(U\) of block matrices
         \(\begin{bmatrix}x&amp;y\\z&amp;v\end{bmatrix}\) with \(x\) invertible, and says only that it is
         open. I proved this: if \(B\) is close to \(A\) in operator norm, its top-left block \(x'\) is close
@@ -608,14 +641,9 @@ ENTRIES = [
         $$Df\cdot e=v'-z'x^{-1}y+zx^{-1}x'x^{-1}y-zx^{-1}y',$$
         which is onto already through \(v'\), and whose kernel splits.</p>
 
-        <p><b>The orthogonal Stiefel manifold.</b> For the orthonormal \(k\)-tuples, the book defines
-        \(f:O(n)\to O(n-k)\) by removing the first \(k\) rows and columns of \(Q\), and takes
-        \(f^{-1}(0)\). This does not work: the smaller matrix need not be orthogonal, and \(0\) is not even
-        in \(O(n-k)\). I gave my own proof that the orthonormal \(k\)-tuples form a compact submanifold of
-        \(L(\mathbb{R}^n,\mathbb{R}^n)\) of dimension \(nk-k(k+1)/2\), using \(f([A\;B])=(B,A^TA)\) in the
-        same way as for the Stiefel manifold, and related it to the quotient \(O(n)/O(n-k)\). I also
-        explained the smaller steps, among them the derivative of \(QQ^T\), the dimension of \(O(n)\), and
-        why \(O(n)\) is compact.</p>""",
+        <p>I also explained the smaller steps, among them the derivative of \(QQ^T\), the dimension of
+        \(O(n)\), and why \(O(n)\) is compact.</p>""",
+        used=r"the submersion theorem and split kernels, openness of the invertible operators, the derivative of matrix inversion, the derivative of \(Q\mapsto QQ^T\) into \(\mathrm{sym}(n)\), compactness of \(O(n)\), the quotient \(O(n)/O(n-k)\).",
         notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes show what does not work.",
         ann_pages=2, ann_desc="Pages 177&ndash;178 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
     ),
@@ -648,12 +676,13 @@ ENTRIES = [
         equation. I also sorted out which of the sets are submanifolds (\(\Gamma\), given by an injective
         immersion, is in general only an immersed manifold), and filled in the inverse function theorem step
         that gives \(f\) implicitly and the steps of Example 4.2.35.</p>""",
+        used=r"flows of vector fields (a flow carries its vector field to itself), immersions and embeddings, the regular value theorem, the inverse function theorem.",
         notes_pages=4, notes_desc=NOTES_STD,
         ann_pages=3, ann_desc="Pages 252&ndash;254 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
     ),
     dict(
         anchor="poisson-brackets-and-symplectic-maps",  # link: left-to-the-reader.html#poisson-brackets-and-symplectic-maps
-        slug="poisson-brackets-symplectic-maps", status="complete",
+        slug="poisson-brackets-symplectic-maps", status="complete", corrects=True,
         title="Poisson Brackets and Symplectic Maps",
         short="Poisson brackets and symplectic maps",
         field="Symplectic geometry",
@@ -665,6 +694,10 @@ ENTRIES = [
         with Lie derivatives and prove Proposition 9.1.10: for a diffeomorphism \(\varphi:P_1\to P_2\),
         being symplectic, preserving Poisson brackets, and preserving Hamilton's equations are the same
         thing. Corollary 9.1.11 generalizes conservation of energy. The book gives each step in a line.</p>
+
+        <p class="fix"><b>Correction to the book.</b> Since \(\{f,g\}=-L_{X_f}g\), the two pull-back lines on
+        p. 536 need a minus sign, which the book leaves out; I added it on the page. The comparison of the two
+        lines does not change.</p>
 
         <p><b>What preserving Hamilton's equations means.</b> The book says that
         \(\varphi^*X_f=X_{\varphi^*f}\) means that \(\varphi\) preserves Hamilton's equations. I worked out
@@ -680,7 +713,8 @@ ENTRIES = [
         vector of \(P_1\) is the value of some \(X_{\varphi^*f}\), and the nondegeneracy of \(\omega_1\). I
         also explained why \(L_{X_f}g=i_{X_f}dg\) (Cartan's formula), what preserving the bracket means, and
         how the second equality of Corollary 9.1.11 follows from Proposition 9.1.10 and conservation of
-        energy. Two lines on p. 536 miss a minus sign, which I added on the page.</p>""",
+        energy.</p>""",
+        used=r"Hamiltonian vector fields, Cartan's formula, pull-backs of forms and vector fields, uniqueness of integral curves, canonical coordinates, conservation of energy.",
         notes_pages=4, notes_desc=NOTES_STD,
         ann_pages=2, ann_desc="Pages 536&ndash;537 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and three handwritten pages.",
     ),
@@ -712,6 +746,7 @@ ENTRIES = [
         controls all pairs at once, while uniform convergence controls one pair at a time. Fixing the pair
         first and combining the two gives a contradiction if \([v_n-v]\) tended to some \(r>0\).</p>""",
         links=[("My answer on Mathematics Stack Exchange", "https://math.stackexchange.com/a/5101952/684764")],
+        used=r"the completeness of \(C^k(\bar U)\) (Abraham, Marsden and Ratiu, p. 90), H&ouml;lder seminorms.",
         notes_pages=4, notes_desc=NOTES_STD,
         ann_pages=2, ann_desc="My answer on Mathematics Stack Exchange, and the page of Evans with Theorem 1 and my notes.",
     ),
@@ -768,7 +803,7 @@ ENTRIES = [
         \(\mu\) splits \(\tilde M\) into \(P=\{(u,[\mu_u])\}\) and \(Q=\{(u,[-\mu_u])\}\), which are disjoint
         and, by the continuity of \(\mu\) in the charts, open. This direction does not need \(M\) to be
         connected.</p>""",
-        used=r"pull-backs of \(n\)-forms and determinants, change of variables for \(n\)-forms, the fundamental theorem of calculus, partitions of unity, connectedness, covering maps.",
+        used=r"pull-backs of \(n\)-forms and the Jacobian determinant, change of variables for \(n\)-forms, partitions of unity on paracompact manifolds, covering maps.",
         notes_pages=7, notes_desc=NOTES_STD,
         ann_pages=4, ann_desc="Pages 434&ndash;437 of Abraham&ndash;Marsden&ndash;Ratiu with my notes.",
     ),
@@ -814,7 +849,7 @@ ENTRIES = [
         on the sets \(V_i'\). So it works in the same way on any paracompact Hausdorff manifold, also one
         modelled on a \(C^r\) Banach space (Lemma 4.2.13), once such a refinement and such functions are
         given.</p>""",
-        used=r"Lindel&ouml;f's lemma, compactness (a closed subset of a compact set is compact), exhaustion by compact sets, local finiteness, regularity and normality, bump functions.",
+        used=r"Lindel&ouml;f's lemma, exhaustion by compact sets, regularity and normality of paracompact spaces, bump functions on manifolds (Lemma 4.2.13).",
         notes_pages=6, notes_desc=NOTES_STD,
         ann_pages=3, ann_desc="Pages 372&ndash;374 of Abraham&ndash;Marsden&ndash;Ratiu with my notes.",
     ),
@@ -856,7 +891,7 @@ ENTRIES = [
         Rodrigues' formula comes from (it is \(\langle\mathbf n,\cdot\rangle\,\mathbf n\), with entries
         \(n^in^j\)), why \(A(P)=P\) in Euler's theorem, and how the equator of the upper hemisphere of
         \(S^3\) comes from the boundary of \(D\).</p>""",
-        used=r"Lie groups and the exponential map, left translation, unit quaternions and the Hamilton product, the implicit and inverse function theorems, compact and Hausdorff spaces, real projective space.",
+        used=r"the exponential map of a Lie group and left translations, unit quaternions and the Hamilton product, the implicit and inverse function theorems.",
         notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; the orange box is my first attempt, which failed.",
         ann_pages=4, ann_desc="Pages 311&ndash;313 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and a page on quaternions with my proof below it.",
     ),
@@ -1021,6 +1056,7 @@ PHYSICS_ENTRIES = [
         that self-adjoint operators are closed, that symmetric operators are closable with symmetric
         closure), a step of Proposition 8.4.12, and that \(\tfrac{d}{dt}U_tx=iAU_tx\) at every time, not
         only at \(t=0\).</p>""",
+        used=r"unitary representations of Lie groups, Stone's theorem, Nelson's theorem and analytic vectors, unbounded, closed, symmetric and self-adjoint operators, the Lorentz group as a level set of a submersion, Lie algebras of matrix groups, products of exponentials (Varadarajan).",
         notes_pages=11, notes_desc="Yellow boxes are my notes and green boxes my main work; orange boxes show what does not work.",
         ann_pages=15, ann_desc="Pages 53&ndash;55 and 58&ndash;59 of Weinberg, and pages 337&ndash;338, 495&ndash;500 and 502&ndash;503 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes.",
     ),
