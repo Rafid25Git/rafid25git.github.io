@@ -895,6 +895,49 @@ ENTRIES = [
         notes_pages=6, notes_desc="Yellow boxes are my notes and green boxes my main work; the orange box is my first attempt, which failed.",
         ann_pages=4, ann_desc="Pages 311&ndash;313 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and a page on quaternions with my proof below it.",
     ),
+    dict(
+        anchor="direct-sums-and-banach-isomorphism-theorem",  # link: left-to-the-reader.html#direct-sums-and-banach-isomorphism-theorem
+        slug="direct-sums-banach-isomorphism", status="complete",
+        title="Direct Sums and the Banach Isomorphism Theorem",
+        short="Direct sums and the Banach isomorphism theorem",
+        field="Functional analysis",
+        src=AMR + ", &sect;&sect;2.1&ndash;2.2, Def. 2.1.14 and Thms. 2.2.15&ndash;2.2.19 &middot; 2024",
+        overview=r"""
+        <p>The direct sum of Banach spaces confused me in Abraham, Marsden and Ratiu. The book writes
+        \(E\oplus F\) for the product \(E\times F\) (p. 42); Definition 2.1.14 calls a closed subspace \(F\)
+        split if \(E=F\oplus G\) for a closed subspace \(G\); and only after Banach's isomorphism theorem
+        (2.2.16, p. 62) does it say that an algebraic direct sum of closed subspaces gives \(E=F\oplus G\). I
+        worked out how these fit together, and wrote out the proofs that the book leaves to the reader on
+        pp. 47 and 62.</p>
+
+        <p><b>What \(\oplus\) means, and when a subspace splits.</b> In the book \(F\oplus G\) is \(F\times G\)
+        with the product topology, while an algebraic direct sum only says that every element of \(E\) is
+        \(f+g\) in exactly one way. I proved that for closed subspaces of a Banach space the two are the same:
+        the addition map \((f,g)\mapsto f+g\) is a continuous linear bijection from the Banach space
+        \(F\times G\) onto \(E\), so Banach's isomorphism theorem makes it a homeomorphism. So \(E\) splits if
+        and only if it is the algebraic direct sum of closed \(F\) and \(G\). I also showed that a linear
+        homeomorphism \(A\) carries \(F\oplus G\) to \(A(F)\oplus A(G)\), and that a closed \(F'\) isomorphic
+        to \(F\) gives \(E\cong F'\times G\), although \(F'\) need not be a complement of \(G\).</p>
+
+        <p><b>\(E/F\cong G\) for a split subspace.</b> The book leaves this verification to the reader. I
+        showed that the canonical projection, restricted to \(G\), is a bijection \(G\to E/F\) that is
+        continuous and open, using the quotient topology and the product topology of \(E=F\times G\).</p>
+
+        <p><b>The proofs on p. 62.</b> Why the graph of a continuous linear map is closed, and why the test
+        &ldquo;\(e_n\to0\) and \(Ae_n\to e'\) imply \(e'=0\)&rdquo; gives a closed graph (2.2.17); why \(F\)
+        and \(\ker P\) are closed and \(E=F\oplus\ker P\) (2.2.18); the whole proof of the fundamental
+        isomorphism theorem 2.2.19, including \(\|M\|\le\|A\|\); and how a split exact sequence
+        \(0\to G\to E\to F\to0\) gives \(E/G\cong F\) and \(E\cong G\oplus F\), which the book states without
+        proof.</p>
+
+        <p><b>Around these.</b> The details of the quotient norm on p. 47 (that \(\pi(D_r(0))\) is the open
+        disk \(D_r([0])\), the quotient topology, why \(\pi\) is open, and that the closed ball of \(E/F\) is
+        the closure of \(\pi(B_r(0))\)), every step of the open mapping theorem on p. 61, and the continuity
+        of the operations of a normed space and of the inner product on p. 41.</p>""",
+        used=r"Banach's isomorphism theorem, the open mapping theorem and the Baire category theorem, quotient norms and the quotient topology, product norms, the closed graph theorem, the fundamental isomorphism theorem.",
+        notes_pages=10, notes_desc=NOTES_STD,
+        ann_pages=4, ann_desc="Pages 41, 47, 61 and 62 of Abraham&ndash;Marsden&ndash;Ratiu with my notes.",
+    ),
 ]
 
 STATUS = {"complete": ("complete", "Complete"), "attempt": ("partial", "Attempt")}
