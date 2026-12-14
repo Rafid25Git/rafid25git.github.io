@@ -177,6 +177,7 @@ import os
 AMR = "Abraham, Marsden &amp; Ratiu, <i>Manifolds, Tensor Analysis, and Applications</i>"
 RUDIN = "Rudin, <i>Real and Complex Analysis</i>"
 RUDIN_FA = "Rudin, <i>Functional Analysis</i>"
+LAX = "Lax, <i>Linear Algebra and Its Applications</i>"
 NOTES_STD = "Yellow boxes are my notes and green boxes my main work."
 
 ENTRIES = [
@@ -937,6 +938,212 @@ ENTRIES = [
         used=r"Banach's isomorphism theorem, the open mapping theorem and the Baire category theorem, quotient norms and the quotient topology, product norms, the closed graph theorem, the fundamental isomorphism theorem.",
         notes_pages=10, notes_desc=NOTES_STD,
         ann_pages=4, ann_desc="Pages 41, 47, 61 and 62 of Abraham&ndash;Marsden&ndash;Ratiu with my notes.",
+    ),
+    dict(
+        anchor="isometries-real-and-complex",  # link: left-to-the-reader.html#isometries-real-and-complex
+        slug="isometries-real-complex", status="complete", corrects=True,
+        title="Isometries, Real and Complex",
+        short="Isometries, real and complex",
+        field="Linear algebra (Euclidean and unitary spaces)",
+        src=LAX + ", Ch. 7, Thm. 12 and Exercises 4 and 11 &middot; 2021",
+        overview=r"""
+        <p>Chapter 7 of Lax studies the mappings of a Euclidean space that preserve distances. Theorem 12
+        says that an isometry \(M\) with \(M(0)=0\) is linear and satisfies \(M^*M=I\), that it is invertible
+        with an isometric inverse, and that \(\det M=\pm1\). For a complex Euclidean space the book defines a
+        unitary map to be a linear isometry. I completed the proof of linearity in the real case, found which
+        reflections are self-adjoint, and worked out why the complex case needs linearity as an
+        assumption.</p>
+
+        <p class="fix"><b>Corrections to the book.</b> The proof of Theorem 12(i) shows only that
+        \(M(x+y)=M(x)+M(y)\) and then says that this proves part (i), but additivity alone is not linearity;
+        the missing step is below. Exercise 4 asks to show \(R^*=R\) for the reflection \(R\) across any plane
+        in \(\mathbb{R}^3\). A reflection across a plane that does not pass through the origin is not linear,
+        so it has no adjoint: \(R^*=R\) holds only for planes through the origin, while \(R^2=I\) holds for
+        every plane.</p>
+
+        <p><b>Homogeneity, the step missing from Theorem 12(i).</b> I proved \(M(cx)=cM(x)\) for real \(c\).
+        Since \(M\) preserves the scalar product, \((Mx,M(cx))=(x,cx)=c\|x\|^2\), and this is also
+        \(\|x\|\,\|cx\|\cos\theta\), where \(\theta\) is the angle between \(Mx\) and \(M(cx)\). So
+        \(\cos\theta=\pm1\) according to the sign of \(c\), \(M(cx)\) is parallel to \(cMx\), and since
+        \(\|M(cx)\|=|c|\,\|Mx\|\), \(M(cx)=cM(x)\).</p>
+
+        <p><b>Why a complex isometry need not be linear.</b> In a complex Euclidean space an isometry that
+        maps 0 to 0 preserves only the real part of the scalar product, \(\operatorname{Re}(Mx,My)=
+        \operatorname{Re}(x,y)\). That still gives additivity, but if \(M(cx)=c'Mx\), the conditions give only
+        \(|c'|=|c|\) and \(\operatorname{Re}\bar c'=\operatorname{Re}\bar c\), so \(c'\) can be \(c\) or
+        \(\bar c\): \(M(cx)\) can turn \(Mx\) the opposite way to the one in which \(c\) would turn it. So
+        linearity has to be assumed. I also solved Exercise 11: testing
+        \(\operatorname{Re}(x,M^*My)=\operatorname{Re}(x,y)\) with \(x=e_i\) and \(x=ie_i\) gives the real and
+        imaginary parts of \((M^*My)_i\), so \(M^*M=I\); and conversely \(M^*M=I\) makes \(M\) unitary.</p>
+
+        <p><b>Around these.</b> Why every isometry is a translation composed with an isometry that maps 0 to
+        0; why, for an isometry, \(M(0)=0\) if and only if \(\|Mx\|=\|x\|\); the converse that a map
+        preserving the scalar product is an isometry; that \(M^*\) can be used only after \(M\) is known to be
+        linear; why \(M\) is invertible; and a proof that \(M^{-1}\) is an isometry, which the book calls
+        obvious.</p>""",
+        used=r"the scalar product recovered from the norm, the equality case of the Cauchy&ndash;Schwarz inequality, adjoints, invertibility of one-to-one linear maps in finite dimensions, the real and imaginary parts of a complex scalar product.",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=5, ann_desc="Pages 87&ndash;89 and 95&ndash;96 of Lax with my notes, in which &ldquo;iso&rdquo; means isometry.",
+    ),
+    dict(
+        anchor="second-derivative-test-and-law-of-inertia",  # link: left-to-the-reader.html#second-derivative-test-and-law-of-inertia
+        slug="second-derivative-test-law-of-inertia", status="complete", corrects=True,
+        title="The Second-Derivative Test and the Law of Inertia",
+        short="The second-derivative test and the law of inertia",
+        field="Quadratic forms and multivariable calculus",
+        src=LAX + ", Ch. 8, &sect;1, Thm. 1 and Lemma 2 &middot; 2021",
+        overview=r"""
+        <p>Chapter 8 of Lax opens with the Hessian of a function at a critical point, the diagonalization of a
+        quadratic form by completing squares (Theorem 1), and the law of inertia (Theorem 1(b), through
+        Lemma 2). The book stops at saying that near a critical point the behavior of \(f\) is governed by the
+        quadratic term. I worked out from the eigenvalues of the Hessian when a critical point is a minimum, a
+        maximum or a saddle point, and when the quadratic term cannot decide, and I went through the proofs of
+        Theorem 1 and Lemma 2 line by line.</p>
+
+        <p class="fix"><b>Corrections to the book.</b> On p. 103 the completed square leaves out a term. When
+        the terms containing \(y_1\) are grouped, the sum \(\sum_{i,j\ge2}h_{ij}y_iy_j\) remains, and the
+        book's display drops it. With it the display reads
+        $$\begin{aligned}q(y)={}&h_{11}\Big(y_1+h_{11}^{-1}\sum_{j\ge2}h_{1j}y_j\Big)^2\\&-h_{11}^{-1}\Big(\sum_{j\ge2}h_{1j}y_j\Big)^2\\&+\sum_{i,j\ge2}h_{ij}y_iy_j.\end{aligned}$$
+        On p. 104 the book prints \(p_1\) where \(p_+\) is meant.</p>
+
+        <p><b>The second-derivative test from the eigenvalues.</b> At a critical point
+        \(f(a+y)=f(a)+\tfrac12q(y)+\|y\|^2\epsilon(\|y\|)\) with \(q(y)=(y,Hy)\). If \(H\) is definite,
+        \(|q(y)|\ge(\text{smallest }|\text{eigenvalue}|)\,\|y\|^2\), so for small \(y\) the remainder cannot
+        change the sign: all eigenvalues positive gives a minimum, all negative a maximum (and then
+        \(\det H\), a product of \(n\) negative numbers, is positive when \(n\) is even). If the eigenvalues
+        are nonzero but of both signs, \(q\) is positive along some eigenvectors and negative along others, so
+        \(a\) is a saddle point. If an eigenvalue is 0 and the others have one sign, \(q=0\) along its
+        eigenvector, the remainder decides, and \(q\) alone cannot. For two variables I derived the usual
+        test from \(\det H=a_1a_2=f_{xx}f_{yy}-f_{xy}^2\) and \(a_1+a_2=f_{xx}+f_{yy}\).</p>
+
+        <p><b>When all diagonal terms vanish.</b> If every \(h_{ii}=0\) but \(h_{12}\ne0\), the book takes
+        \(y_1+y_2\) and \(y_1-y_2\) as new variables. I computed it: with \(y_1'=y_1+y_2\) and
+        \(y_2'=y_1-y_2\), the two cross terms become \(\tfrac{h_{12}}{2}\big(y_1'^2-y_2'^2\big)\), so
+        \(h_{11}'=h_{12}/2\ne0\) and the completing of squares can go on. I also showed why the change of
+        variables \(z=Ly\) is invertible: \(L\) is triangular with 1's on the diagonal.</p>
+
+        <p><b>Around these.</b> The converse of Exercise 1 (in a complex space, if \((x,Mx)\) is real for all
+        \(x\), then \(M=M^*\)); why the Hessian is symmetric; the dimension count in Lemma 2, with the map that keeps the
+        \(z\)-components with \(d_i>0\); that the \(d_i\) are the eigenvalues of \(H\) only for an orthogonal
+        change of variables, while the numbers of positive, negative and zero \(d_i\) are the same in every
+        diagonalization; and that all of this holds for a complex \(H=H^*\), with \(|z_i|^2\) in place of
+        \(z_i^2\).</p>""",
+        used=r"Taylor's formula to second order, equality of mixed partials, the spectral theorem for real symmetric matrices, eigenvalue bounds for a quadratic form, completing squares and triangular changes of variables.",
+        notes_pages=5, notes_desc="Yellow boxes are my notes, green boxes my main work, and the orange box an unfinished attempt at Exercise 3.",
+        ann_pages=5, ann_desc="Pages 101&ndash;105 of Lax with my notes. The red box on p. 103 is my addition to the book's formula, and the &ldquo;+&rdquo; over p<sub>1</sub> on p. 104 is my correction.",
+    ),
+    dict(
+        anchor="eigenvalue-perturbation-and-avoided-crossing",  # link: left-to-the-reader.html#eigenvalue-perturbation-and-avoided-crossing
+        slug="eigenvalue-perturbation-avoided-crossing", status="complete", corrects=True,
+        title="Eigenvalue Perturbation and Avoided Crossing",
+        short="Eigenvalue perturbation and avoided crossing",
+        field="Matrix analysis and perturbation theory",
+        src=LAX + ", Ch. 9, &sect;&sect;2&ndash;5, Thms. 6&ndash;12 &middot; 2021",
+        overview=r"""
+        <p>Sections 2&ndash;5 of Chapter 9 of Lax study how the eigenvalues and eigenvectors of a matrix
+        \(A(t)\) depend on \(t\). Eigenvalues move continuously (Theorem 6); a simple eigenvalue and its
+        eigenvector move differentiably (Theorems 7 and 8, with Lemmas 9 and 10 and Theorem 11); a multiple
+        eigenvalue of a self-adjoint \(A(t)\) splits under a condition on \(P\dot A(0)P\) (Theorem 12); and a
+        one-parameter family of real symmetric matrices in general avoids double eigenvalues, the avoided
+        crossing found in quantum mechanics. I worked out the derivative count behind Lemma 10, what the
+        derivation before Theorem 12 does and does not prove, and the reasoning behind the parameter count for
+        avoided crossing, together with the smaller steps the book leaves out.</p>
+
+        <p class="fix"><b>Corrections to the book.</b> Two misprints: on p. 131 the \(i\)th principal minor is
+        written \(A_{ji}\), which should be \(A_{ii}\); and on p. 135 the book appeals to Theorem 2&prime; of
+        Chapter 3, but the result it uses is Theorem 5&prime; of Chapter 3 (p. 27).</p>
+
+        <p><b>The \(k\)th derivative of a determinant, and Lemma 10.</b> For Lemma 9 the book differentiates
+        \(p(s)=\det(sI-A)\) once; for Lemma 10 it only says that differentiating \(k\) times gives a sum of
+        determinants of principal minors. I counted the terms: in the \(k\)th derivative each determinant with
+        \(k\) differentiated columns occurs \(\binom21\binom32\cdots\binom{k}{k-1}=k!\) times, so
+        \(p^{(k)}(0)\) is \((-1)^{n-k}\,k!\) times the sum of the determinants of the \((n-k)\times(n-k)\)
+        principal minors of \(A\). I also wrote the last step of Lemma 10 as a linear map: the map that keeps the first \(k\) components
+        of the vectors of the nullspace \(N\) has a nonzero kernel if \(\dim N>k\), which is impossible, so
+        \(\dim N\le k\).</p>
+
+        <p><b>What Theorem 12 assumes and what it proves.</b> Before Theorem 12 the book presumes that
+        differentiable \(a(t)\) and \(h(t)\) exist, and finds that \(\dot a(0)\) must be an eigenvalue of
+        \(P\dot A(0)P\) on \(N\). I noted that this holds for every branch \(a(t)\to a_0\), that different
+        branches can have different \(\dot a(0)\), and that it does not prove that such branches exist;
+        Theorem 12 does. In its proof exactly \(k\) roots \(a_j(t)\) tend to \(a_0\), but their distinctness is
+        not yet known. It follows from \(\dot a_j(0)=d_j\): the \(d_j\) are distinct, so the \(a_j(t)\) are
+        distinct and simple for small \(t\ne0\), and Theorem 8 makes each \(h_j(t)\) continuous there. I
+        derived (38) from (37) and (37)&prime;: not every \(|x_i(t)|\) can tend to 0, so for a \(j\) with
+        \(|x_j(t)|\not\to0\) the factor \(|d_j-(a(t)-a(0))/t|\) must tend to 0; and since the \(d_i\) are
+        distinct, \((a(t)-a(0))/t\) cannot approach two of them, so \(|x_i(t)|\to0\) for \(i\ne j\).</p>
+
+        <p><b>Avoided crossing.</b> I went through the parameter count. A unit vector in \(\mathbb{R}^n\)
+        depends on \(n-1\) parameters, because its \(n\) components satisfy one relation; and for a double
+        eigenvalue it is the eigenspace that counts, not the eigenvectors, because the eigenvalues and
+        eigenspaces determine the matrix, \(A=\sum a_jP_j\). The real symmetric matrices form a space of
+        dimension \(N=n(n+1)/2\), and \(A(t)\) is a curve in it. A crossing means that the curve meets the
+        \((N-2)\)-dimensional set of degenerate matrices, which a curve in general misses; and the matrices
+        with \(k\) double eigenvalues form a set of dimension \(N-2k\).</p>
+
+        <p><b>Around these.</b> Why the coefficients of \(\det(sI-A)\) depend continuously on \(A\); reading
+        &ldquo;differentiable&rdquo; in Theorems 7 and 8 as \(C^1\), as the implicit function theorem needs;
+        why the \(i\)th component of \(h\) is nonzero in Lemma 9; the roots of unity behind the factorization
+        in Theorem 11; what \((l,h)\ne0\) says about the eigenvectors of \(A\) and \(A^T\); why no choice of
+        eigenvector is continuous in the book's \(2\times2\) example; why \(PA=aP\), and what
+        \(P\dot A(0)P\) is in a basis adapted to \(N\); and the steps of Lemma 13.</p>""",
+        used=r"the implicit function theorem, multilinearity of the determinant and principal minors, the range of a matrix as the annihilator of the nullspace of its transpose, generalized eigenvectors, orthogonal projections and the spectral resolution of self-adjoint matrices, compactness of the unit sphere in \(\mathbb{C}^n\), roots of unity, dimension counts for spaces of symmetric matrices.",
+        notes_pages=7, notes_desc=NOTES_STD,
+        ann_pages=15, ann_desc="Pages 126 and 129&ndash;142 of Lax with my notes; the misprints on pp. 131 and 135 are corrected in place.",
+    ),
+    dict(
+        anchor="rayleigh-quotient-min-max-and-interlacing",  # link: left-to-the-reader.html#rayleigh-quotient-min-max-and-interlacing
+        slug="rayleigh-quotient-min-max-interlacing", status="complete", corrects=True,
+        title="The Rayleigh Quotient, the Min-Max Principle and Interlacing",
+        short="The Rayleigh quotient, the min-max principle and interlacing",
+        field="Spectral theory and matrix inequalities",
+        src=LAX + ", Ch. 8, Thm. 10, and Ch. 10, Thms. 14&ndash;19 &middot; 2021",
+        overview=r"""
+        <p>In Chapter 8 of Lax the eigenvalues of a self-adjoint map are found as minima and maxima of the
+        Rayleigh quotient \(R(x)=(x,Hx)/(x,x)\) and characterized by Fischer's min-max principle
+        (Theorem 10). Chapter 10 uses the min-max principle for eigenvalue inequalities: eigenvalues on a
+        subspace (Theorem 14), interlacing (Theorem 15), monotonicity (Theorem 16), the bound
+        \(|n_j-m_j|\le\|M-N\|\) (Theorem 17), the Wielandt&ndash;Hoffman inequality (Theorem 18) and the
+        concavity of the smallest eigenvalue (Theorem 19). I proved the steps that the book calls clear or
+        leaves to the reader.</p>
+
+        <p class="fix"><b>Corrections to the book.</b> Two misprints in the Rayleigh quotient: in (37) the
+        minimum is taken over \(x\ne0\), not \(s\ne0\) (p. 113); and in (37)&prime; the largest eigenvalue is
+        \(a_n=\max_{x\ne0}(x,Hx)/(x,x)\), not a minimum (p. 114).</p>
+
+        <p><b>The min-max principle, and the proofs of (42) and (44).</b> For every subspace \(S\) of
+        dimension \(j\), \(\max_S R\ge a_j\), and for one such \(S\), \(R\le a_j\) on all of it, so the two
+        become equal. The book says that (42) follows from (36); I proved it. For \(x=\sum_{i\ge j}c_if_i\),
+        with the \(f_i\) orthonormal eigenvectors, \(R(x)=\sum|c_i|^2a_i\big/\sum|c_i|^2\); if this were less
+        than \(a_j\), then \(\sum|c_i|^2a_i<\sum|c_i|^2a_j\), which is impossible because \(a_j\le a_i\) term
+        by term. The same argument with \(i\le j\) gives (44).</p>
+
+        <p><b>Interlacing, Theorem 15.</b> The book proves it in a few lines and says that \(b_i\le a_{i+1}\)
+        follows &ldquo;analogously&rdquo;. I wrote out both contradictions by counting the eigenvalues below
+        \(c\), with Theorem 14 applied to \(A-c\) and \(B-c\). If \(a_j>b_j\) and \(b_j<c<a_j\), at most
+        \(j-1\) of the \(a_i\) but at least \(j\) of the \(b_i\) are below \(c\), which contradicts
+        \(p_-(B-c)\le p_-(A-c)\); so \(a_i\le b_i\). If \(b_j>a_{j+1}\) and \(a_{j+1}<c<b_j\), at least
+        \(j+1\) of the \(a_i\) but at most \(j-1\) of the \(b_i\) are below \(c\), a difference of 2, while
+        Theorem 14 allows at most 1; so \(b_i\le a_{i+1}\).</p>
+
+        <p><b>Monotonicity through the degenerate points, Theorem 16.</b> In the second proof the eigenvalue
+        \(a(t)\) of \(A(t)=M+t(N-M)\) increases wherever the eigenvalues are distinct, and the book says that
+        with finitely many degenerate \(t\) this &ldquo;is enough&rdquo;. I proved that it is. Between two
+        degenerate points \(t_1<t_2\), fix \(x_1<x_2\) in \((t_1,t_2)\) and let
+        \(\epsilon=a(x_2)-a(x_1)>0\). Continuity of \(a\) at \(t_1\) and \(t_2\) gives \(x_1'\in(t_1,x_1)\) and
+        \(x_2'\in(x_2,t_2)\) with \(|a(t_i)-a(x_i')|<\epsilon/3\), and since \(a(x_2')-a(x_1')\ge\epsilon\),
+        \(a(t_2)-a(t_1)>\epsilon-2\epsilon/3>0\).</p>
+
+        <p><b>Around these.</b> Why the Rayleigh quotient is continuous away from 0 and has a minimum and a
+        maximum on the unit sphere; replacing \(g\) by \(ig\); why the minimum and the maximum of \(R\) are
+        \(a_1\) and \(a_n\); why \(|R_H(g)-a|=O(\epsilon^2)\), from the Taylor expansion at an eigenvector;
+        the generalized Rayleigh quotient as an ordinary one for \(M^{-1}H\) with the scalar product
+        \((x,My)\); the dimension count in Theorem 14; Theorem 17 from (44)&prime;; the compactness, the
+        continuity of \(\operatorname{tr}(NM)\) and the simultaneous diagonalization in the
+        Wielandt&ndash;Hoffman proof; and Theorem 19 for any combination with nonnegative coefficients.</p>""",
+        used=r"compactness of the unit sphere and the extreme value theorem, differentiability of the Rayleigh quotient, Taylor expansion at a critical point, the counts \(p_\pm\) of positive and negative eigenvalues, the derivative of a simple eigenvalue (Ch. 9), simultaneous diagonalization of commuting self-adjoint matrices, the trace form of the Hilbert&ndash;Schmidt norm.",
+        notes_pages=6, notes_desc=NOTES_STD,
+        ann_pages=13, ann_desc="Pages 113&ndash;118 and 160&ndash;166 of Lax with my notes. On p. 116 the P<sub>i</sub> are the coefficients of x in the eigenvectors f<sub>i</sub>, not projections.",
     ),
 ]
 
