@@ -229,13 +229,13 @@ ENTRIES = [
         anchor="invariant-sets-and-ftoc",  # link: left-to-the-reader.html#invariant-sets-and-ftoc
         slug="invariant-sets-ftoc", status="complete",
         title="Invariant Sets and the Fundamental Theorem of Calculus",
-        short="Invariant Sets and FTOC",
+        short="Invariant sets and the FTOC",
         field="Dynamical systems and measure theory",
         src=AMR + ", Supplement 4.1B, Thm. 4.1.28 &middot; " + RUDIN + ", Ch. 7",
         overview=r"""
         <p>Theorem 4.1.28 of Abraham, Marsden and Ratiu, a criterion going back to Nagumo, says when a
         relatively closed set \(G\) is forward-invariant under the flow of a locally Lipschitz vector
-        field \(X\) on a Banach space: exactly when
+        field \(X\) on a Banach space \(E\): exactly when
         $$\lim_{h\downarrow 0}\frac{d\big(x+hX(x),\,G\big)}{h}=0 \quad\text{locally uniformly on } G.$$
         The book proves it only for \(E=\mathbb{R}^n\) and passes quickly over its final step. I worked
         through the proof line by line and filled in both gaps.</p>
@@ -533,7 +533,7 @@ ENTRIES = [
         <p><b>What else I proved.</b> The restricted projections used in the charts are continuous
         isomorphisms (by the closed graph theorem), and the graphs of linear maps are closed; the
         Grassmannian charts of \(\mathbb{RP}^n\) are the usual homogeneous charts; and
-        \(\mathbb{G}_n(\mathbb{R}^m)\) is compact, because the set of orthonormal \(n\)-frames is closed.</p>
+        \(\mathbb{G}_n(\mathbb{R}^m)\) is compact, because the set of orthonormal \(n\)-frames is closed and bounded (Heine&ndash;Borel).</p>
 
         <p>I also filled in the remaining steps of the book's chart and atlas proof. Some of my early
         attempts did not work; they are kept in the notes, each with the correct reason.</p>""",
@@ -703,8 +703,7 @@ ENTRIES = [
         <p><b>What preserving Hamilton's equations means.</b> The book says that
         \(\varphi^*X_f=X_{\varphi^*f}\) means that \(\varphi\) preserves Hamilton's equations. I worked out
         what this says: if \(G_t\) is the flow of \(X_{\varphi^*f}\) on \(P_1\) and \(F_t\) the flow of
-        \(X_f\) on \(P_2\), then \(\varphi\circ G_t\) is an integral curve of \(X_f\), and by uniqueness of
-        integral curves \(F_t=\varphi\circ G_t\). So \(\varphi\) carries the solutions of Hamilton's
+        \(X_f\) on \(P_2\), then \(t\mapsto\varphi(G_t(q))\) is an integral curve of \(X_f\) through \(\varphi(q)\), and by uniqueness of integral curves \(F_t\circ\varphi=\varphi\circ G_t\). So \(\varphi\) carries the solutions of Hamilton's
         equations for \(f\circ\varphi\) to the solutions for \(f\); I also wrote this in canonical
         coordinates.</p>
 
@@ -717,7 +716,7 @@ ENTRIES = [
         energy.</p>""",
         used=r"Hamiltonian vector fields, Cartan's formula, pull-backs of forms and vector fields, uniqueness of integral curves, canonical coordinates, conservation of energy.",
         notes_pages=4, notes_desc=NOTES_STD,
-        ann_pages=2, ann_desc="Pages 536&ndash;537 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and three handwritten pages.",
+        ann_pages=2, ann_desc="Pages 536&ndash;537 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and three handwritten pages pasted onto them.",
     ),
     dict(
         anchor="holder-spaces-are-banach",  # link: left-to-the-reader.html#holder-spaces-are-banach
@@ -743,9 +742,9 @@ ENTRIES = [
         seminorm. The answers on Mathematics Stack Exchange did not argue this step correctly, so I posted
         <a href="https://math.stackexchange.com/a/5101952/684764" target="_blank" rel="noopener">my own
         answer</a>. The seminorm is a supremum over pairs \(x\ne y\), and uniform convergence alone says
-        nothing about \(|v_n(x)-v(x)|/|x-y|^\gamma\) when \(x\) and \(y\) are close: the Cauchy condition
+        nothing about \(|(f_n-f)(x)-(f_n-f)(y)|/|x-y|^\gamma\) when \(x\) and \(y\) are close: the Cauchy condition
         controls all pairs at once, while uniform convergence controls one pair at a time. Fixing the pair
-        first and combining the two gives a contradiction if \([v_n-v]\) tended to some \(r>0\).</p>""",
+        first and combining the two gives a contradiction if \([f_n-f]\) tended to some \(r>0\).</p>""",
         links=[("My answer on Mathematics Stack Exchange", "https://math.stackexchange.com/a/5101952/684764")],
         used=r"the completeness of \(C^k(\bar U)\) (Abraham, Marsden and Ratiu, p. 90), H&ouml;lder seminorms.",
         notes_pages=4, notes_desc=NOTES_STD,
@@ -761,8 +760,7 @@ ENTRIES = [
         overview=r"""
         <p>Section 7.5 of Abraham, Marsden and Ratiu defines volume forms and orientation. Proposition 7.5.2
         says that a manifold \(M\) is orientable if and only if it has an atlas whose overlap maps have
-        positive Jacobian determinant (the converse for paracompact \(M\)), and Proposition 7.5.7 that its
-        orientable double covering \(\tilde M\) is connected if and only if \(M\) is not orientable. The book
+        positive Jacobian determinant (the converse for paracompact \(M\)), and Proposition 7.5.7 that, for a connected \(M\), its orientable double covering \(\tilde M\) is connected if and only if \(M\) is not orientable. The book
         leaves the computations and several checks to the reader. I wrote them out, corrected a formula, and
         went one step further than the book.</p>
 
@@ -779,7 +777,7 @@ ENTRIES = [
         \(dx^1\wedge\cdots\wedge dx^n\) to \((f_i/f_j)\,dx^1\wedge\cdots\wedge dx^n\), where
         \((\varphi_i)_*\mu=f_i\,dx^1\wedge\cdots\wedge dx^n\). I derived it from the rule that a linear map
         pulls an \(n\)-form back by its determinant: the push-forward of \(dx^1\wedge\cdots\wedge dx^n\) by a
-        chart is \(\det D(\varphi_i^{-1})\) times it, so \((\varphi_j^{-1})^*(dx^1\wedge\cdots\wedge
+        chart is \(\det D(\varphi_i^{-1})\) times it, so \((\varphi_j^{-1})_*(dx^1\wedge\cdots\wedge
         dx^n)=\mu/f_j\) and \((\varphi_i)_*(\mu/f_j)=(f_i/f_j)\,dx^1\wedge\cdots\wedge dx^n\). I also showed
         how a reflection \(R\) turns \(f_i\) into \(-(f_i\circ R)\).</p>
 
@@ -848,7 +846,7 @@ ENTRIES = [
 
         <p><b>Beyond the book.</b> The last step uses only such a refinement and bump functions equal to 1
         on the sets \(V_i'\). So it works in the same way on any paracompact Hausdorff manifold, also one
-        modelled on a \(C^r\) Banach space (Lemma 4.2.13), once such a refinement and such functions are
+        modelled on a Banach space with a \(C^r\) norm (Lemma 4.2.13), once such a refinement and such functions are
         given.</p>""",
         used=r"Lindel&ouml;f's lemma, exhaustion by compact sets, regularity and normality of paracompact spaces, bump functions on manifolds (Lemma 4.2.13).",
         notes_pages=6, notes_desc=NOTES_STD,
@@ -857,7 +855,7 @@ ENTRIES = [
     dict(
         anchor="rodrigues-formula-and-so3-as-rp3",  # link: left-to-the-reader.html#rodrigues-formula-and-so3-as-rp3
         slug="rodrigues-so3-rp3", status="complete",
-        title=r"Rodrigues' Formula, and \(SO(3)\) as \(\mathbb{RP}^3\)",
+        title=r"Rodrigues’ Formula, and \(SO(3)\) as \(\mathbb{RP}^3\)",
         short="Rodrigues' formula and SO(3) as RP³",
         field="Lie groups and differential geometry",
         src=AMR + ", &sect;5.2, (5.2.8)&ndash;(5.2.11) and Prop. 5.2.10 &middot; 2025",
@@ -872,8 +870,7 @@ ENTRIES = [
 
         <p><b>The inverse is smooth, by quaternions.</b> I moved the question to the centre of \(D\): the
         rotations near \(g=\exp(\pi\hat w_g)\) are \(\exp(\pi\hat w_g)\exp(\pi\hat w)\) with \(w\) near 0,
-        and each of them is \(\exp(\pi\hat w')\) for one \(w'\in D'\). What has to be shown is that \(w'\)
-        depends smoothly on \(w\). Composing rotations by the Hamilton product of their unit quaternions, I
+        and each of them is \(\exp(\pi\hat w')\) for one \(w'\in D'\). What has to be shown is that \(w'=g''(w)\) depends smoothly on \(w\). Composing rotations by the Hamilton product of their unit quaternions, I
         wrote the quaternion of the product explicitly in terms of \(w_g\) and \(w\). It is \(\pm\) the
         quaternion of \(w'\), the sign being exactly the identification of antipodal points, and it is
         \(C^r\) in \(w\), also at \(w=0\), because \(\sin(\pi t/2)/t\) is an even smooth function.</p>
@@ -995,7 +992,7 @@ ENTRIES = [
         overview=r"""
         <p>Chapter 8 of Lax opens with the Hessian of a function at a critical point, the diagonalization of a
         quadratic form by completing squares (Theorem 1), and the law of inertia (Theorem 1(b), through
-        Lemma 2). The book stops at saying that near a critical point the behavior of \(f\) is governed by the
+        Lemma 2). The book stops at saying that near a critical point the behaviour of \(f\) is governed by the
         quadratic term. I worked out from the eigenvalues of the Hessian when a critical point is a minimum, a
         maximum or a saddle point, and when the quadratic term cannot decide, and I went through the proofs of
         Theorem 1 and Lemma 2 line by line.</p>
@@ -1115,23 +1112,23 @@ ENTRIES = [
         dimension \(j\), \(\max_S R\ge a_j\), and for one such \(S\), \(R\le a_j\) on all of it, so the two
         become equal. The book says that (42) follows from (36); I proved it. For \(x=\sum_{i\ge j}c_if_i\),
         with the \(f_i\) orthonormal eigenvectors, \(R(x)=\sum|c_i|^2a_i\big/\sum|c_i|^2\); if this were less
-        than \(a_j\), then \(\sum|c_i|^2a_i<\sum|c_i|^2a_j\), which is impossible because \(a_j\le a_i\) term
+        than \(a_j\), then \(\sum|c_i|^2a_i\lt \sum|c_i|^2a_j\), which is impossible because \(a_j\le a_i\) term
         by term. The same argument with \(i\le j\) gives (44).</p>
 
         <p><b>Interlacing, Theorem 15.</b> The book proves it in a few lines and says that \(b_i\le a_{i+1}\)
         follows &ldquo;analogously&rdquo;. I wrote out both contradictions by counting the eigenvalues below
-        \(c\), with Theorem 14 applied to \(A-c\) and \(B-c\). If \(a_j>b_j\) and \(b_j<c<a_j\), at most
+        \(c\), with Theorem 14 applied to \(A-c\) and \(B-c\). If \(a_j>b_j\) and \(b_j\lt c\lt a_j\), at most
         \(j-1\) of the \(a_i\) but at least \(j\) of the \(b_i\) are below \(c\), which contradicts
-        \(p_-(B-c)\le p_-(A-c)\); so \(a_i\le b_i\). If \(b_j>a_{j+1}\) and \(a_{j+1}<c<b_j\), at least
+        \(p_-(B-c)\le p_-(A-c)\); so \(a_i\le b_i\). If \(b_j>a_{j+1}\) and \(a_{j+1}\lt c\lt b_j\), at least
         \(j+1\) of the \(a_i\) but at most \(j-1\) of the \(b_i\) are below \(c\), a difference of 2, while
         Theorem 14 allows at most 1; so \(b_i\le a_{i+1}\).</p>
 
         <p><b>Monotonicity through the degenerate points, Theorem 16.</b> In the second proof the eigenvalue
         \(a(t)\) of \(A(t)=M+t(N-M)\) increases wherever the eigenvalues are distinct, and the book says that
         with finitely many degenerate \(t\) this &ldquo;is enough&rdquo;. I proved that it is. Between two
-        degenerate points \(t_1<t_2\), fix \(x_1<x_2\) in \((t_1,t_2)\) and let
+        degenerate points \(t_1\lt t_2\), fix \(x_1\lt x_2\) in \((t_1,t_2)\) and let
         \(\epsilon=a(x_2)-a(x_1)>0\). Continuity of \(a\) at \(t_1\) and \(t_2\) gives \(x_1'\in(t_1,x_1)\) and
-        \(x_2'\in(x_2,t_2)\) with \(|a(t_i)-a(x_i')|<\epsilon/3\), and since \(a(x_2')-a(x_1')\ge\epsilon\),
+        \(x_2'\in(x_2,t_2)\) with \(|a(t_i)-a(x_i')|\lt \epsilon/3\), and since \(a(x_2')-a(x_1')\ge\epsilon\),
         \(a(t_2)-a(t_1)>\epsilon-2\epsilon/3>0\).</p>
 
         <p><b>Around these.</b> Why the Rayleigh quotient is continuous away from 0 and has a minimum and a
@@ -1273,7 +1270,7 @@ PHYSICS_ENTRIES = [
         title="From Weinberg&rsquo;s Symmetries to Stone&rsquo;s Theorem",
         short="Weinberg's symmetries and Stone's theorem",
         field="Quantum field theory and functional analysis",
-        src=WEINBERG + ", &sect;&sect;2.2&ndash;2.4; " + AMR + ", &sect;5.3 and Supplements 8.4A&ndash;8.4B &middot; 2025",
+        src=WEINBERG + ", &sect;&sect;2.2&ndash;2.4 &middot; " + AMR + ", &sect;5.3 and Supplements 8.4A&ndash;8.4B &middot; 2025",
         overview=r"""
         <p>In Sections 2.2&ndash;2.4 of <i>The Quantum Theory of Fields</i>, Weinberg lets a symmetry act on
         the Hilbert space of states by a unitary operator \(U(T(\theta))\), which near the identity he writes
@@ -1402,7 +1399,7 @@ VIDEOS = [
         title="Spectral Factorization Theorem",
         topic="Digital signal processing", date="January 2025", length="39:51",
         description=r"""<p>Following Hayes's <i>Statistical Digital Signal Processing and Modeling</i> (&sect;3.5), I
-          prove the spectral factorization theorem: if \(\ln P_y(z)\) is analytic in an annulus \(r<|z|<1/r\)
+          prove the spectral factorization theorem: if \(\ln P_y(z)\) is analytic in an annulus \(r\lt |z|\lt 1/r\)
           containing the unit circle, then
           $$P_y(z)=\sigma_0^2\,Q(z)\,Q^*(1/z^*)$$
           with \(Q\) a causal, stable, minimum-phase filter. So the process can be produced by passing white
@@ -1450,7 +1447,7 @@ VIDEOS = [
           parabola.</p>
           <p><b>The boundary condition.</b> The relation above does not fix \(K\). For a lattice of \(N\) sites,
           large enough that its edges do not affect the wave function, the periodic boundary condition
-          \(\varphi(q+Na)=\varphi(q)\) gives \(e^{iKNa}=1\), so \(K=2\pi m/(Na)\): \(N\) allowed states in each
+          \(\varphi(q+Na)=\varphi(q)\) gives \(e^{iKNa}=1\), so \(K=2\pi\ell/(Na)\) for integers \(\ell\): \(N\) allowed states in each
           band.</p>""",
         notes=[
             dict(slug="video-kronig-penney-model", title="Kronig&ndash;Penney model", pages=9,
