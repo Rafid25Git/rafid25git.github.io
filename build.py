@@ -1142,6 +1142,926 @@ ENTRIES = [
         notes_pages=6, notes_desc=NOTES_STD,
         ann_pages=13, ann_desc="Pages 113&ndash;118 and 160&ndash;166 of Lax with my notes. On p. 116 the P<sub>i</sub> are the coefficients of x in the eigenvectors f<sub>i</sub>, not projections.",
     ),
+    dict(
+        anchor="flows-of-vector-fields",  # link: left-to-the-reader.html#flows-of-vector-fields
+        slug="flows-of-vector-fields", status="complete",
+        title="Flows of Vector Fields: Smoothness, Flow Boxes and Maximal Flows",
+        short="Flows of vector fields",
+        field="Dynamical systems and global analysis",
+        src=AMR + ", &sect;4.1, Thms. 4.1.5, 4.1.14 and 4.1.17, and Supplement 4.1C &middot; 2025",
+        overview=r"""
+            <p>Section 4.1 of Abraham, Marsden and Ratiu constructs the integral curves and flows of vector
+            fields on Banach manifolds: local existence, uniqueness and smoothness (Theorem 4.1.5, with
+            Lemmas 4.1.6&ndash;4.1.9), flow boxes and the straightening out theorem (4.1.13&ndash;4.1.14), the
+            maximal flow \(F_X\) on its domain \(\mathcal D_X\) (Theorem 4.1.17) and when it is complete, and,
+            in Supplement 4.1C, a second proof of smoothness by the implicit function theorem. I filled in the
+            steps of these proofs.</p>
+
+            <p><b>How the flow depends on its data.</b> The limit of the Picard iterates satisfies
+            \(x(t)=x_0+\int_{t_0}^tX(x(s))\,ds\), but this cannot show that \(x\) is continuous in \(x_0\) or in
+            a parameter \(\rho\): when they change, \(x\) itself changes inside the integral, so the argument
+            would be circular. Continuity has to come from the uniform convergence of the iterates, each
+            continuous in \((x_0,t_0,\rho,t)\), which works because \(X\) is Lipschitz in \(x\) uniformly in
+            \(t\) and \(\rho\). For differentiability (Lemma 4.1.9) I proved that a Lipschitz constant \(M\) of
+            \(X\) gives \(\|DX(x)\|\le M+1\), so that the variational equation is Lipschitz near \((t_0,x_0)\),
+            and wrote out the Gronwall step that gives \(DF_t(x)=\psi(t,x)\). The suspension trick makes
+            \(\rho\) a variable of the vector field, so that differentiability in \(\rho\) follows, which a
+            uniform limit could not give.</p>
+
+            <p><b>Integral curves.</b> A \(C^k\) field, \(k\ge1\), is locally Lipschitz: \(DX\) is bounded near
+            each point, and the mean value inequality on a ball gives the Lipschitz bound. If an integral curve
+            on \(]a,b[\) extends continuously to \([a,b]\) and is not constant, then \(X\ne0\) at its ends,
+            because the only integral curve through an equilibrium is constant; in the same way, the integral
+            curve through a non-equilibrium point never reaches an equilibrium.</p>
+
+            <p><b>Flow boxes and the straightening out theorem.</b> On a Banach space I shrank \(U_0\) and the
+            time interval so that each \(F_t\) is a diffeomorphism onto an open set (condition (iv) of
+            Definition 4.1.11), so that a flow box exists whenever Theorem 4.1.5 applies. For the straightening
+            out theorem I wrote out the construction \(f_0(v,t)=F_t(\psi^{-1}(v,0))\) in a chart with
+            \(E=G\oplus\mathbb R\), and chose the time interval so that from every point of the chart domain
+            the flow lasts at least twice as long in each direction.</p>
+
+            <p><b>The maximal flow.</b> In the proof that \(\mathcal D_X\) is open (Theorem 4.1.17) I proved that
+            an integral curve in a straightening out chart runs from one end of the chart domain to the other:
+            if it came back, the chart would not be one-to-one. So consecutive chart domains meet along the
+            curve, and the points \(s(i)\) of the proof exist. Then I showed that \(F_X\) is \(C^r\) on all of
+            \(\mathcal D_X\), by writing \(F_X(m,t)\) as a composition of flows over pieces of \([0,t]\), each
+            inside one flow box.</p>
+
+            <p><b>The second proof, by the implicit function theorem.</b> In Supplement 4.1C the flow is
+            \(F=x+\operatorname{ev}(H_\varepsilon(x),t)\). I showed how the evaluation map and the
+            \(\Omega\) lemma give its \(C^1\) dependence on \(x\) and its joint continuity, and wrote out the
+            induction from a \(C^k\) field to a \(C^k\) flow: \(D\eta_t\) is an integral curve of a \(C^{k-1}\)
+            vector field.</p>
+
+            <p><b>Around these.</b> Why the existence and uniqueness proofs are one-sided; why the flow is
+            \(C^{k+1}\) in \(t\); why \(DF_t\) is an isomorphism; why \(T\varphi^{-1}((y,t);(0,1))\) lies in a
+            different tangent space for each \((y,t)\); the extension past the endpoints in
+            Proposition 4.1.19; and the Gronwall bound for \(|f(F_t(m))|\) in Proposition 4.1.21.</p>""",
+        used=r"Picard iteration and uniform convergence, Gronwall's inequality, the mean value inequality, the evaluation map and the \(\Omega\) lemma (Proposition 2.4.20 and Supplement 2.4B), the implicit function theorem on spaces of curves, complements of finite-dimensional subspaces.",
+        notes_pages=9, notes_desc=NOTES_STD,
+        ann_pages=10, ann_desc="Pages 214&ndash;219, 221&ndash;223 and 230 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="vector-bundles-over-banach-manifolds",  # link: left-to-the-reader.html#vector-bundles-over-banach-manifolds
+        slug="vector-bundles-banach-manifolds", status="complete",
+        title="Vector Bundles over Banach Manifolds: Charts, Fibers and the M&ouml;bius Band",
+        short="Vector bundles over Banach manifolds",
+        field="Differential geometry (vector bundles)",
+        src=AMR + ", &sect;3.4, Defs. 3.4.1&ndash;3.4.5, Props. 3.4.3 and 3.4.6, Examples 3.4.10 and 3.4.13 &middot; 2025",
+        overview=r"""
+            <p>The first part of Section 3.4 of Abraham, Marsden and Ratiu defines vector bundles over Banach
+            manifolds by local vector bundles \(U\times\mathbb F\) and bundle charts, following the pattern of
+            manifolds: local vector bundle maps (Definition 3.4.2), the loss of a derivative in
+            Proposition 3.4.3, bundle charts and atlases (Definition 3.4.4), the fibers and the zero section
+            (Proposition 3.4.6), and the cylinder and the M&ouml;bius band. I proved what the book states
+            without proof.</p>
+
+            <p><b>\(C^r\) versus \(C^{r-1}\).</b> Remark A after Proposition 3.4.3 keeps \(u\mapsto h(u,\cdot)\)
+            of class \(C^r\) when \(\mathbb F\) is finite dimensional; I proved the isomorphism
+            \(L(\mathbb R^n,\mathbb F')\cong\mathbb F'\times\cdots\times\mathbb F'\) that it uses:
+            \(A\mapsto(Ae_1,\dots,Ae_n)\) is a linear bijection, and \(|\!|\!|A|\!|\!|=\sum_i\|Ae_i\|\) satisfies
+            \(|\!|\!|A|\!|\!|/n\le\|A\|\le n|\!|\!|A|\!|\!|\). For Tromba's example in Remark B, which shows that
+            in infinite dimensions the loss cannot be avoided, I computed with \(\varphi=\sin(2\pi nt)\) that
+            \(\|h'(1/n)\|\ge1/\sqrt2\) while \(h'(0)=0\), so \(h'\) is not continuous. I also proved that the
+            inverse of a bijective local vector bundle map whose base map is a diffeomorphism is again a local
+            vector bundle map, by the smoothness of \(A\mapsto A^{-1}\) (Lemma 2.5.5).</p>
+
+            <p><b>Bundle charts cannot be shrunk in the fiber.</b> Unlike a manifold chart, a bundle chart
+            \((W,\varphi)\) with \(\varphi(W)=U\times\mathbb F\) can be restricted only to sets
+            \(\varphi^{-1}(U'\times\mathbb F)\). I proved this in two ways: restrictions to two subspaces
+            \(\mathbb F_1'\) and \(\mathbb F_2'\) would force \(\mathbb F_1'\cap\mathbb F_2'=\mathbb F_1'=\mathbb F_2'\),
+            and a restriction to one subspace would give two different fibers at the same point. I also showed
+            how bundle charts give manifold charts of \(E\), and that the vector space structure and topology of
+            each fiber do not depend on the chart, while its norm does: the fiber is only Banachable.</p>
+
+            <p><b>The M&ouml;bius band.</b> The book states that the graph of the equivalence relation is
+            closed and that the projection \(p\) is open, so that the band is Hausdorff. I proved both: along a
+            convergent sequence in the graph the integers \(u_n-u_n'\) and the signs \(v_n/v_n'\) must become
+            constant, and small boxes contain no two equivalent points. Then I showed that the quotient topology
+            is the vector bundle topology, by building the admissible charts from the two standard ones, and
+            that a band of finite width \(]a,b[\) is also a vector bundle, through
+            \(x\mapsto\ln\frac{x-a}{b-x}\). For Example 3.4.13C I wrote out in charts why the cylinder and the
+            M&ouml;bius band are not isomorphic.</p>
+
+            <p><b>Around these.</b> Why \(\varphi_1^{-1}(u_1,0)=\varphi_2^{-1}(u_2,0)\) for overlapping charts;
+            why the zero section is a submanifold; and vector bundle maps and the converse in
+            Proposition 3.4.12.</p>""",
+        used=r"the smoothness of \(A\mapsto A^{-1}\) (Lemma 2.5.5), equivalent norms, the Riemann&ndash;Lebesgue lemma, quotient topologies and closed graphs (Proposition 1.4.10), connectedness and the intermediate value theorem.",
+        notes_pages=6, notes_desc=NOTES_STD,
+        ann_pages=6, ann_desc="Pages 151, 153&ndash;155, 157 and 159 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="subbundles-kernels-and-ranges",  # link: left-to-the-reader.html#subbundles-kernels-and-ranges
+        slug="subbundles-kernels-ranges", status="complete", corrects=True,
+        title="Subbundles: Kernels, Ranges, Exact Sequences and Tensorial Constructions",
+        short="Subbundles",
+        field="Differential geometry (vector bundles)",
+        src=AMR + ", &sect;3.4, Defs. 3.4.14&ndash;3.4.23 and Props. 3.4.17&ndash;3.4.26 &middot; 2025",
+        overview=r"""
+            <p>The second part of Section 3.4 of Abraham, Marsden and Ratiu treats sections and subbundles
+            (Definitions 3.4.14&ndash;3.4.16), quotient bundles (Proposition 3.4.17), the kernel and range of a
+            vector bundle map over the identity (Proposition 3.4.18), split exact sequences (3.4.19&ndash;3.4.21
+            and 3.4.26), and tensorial constructions such as the Whitney sum, the bundles of linear maps and the
+            dual bundle (3.4.22&ndash;3.4.25). I filled in the proofs that the book sketches or leaves out.</p>
+
+            <p class="fix"><b>Correction to the book.</b> Right after noting that a subbundle has the same base
+            as the bundle, the book says that \(\gamma_k(\mathbb R^n)\) is a subbundle of both
+            \(\gamma_k(\mathbb R^{n+1})\) and \(\gamma_{k+1}(\mathbb R^{n+1})\). Their bases are different
+            Grassmannians, so in the sense of Definition 3.4.16 it is not; it lies inside the two bundles only
+            through the inclusions that the book gives.</p>
+
+            <p><b>A subbundle is a closed submanifold.</b> The book states this without proof. I proved it with
+            the manifold charts of \(E\) built from its vector bundle charts: every point outside the subbundle
+            lies in a chart domain that misses it. For the Grassmann bundles I found, in each case, the charts
+            \(L(F,G)\times F\) of the bigger bundle that restrict to all the charts of
+            \(\gamma_k(\mathbb R^n)\).</p>
+
+            <p><b>Kernels and ranges of vector bundle maps.</b> In Proposition 3.4.18 I showed how to choose the
+            same chart of the base for both bundles; why the local form
+            \(f_{\varphi\psi}(u,(f_1,f_2))=(u,(\chi(u)f_2,0))\) is what makes \(\ker f\) and
+            \(\operatorname{range}f\) subbundles; why the blocks \(a(u'),b(u'),c(u'),d(u')\) of
+            \(f_{\varphi\psi}\) are continuous linear maps, so that if \(b(u')\) is an isomorphism at \(u\) it
+            stays one near \(u\); and why the matrix equation of the proof gives the form
+            \(\begin{pmatrix}0&amp;0\\0&amp;I\end{pmatrix}\).</p>
+
+            <p><b>Exact sequences and tensorial constructions.</b> I followed the definitions of split fiber
+            exact and bundle exact sequences, and the proof that a short exact sequence splits exactly when
+            \(F\cong E\oplus G\) (Proposition 3.4.26). For a tensorial construction \(\Omega\) I explained what
+            its input is, a family of linear maps, how it acts on the fibers, and why the overlap maps of
+            \(\Omega E\) are smooth: \(u\mapsto L(E_1'',E_2'')\) is \(C^\infty\) because the overlap maps of each
+            bundle are local vector bundle isomorphisms, and \(\Omega\) is \(C^\infty\) on spaces of linear
+            maps.</p>
+
+            <p><b>Around these.</b> Why the sections form a vector space and the zero section lies in every
+            subbundle; the charts of the quotient bundle \(E/F\); and why the kernel and the range of the local
+            representative are closed.</p>""",
+        used=r"split subspaces and closed complements, the openness of the set of isomorphisms, block matrices of operators, the isomorphism \(L(\mathbb R^k,\mathbb F)\cong\mathbb F^k\), products of spaces of linear maps (Proposition 2.2.4).",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=5, ann_desc="Pages 160&ndash;162, 164 and 165 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="inverse-function-theorem-in-banach-spaces",  # link: left-to-the-reader.html#inverse-function-theorem-in-banach-spaces
+        slug="inverse-function-theorem-banach", status="complete",
+        title="The Inverse Function Theorem in Banach Spaces",
+        short="The inverse function theorem in Banach spaces",
+        field="Calculus on Banach spaces",
+        src=AMR + ", &sect;2.5, Thms. 2.5.2&ndash;2.5.10 and Example 2.5.11 &middot; 2024",
+        overview=r"""
+        <p>Section 2.5 of Abraham, Marsden and Ratiu proves the inverse mapping theorem in Banach spaces
+        (Theorem 2.5.2), estimates the size of the neighbourhoods (Proposition 2.5.6), derives the implicit
+        function theorem from the augmented map (Theorem 2.5.7), proves the local surjectivity and local
+        injectivity theorems (Theorems 2.5.9 and 2.5.10), and applies them to a differential equation
+        (Example 2.5.11). I filled in the steps that the book leaves out, and proved two results that it
+        does not state.</p>
+
+        <p><b>The converse, and a stronger result.</b> If \(f\) is a \(C^r\) diffeomorphism near \(x_0\),
+        then \(Df(x_0)\) is an isomorphism of Banach spaces: the chain rule applied to \(f\circ f^{-1}=I\)
+        and \(f^{-1}\circ f=I\) makes \(Df(x_0)\) one-to-one and onto, with a continuous inverse. The proof
+        uses only that \(f^{-1}\) is differentiable. So for a \(C^r\) map with a differentiable local
+        inverse, \(Df(x_0)\) is an isomorphism, and by Theorem 2.5.2 the inverse is automatically
+        \(C^r\).</p>
+
+        <p><b>Why an invertible derivative everywhere is not enough.</b> The book remarks that \(f\) need
+        not be invertible on \(U\) even when \(Df(u)\) is invertible at every point. I compared this with
+        the Hadamard&ndash;L&eacute;vy theorem. The local inverses cannot be put together into one, because
+        two points of \(U\) can have the same image, and then their neighbourhoods are mapped onto
+        overlapping balls; \(f\) has to be a homeomorphism to begin with, which the
+        Hadamard&ndash;L&eacute;vy theorem does not need.</p>
+
+        <p><b>Local surjectivity.</b> In the proof of Theorem 2.5.9 I wrote out the iteration in the
+        quotient space \(E/\ker Df(u_0)\): the norm of \(L_n-L_{n-1}\) as an infimum over a coset; the
+        &ldquo;decisive requirement&rdquo; \(\|y-f(u_0+h_0)\|\le\tfrac14\|T^{-1}\|^{-1}\|h_0\|\), which halves
+        each step; why \(h_0=0\) is the case that matters; and why \(\|h_n\|\le2\|h_1\|\) keeps every
+        iterate in \(U\), so that a whole ball around \(f(u_0)\) lies in the image.</p>
+
+        <p><b>The splitting \(E=\operatorname{range}Dg(y_0)\oplus\ker Df(x_0)\).</b> For a local right
+        inverse \(g\) of \(f\), \(f(g(y))=y\), the chain rule gives \(Df(x_0)\circ Dg(y_0)=I\). From this I
+        proved that the range of \(Dg(y_0)\) meets \(\ker Df(x_0)\) only in 0, and that every \(e\in E\) is
+        \(e'+(e-e')\) with \(e'=Dg(y_0)Df(x_0)e\) in the range and \(e-e'\) in the kernel. For
+        Example 2.5.11 I proved that the functions with integral 0 form a closed complement of the
+        constants.</p>
+
+        <p><b>Around these.</b> Why \(Df(x)^{-1}\) is bounded near \(x_0\) in finite dimensions, and the
+        nested discs in Proposition 2.5.6; why the derivative of the augmented map is bijective;
+        Corollary 2.5.8, and why a map whose derivative is onto at every point is open; the convergence of
+        the cosets \(L_n\); and the constants of the local injectivity theorem.</p>""",
+        used=r"quotient Banach spaces and the quotient norm, the Banach isomorphism theorem, the smoothness of inversion \(A\mapsto A^{-1}\) on \(GL(E,F)\), the Hadamard&ndash;L&eacute;vy theorem, compactness of closed balls in finite dimensions, closed complements in Banach spaces.",
+        notes_pages=4, notes_desc=NOTES_STD,
+        ann_pages=5, ann_desc="Pages 102, 105 and 108&ndash;110 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="higher-order-tangents-and-the-tangent-bundle",  # link: left-to-the-reader.html#higher-order-tangents-and-the-tangent-bundle
+        slug="higher-order-tangents-tangent-bundle", status="complete",
+        title=r"Higher-Order Tangents, the \(C^r\) Chain Rule and the Tangent Bundle",
+        short="Higher-order tangents and the tangent bundle",
+        field="Calculus on Banach spaces and differential geometry",
+        src=AMR + ", &sect;2.4, Thm. 2.4.3, and &sect;3.3, Thm. 3.3.10 &middot; 2023",
+        overview=r"""
+        <p>Section 2.4 of Abraham, Marsden and Ratiu introduces the tangent of a map,
+        \(Tf(u,e)=(f(u),Df(u)\cdot e)\), and the \(C^r\) composite mapping theorem,
+        \(T^r(g\circ f)=T^rg\circ T^rf\) (Theorem 2.4.3). Section 3.3 builds the tangent bundle: tangent
+        vectors as classes of curves, the tangent space \(T_mM\), the manifold structure of \(TM\)
+        (Theorem 3.3.10), and then the tangent bundle of \(TM\) itself. I proved the steps that the book
+        states without proof, for manifolds modelled on Banach spaces.</p>
+
+        <p><b>Higher tangents and the \(C^r\) chain rule.</b> I derived \(T^r(g\circ f)=T^rg\circ T^rf\)
+        from \(T(g\circ f)=Tg\circ Tf\) by induction, writing \(T^r(g\circ f)(u,e_1,\dots,e_r)\) as
+        \(\big(T^{r-1}(g\circ f)(u,e_1,\dots,e_{r-1}),\,DT^{r-1}(g\circ f)(u,e_1,\dots,e_{r-1})\cdot e_r\big)\).
+        I proved the remainder estimate of the chain rule, \(o\big(Df(u)\cdot e+o(e)\big)=o(e)\), with
+        explicit \(\varepsilon\)-arguments, and that \(g\circ f\) is \(C^r\), by induction from
+        \(D(g\circ f)=\varphi\circ\big((Dg\circ f)\times Df\big)\), where the composition map
+        \(\varphi(B,A)=B\circ A\) is \(C^\infty\).</p>
+
+        <p><b>The vector space \(T_mM\).</b> The book only says that \(T_mM\) has a vector space
+        structure defined through charts. For two classes \([c_1]_m\) and \([c_2]_m\) I used a ball inside
+        a chart to build a \(C^1\) curve through \(m\) whose derivative in the chart is the sum of theirs,
+        and \(a[c]_m\) from the curve \(c(at)\); the result does not depend on the chart. Then I proved that
+        \(T_mf\) is linear and that \(Tf\) is well defined.</p>
+
+        <p><b>The manifold \(TM\).</b> I showed that \(Tf\) is \(C^{r-1}\) in local charts, with
+        \((Tf)^{-1}=T(f^{-1})\) also \(C^{r-1}\); that the charts \(T\varphi\) are compatible, their overlaps
+        \(T(\varphi\circ\psi^{-1})\) being \(C^r\) diffeomorphisms; and why the chart images are open and
+        the projection \(\tau_M\) is \(C^\infty\) in charts.</p>
+
+        <p><b>The tangent bundle of \(TM\).</b> I worked out \(T(T\varphi)\), with its four components, and
+        why \(T^r\varphi\) has \(2^r\): the first half is the point and the second half its derivative
+        along the curve. \(T(TM)\) has two natural maps onto \(TM\), its own projection \(\tau_{TM}\) and
+        the tangent \(T\tau_M\) of the projection of \(TM\). On a handwritten page I proved that their local
+        representatives are \((u,e,e_1,e_2)\mapsto(u,e)\) and \((u,e,e_1,e_2)\mapsto(u,e_1)\), and I
+        proved the second again through \(T(\varphi\circ\tau_M\circ T\varphi^{-1})\).</p>
+
+        <p><b>Around these.</b> Why the tangent spaces \(T_mM\) are disjoint and the map
+        \(i(u,e)=[c_{u,e}]_u\) is a bijection; the local representative of \(Tf\) (Proposition 3.3.11); and
+        the tangent maps of the projections of a product, which identify \(T(M_1\times M_2)\) with
+        \(TM_1\times TM_2\) (Proposition 3.3.12).</p>""",
+        used=r"the smoothness of the composition map \((B,A)\mapsto B\circ A\), derivatives of product maps (Proposition 2.3.6), the inverse function theorem, compatible atlases and local representatives (Proposition 3.2.7).",
+        notes_pages=8, notes_desc=NOTES_STD,
+        ann_pages=6, ann_desc="Pages 75&ndash;76, 144, 146 and 147 of Abraham&ndash;Marsden&ndash;Ratiu with my notes, and my handwritten page on the two projections of T(TM).",
+    ),
+    dict(
+        anchor="lebesgue-measure-from-riesz",  # link: left-to-the-reader.html#lebesgue-measure-from-riesz
+        slug="lebesgue-measure-riesz", status="complete",
+        title="Lebesgue Measure from the Riesz Representation Theorem",
+        short="Lebesgue measure from the Riesz theorem",
+        field="Measure theory",
+        src=RUDIN + ", 2.19 and Thm. 2.20 &middot; 2022",
+        overview=r"""
+            <p>In 2.19&ndash;2.20 of Rudin's <i>Real and Complex Analysis</i>, Lebesgue measure on
+            \(\mathbb R^k\) is constructed by applying the Riesz representation theorem to
+            \(\Lambda f=\lim_n2^{-nk}\sum_{x\in P_n}f(x)\), the limit of Riemann sums over the dyadic grid, and
+            its properties are proved: \(m(W)=\operatorname{vol}(W)\) for \(k\)-cells, regularity, translation
+            invariance, the uniqueness of translation-invariant measures up to a constant, and
+            \(m(T(E))=\Delta(T)m(E)\) for linear maps \(T\). I filled in the proofs, and proved two further
+            results on handwritten pages.</p>
+
+            <p><b>The existence of \(\Lambda f\).</b> I wrote out the uniform continuity step, choosing \(N\) so
+            that a box of \(\Omega_N\), whose diagonal is \(\sqrt k\,2^{-N}\), is small enough; showed why
+            \(\Lambda_ng=\Lambda_Ng\) for \(n>N\) when \(g\) is constant on the boxes of \(\Omega_N\); and on two
+            notebook pages checked the estimate \(\Lambda_Nh-\Lambda_Ng\lt \varepsilon\operatorname{vol}(W)\) in
+            \(\mathbb R^2\) by counting the boxes that cover a rectangle \(W\).</p>
+
+            <p><b>From boxes to all Borel sets.</b> For \(m(W)=\operatorname{vol}(W)\) I explained why the
+            closures of the sets \(E_r\) are compact and why \(\operatorname{vol}(E_r)\le\operatorname{vol}(W)\).
+            The book observes that a positive Borel measure equal to \(m\) on boxes equals \(m\) on all Borel
+            sets; I gave the argument, first for bounded closed sets through complements inside an open box,
+            then for all Borel sets through the approximation \(F\subset E\subset V\) of Theorem 2.17. In the
+            same way I proved (d), that a translation-invariant \(\mu\) is \(cm\) on all Borel sets, through
+            \(F_\sigma\) and \(G_\delta\) sets, and that a set lying in a lower-dimensional coordinate subspace
+            has measure 0.</p>
+
+            <p><b>Translation invariance for all Borel sets.</b> On two handwritten pages I proved
+            \(m(E+x)=m(E)\) directly: for open sets, as disjoint unions of open boxes and a null set; for closed
+            sets, by complements; for \(G_\delta\) sets, as decreasing limits; for \(F_\sigma\) sets, as
+            complements of \(G_\delta\) sets; and then for every Borel set, which lies between an \(F_\sigma\)
+            and a \(G_\delta\) set.</p>
+
+            <p><b>Riemann integrals are Lebesgue integrals.</b> On two more handwritten pages I proved that a
+            bounded Riemann integrable function \(f\) is measurable, because it is continuous outside a null
+            set, so that \(f^{-1}(O)\) is an open set together with part of a null set; and that the two
+            integrals agree, by approximating \(f\) from below with lower step functions, whose Riemann and
+            Lebesgue integrals are equal, and passing to the limit with the monotone convergence theorem.</p>
+
+            <p><b>Around these.</b> Why the boxes of \(\Omega_n\) and \(\Omega_r\) are nested or disjoint, and why
+            every open set is the union of the boxes inside it (2.19(d)).</p>""",
+        used=r"the Riesz representation theorem (Theorem 2.14), uniform continuity on compact sets, the regularity theorems 2.17 and 2.18, \(F_\sigma\) and \(G_\delta\) sets, open sets as countable disjoint unions of boxes, Lebesgue's criterion for Riemann integrability, the monotone convergence theorem.",
+        notes_pages=6, notes_desc=NOTES_STD,
+        ann_pages=9, ann_desc="Pages 50&ndash;52 of Rudin with my notes, two photographed notebook pages on the estimate for &Lambda;<sub>N</sub>h &minus; &Lambda;<sub>N</sub>g, and four handwritten pages on translation invariance and on Riemann and Lebesgue integrals.",
+    ),
+    dict(
+        anchor="submersions-immersions-and-transversality",  # link: left-to-the-reader.html#submersions-immersions-and-transversality
+        slug="submersions-immersions-transversality", status="complete", corrects=True,
+        title="Submersions, Immersions, Transversality and Quotient Manifolds",
+        short="Submersions, immersions and transversality",
+        field="Differential geometry (submanifolds and transversality)",
+        src=AMR + ", &sect;3.5, Thms. 3.5.4, 3.5.7 and 3.5.12, Props. 3.5.16&ndash;3.5.23 &middot; 2025",
+        overview=r"""
+            <p>Section 3.5 of Abraham, Marsden and Ratiu proves the submersion and immersion theorems on Banach
+            manifolds (Theorems 3.5.4 and 3.5.7), the transversal mapping theorem (3.5.12), the theory of
+            subimmersions (3.5.16&ndash;3.5.19), and the basic facts on quotient manifolds
+            (3.5.20&ndash;3.5.24). I filled in the proofs, and found an assumption that one of them needs.</p>
+
+            <p class="fix"><b>Correction to the book.</b> The proof of Proposition 3.5.19 takes \(T_mf\) to map
+            \(T_m(f^{-1}(P))\) onto \(T_{f(m)}P\) and writes \(T_m(f^{-1}(P))=\ker T_mf\oplus C_m\). On a Banach
+            manifold the kernel of \(T_mf\) need not split, so the complement \(C_m\) need not exist. I added the
+            assumption that \(\ker T_mf\) splits, and completed the proof under it.</p>
+
+            <p><b>Submersions and immersions.</b> For the submersion theorem I built the chart in which \(f\)
+            becomes \((u,v)\mapsto v\) from the local onto theorem, proved in it that \(f^{-1}(n)\) is closed,
+            and showed that its codimension is well defined even when different components of \(M\) have
+            different model spaces. For the immersion theorem I proved the equivalences, and explained why
+            \(f(U)\) being a submanifold does not make \(f(M)\) one: in the figure eight four directions meet at
+            one point, which no chart of a one-dimensional space allows. When \(f\) is open, \(f(M)\) is a
+            submanifold.</p>
+
+            <p><b>The transversal mapping theorem.</b> I proved that \(p_2\circ T_m(\psi\circ f|U)\) is onto,
+            from the transversality condition (T1); the identity
+            \(f^{-1}(V\cap P)=(p_2\circ\psi\circ f|U)^{-1}(0)\); and the step from local to global: the charts in
+            which \(f^{-1}(P\cap V)\) is a submanifold restrict to charts in which \(f^{-1}(P)\) is one.</p>
+
+            <p><b>Subimmersions.</b> I proved both directions of Proposition 3.5.16(i): a subimmersion
+            \(f=j\circ s\) has charts with \(f_{\varphi\psi}(x,y)=(x,0)\), found by changing only the input chart
+            of \(s\) and the output chart of \(j\); and conversely such charts give a submanifold through which
+            \(f\) factors as a submersion followed by an inclusion. I also wrote out the charts of the
+            subimmersion theorem and of the fibration theorem.</p>
+
+            <p><b>Quotient manifolds.</b> I proved that the induced map \(\hat g\) on \(M/R\) is unique, and that
+            for a submersion \(f\) the induced map \(\hat f:M/R\to f(M)\) is bijective, open and continuous,
+            hence a homeomorphism, so that \(M/R\) gets the differentiable structure of \(f(M)\) and \(\pi\) is a
+            submersion. For the base of a vector bundle I computed \(D\pi\) and showed that it is onto with split
+            kernel.</p>
+
+            <p><b>Around these.</b> The example in which condition (T1) fails, and why, in finite dimensions, a
+            map is a subimmersion exactly when its rank is constant on each component
+            (Proposition 3.5.16(ii)).</p>""",
+        used=r"the local onto and local immersion theorems (2.5.12&ndash;2.5.13), split subspaces and the fundamental isomorphism theorem (2.2.19), the constant rank theorem (2.5.15), quotient topologies and open maps, connectedness.",
+        notes_pages=6, notes_desc=NOTES_STD,
+        ann_pages=7, ann_desc="Pages 176, 179, 181 and 183&ndash;186 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="hadamard-levy-global-inverse-function-theorem",  # link: left-to-the-reader.html#hadamard-levy-global-inverse-function-theorem
+        slug="hadamard-levy-theorem", status="complete",
+        title="The Hadamard&ndash;L&eacute;vy Global Inverse Function Theorem",
+        short="The Hadamard&ndash;L&eacute;vy theorem",
+        field="Calculus on Banach spaces (global analysis)",
+        src=AMR + ", &sect;2.5, Thm. 2.5.17, Lemmas 2.5.18&ndash;2.5.19 and Cor. 2.5.20 &middot; 2025",
+        overview=r"""
+            <p>At the end of Section 2.5, Abraham, Marsden and Ratiu prove the Hadamard&ndash;L&eacute;vy theorem
+            (Theorem 2.5.17): a \(C^k\) map \(f:E\to F\) of Banach spaces whose derivative is an isomorphism at
+            every point, with \(\|Df(x)^{-1}\|\le M\), is a \(C^k\) diffeomorphism of \(E\) onto \(F\). The proof
+            lifts paths and homotopies from \(F\) to \(E\) through three results: uniqueness of lifts (2.5.18),
+            homotopy lifting (2.5.19) and path lifting (2.5.20). I filled in the steps of these proofs.</p>
+
+            <p><b>The one-dimensional case.</b> For \(f:\mathbb R\to\mathbb R\) with \(1/|f'(x)|\lt M\), I showed
+            why \(f'\) cannot change sign: a continuous \(f'\) taking both signs on the connected line would pass
+            through 0, contradicting \(|f'(x)|>1/M\); and why \(f(\mathbb R)\) is an interval.</p>
+
+            <p><b>The lifting lemmas.</b> In the uniqueness lemma I showed why the sets \(\{\psi=\psi'\}\) and
+            \(\{\psi\ne\psi'\}\) are both open, by the local injectivity of \(f\) and the Hausdorff property. In
+            the homotopy lifting lemma I explained why \(t\mapsto\partial_tH\) extends continuously to \([0,1]\)
+            and is bounded; why the bound on \(\partial_tK=Df(K)^{-1}\partial_tH\) has to come from the
+            hypothesis \(\|Df^{-1}\|\le M\), since compactness gives it only for \(t\lt \alpha\); and how
+            \(K(\alpha,s)\) is defined as a limit.</p>
+
+            <p><b>Why \(K(0,s)=x_0\) for all \(s\).</b> The book derives this in one sentence from compactness and
+            the local injectivity of \(f\). I proved it: \(f(K(0,s))=H(0,s)=y_0\), so on each of finitely many
+            neighbourhoods on which \(f\) is injective, covering the compact set \(K(0,[0,1])\), the map
+            \(s\mapsto K(0,s)\) is locally constant; so \(K(0,[0,1])\) is a finite set, and as the continuous
+            image of the connected \([0,1]\) it is a single point.</p>
+
+            <p><b>Around these.</b> Why the derivative of a path extends continuously to the closed interval when
+            it is uniformly continuous, and the covering by local inverses in the step that extends \(K\) beyond
+            \(\alpha\).</p>""",
+        used=r"connectedness and the intermediate value property, the Hausdorff property, compactness and finite subcovers, local injectivity from the inverse function theorem, the continuity of \(A\mapsto A^{-1}\) (Lemma 2.5.5), uniform continuity and continuous extension.",
+        notes_pages=3, notes_desc=NOTES_STD,
+        ann_pages=3, ann_desc="Pages 117&ndash;119 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="lie-brackets-and-lie-derivatives",  # link: left-to-the-reader.html#lie-brackets-and-lie-derivatives
+        slug="lie-brackets-lie-derivatives", status="complete",
+        title=r"Lie Brackets and Lie Derivatives on \(C^r\) Manifolds",
+        short="Lie brackets and Lie derivatives",
+        field="Differential geometry (Lie derivatives)",
+        src=AMR + ", &sect;4.2, Def. 4.2.20 and Prop. 4.2.21, and &sect;&sect;6.3&ndash;6.4, Thms. 6.3.2 and 6.4.1 &middot; 2025",
+        overview=r"""
+            <p>Abraham, Marsden and Ratiu define the Jacobi&ndash;Lie bracket of vector fields dynamically, as
+            \([X,Y]=\frac{d}{dt}\big|_{t=0}F_t^*Y\) (Definition 4.2.20), extend it to time-dependent fields
+            (4.2.32), build the Lie derivative on the whole tensor algebra algebraically (Theorem 6.3.2), and
+            identify it with the dynamic one (Theorem 6.4.1). I worked out what holds on \(C^r\) manifolds and
+            how many derivatives each operation loses.</p>
+
+            <p><b>A flow preserves its own field.</b> I proved \((F_s^X)_*X=X\) in two ways: from
+            Proposition 4.2.4 and the group property, and directly, by differentiating \(F_{t+s}=F_t\circ F_s\)
+            in \(s\) at \(s=0\), which gives \(X\circ F_t=TF_t\circ X\). The direct proof also shows why this
+            fails for a time-dependent field.</p>
+
+            <p><b>The bracket from the flow, and the derivative count.</b> From the flow, using
+            \(F(F(m,t),-t)=m\), I derived
+            \(\frac{d}{dt}\big|_{t=0}F_t^*Y[f]=df\cdot dY\cdot X-df\cdot dX\cdot Y\), and, by adding the
+            symmetric second derivatives of \(f\), \(X[Y[f]]-Y[X[f]]\); this holds for every \(f\in C^r\),
+            \(r\ge2\), and \(C^1\) fields \(X,Y\). Then I worked out why Proposition 4.2.21 uses \(C^{r+1}\)
+            functions: \([X,Y]\) is \(C^{r-1}\) by its explicit form, while for \(f\in C^r\) the terms
+            \(X[Y[f]]\) and \(Y[X[f]]\) contain second derivatives of \(f\) and are only \(C^{r-2}\); for
+            \(f\in C^{r+1}\) every term is \(C^{r-1}\). On a \(C^\infty\) manifold one can define the bracket
+            through the derivation \([L_X,L_Y]\), but on a \(C^r\) manifold one has to start from the dynamic
+            definition.</p>
+
+            <p><b>The time-dependent bracket.</b> I proved the identity
+            \(\frac{d}{dt}F_{t,s}^*\big(Y[F_{s,t}^*f]\big)=F_{t,s}^*\big([X_t,Y][F_{s,t}^*f]\big)\), which gives
+            \(\frac{d}{dt}F_{t,s}^*Y=F_{t,s}^*[X_t,Y]\), and the backward equation for \(F_{s,t}\).</p>
+
+            <p><b>Lie derivatives of tensor fields.</b> I showed why \(L_X\alpha\) is a well-defined covector
+            field, since it depends on \(Y\) only through \(Y(m)\); found the hypothesis that Theorem 6.3.2 needs
+            for \(D\alpha\) to be well defined through Proposition 6.2.20, that
+            \((E_U(\alpha\cdot X)-\alpha\cdot F_UX)(m)\) depends only on \(X(m)\); and counted derivatives: for
+            \(C^{k+2}\) tensor fields, \(Dt\) is \(C^k\). In Section 6.4 I showed that the dynamic formula
+            \(\frac{d}{d\lambda}\big|_{\lambda=0}F_\lambda^*t\) loses only one derivative, so \(L_Xt\) is
+            \(C^{k-1}\), not just \(C^{k-2}\), exactly like the bracket.</p>
+
+            <p><b>Around these.</b> Contractions of tensors, and why the Hahn&ndash;Banach theorem gives the
+            uniqueness in Theorem 6.3.2.</p>""",
+        used=r"flows and their group property (4.1.12 and 4.1.17), push-forwards and pull-backs of vector fields, the symmetry of second derivatives, derivations and vector fields (4.2.15&ndash;4.2.16), the Hahn&ndash;Banach theorem, tensor fields as \(\mathcal F(M)\)-multilinear maps (6.2.20), local vector bundle maps (3.4.3).",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=7, ann_desc="Pages 236&ndash;237, 245, 250, 359&ndash;360 and 367 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="riesz-representation-theorem-and-regularity",  # link: left-to-the-reader.html#riesz-representation-theorem-and-regularity
+        slug="riesz-representation-regularity", status="complete",
+        title="The Riesz Representation Theorem and the Regularity of Borel Measures",
+        short="The Riesz representation theorem and regularity",
+        field="Measure theory",
+        src=RUDIN + ", Thms. 2.14&ndash;2.18 &middot; 2022",
+        overview=r"""
+        <p>Theorem 2.14 of Rudin's <i>Real and Complex Analysis</i> is the Riesz representation theorem:
+        every positive linear functional \(\Lambda\) on \(C_c(X)\), for a locally compact Hausdorff space
+        \(X\), is integration against a unique measure \(\mu\) with regularity properties on compact and open
+        sets. The measure is built from \(\Lambda\) itself, in ten steps. Theorems 2.17 and 2.18 then show
+        that the measure is regular when \(X\) is \(\sigma\)-compact, and that every Borel measure that is
+        finite on compact sets is regular when every open set is \(\sigma\)-compact. I filled in the steps
+        of the proof that the book passes over quickly.</p>
+
+        <p><b>The steps of the proof.</b> I explained why (a) forces (b), and which of (a)&ndash;(d) the
+        uniqueness proof uses; the choices in Steps II and III, and why not every open set lies in
+        \(\mathfrak M_F\); the open set \(K_2^c\) behind the additivity on disjoint compact sets, and the
+        compact sets \(H_i\) and the limit in Step IV; and the passage to complex \(f\) in Step X, where
+        \(f\in L^1(\mu)\) follows from \(\int|f|\,d\mu\le\int(|u|+|v|)\,d\mu\).</p>
+
+        <p><b>Regularity, and open sets of \(\mathbb R^k\).</b> In Theorem 2.17 I wrote out why every set
+        in \(\mathfrak M\) is inner regular when \(X\) is \(\sigma\)-compact. For Theorem 2.18 I gave two
+        proofs that every open set in \(\mathbb R^k\) is a countable union of compact sets: with closed
+        rational boxes, and with closed balls with rational centres and radii.</p>
+
+        <p><b>Around these.</b> The sets \(E_i\), \(V_i\) and the functions \(h_if\) in Step X, and the
+        arithmetic of its final estimate; why a \(\sigma\)-compact set is inner regular; and a proof,
+        through the measure \(\theta\) that represents \(f\mapsto\int fh\,d\mu\), that the measure
+        \(dm=h\,d\mu\) on an open set of \(\mathbb R^k\) is regular when \(\mu\) is and
+        \(\int_Kh\,d\mu\lt \infty\) for every compact \(K\).</p>""",
+        used=r"Urysohn's lemma and partitions of unity (Theorem 2.13), the monotone convergence theorem, smooth functions with compact support increasing to the characteristic function of an open set (Rudin, <i>Functional Analysis</i>, p. 150), the density of the rational points in \(\mathbb R^k\).",
+        notes_pages=6, notes_desc=NOTES_STD,
+        ann_pages=6, ann_desc="Pages 41, 43&ndash;44 and 46&ndash;48 of Rudin, with my notes in the margins.",
+    ),
+    dict(
+        anchor="symplectic-group-and-hamiltons-equations",  # link: left-to-the-reader.html#symplectic-group-and-hamiltons-equations
+        slug="symplectic-group-hamiltons-equations", status="complete",
+        title="The Symplectic Group, Canonical Symplectic Forms and Hamilton&rsquo;s Equations",
+        short="The symplectic group and Hamilton&rsquo;s equations",
+        field="Symplectic geometry and Lie groups",
+        src=AMR + ", &sect;5.2, Props. 5.2.13&ndash;5.2.14, and &sect;9.1, Prop. 9.1.6 and Cor. 9.1.7 &middot; 2026",
+        overview=r"""
+        <p>Section 5.2 of Abraham, Marsden and Ratiu introduces the real symplectic group
+        \(Sp(2n,\mathbb R)\) and its Lie algebra, proves the symplectic eigenvalue theorem
+        (Propositions 5.2.13 and 5.2.14), and explains that the symplectic matrices are exactly the linear
+        changes of variables that keep Hamilton's equations in Hamiltonian form. Section 9.1 moves this to
+        manifolds: the canonical forms \(\theta\) and \(\omega=-d\theta\) on a cotangent bundle, symplectic
+        maps and cotangent lifts, and Hamilton's equations \(i_{X_H}\omega=dH\). I proved the statements
+        that the book leaves to the reader.</p>
+
+        <p><b>Symplectic matrices and their eigenvalues.</b> I proved that \(A^T\) is symplectic when \(A\)
+        is. In the symplectic eigenvalue theorem I showed, by reversing the roles of \(\lambda_0\) and
+        \(1/\lambda_0\), that \(1/\lambda_0\) has exactly the multiplicity of \(\lambda_0\), and, by counting
+        the \(2n\) eigenvalues with multiplicity, that \(+1\) and \(-1\) together occur an even number of
+        times. For an infinitesimally symplectic \(A\) I proved that \(\operatorname{trace}A=0\), that
+        \(-\lambda_0\) has the multiplicity of \(\lambda_0\), and, by the same counting, that 0 has even
+        multiplicity.</p>
+
+        <p><b>How Hamilton's equations transform.</b> For a change of variables \(w=f(z)\) whose Jacobian
+        is \(A^T\), I derived \(\operatorname{grad}_zH=A\operatorname{grad}_wH\) and
+        \(\dot w=A^TJA\operatorname{grad}_wH\), so the equations keep Hamilton's form exactly when \(A\) is
+        symplectic. In the book's linear example I showed that \(\operatorname{grad}H(z)=Bz\) and
+        \(H'(w)=H(A^{-1}w)\).</p>
+
+        <p><b>The canonical forms on \(T^*Q\).</b> In a chart I computed
+        \(\theta(x,\alpha)\cdot(e,\beta)=\alpha(e)\) and \(\omega=-d\theta\), and proved that \(\omega\) is
+        weakly nondegenerate, and strongly nondegenerate when the model space \(E\) is reflexive. For
+        cotangent lifts I derived \(p_j=(\partial Q^i/\partial q^j)P_i\).</p>
+
+        <p><b>Isometries, without the inverse metric.</b> For an isometry \(f:Q_1\to Q_2\) of weak
+        (pseudo-)Riemannian metrics, I proved \((Tf)^*\Theta_2=\Theta_1\) from
+        \(T^*f\circ g_2^\flat\circ Tf=g_1^\flat\), so that \(Tf\) is symplectic; the book's proof uses the
+        inverse \(g_2^\sharp\) of the metric. I also explained why \(i_{X_H}\omega=dH\) needs no coordinates,
+        and why a change of the coordinates \(q^i\) keeps the form of Hamilton's equations.</p>
+
+        <p><b>Around these.</b> Why \(\det J=1\), and why \(J\) is a regular value of
+        \(A\mapsto A^TJA\), so that \(Sp(2n,\mathbb R)\) is a closed submanifold of \(GL(2n,\mathbb R)\);
+        and why a strong metric and a reflexive model space make \(\Omega\) strongly nondegenerate.</p>""",
+        used=r"characteristic polynomials and the fundamental theorem of algebra, regular values and submanifolds, the inverse function theorem, the exterior derivative of forms on Banach spaces, the Hahn&ndash;Banach theorem, the canonical map \(E\to E^{**}\) and reflexivity, pull-backs of forms, the Poincar&eacute; lemma.",
+        notes_pages=6, notes_desc=NOTES_STD,
+        ann_pages=7, ann_desc="Pages 314, 316&ndash;317, 319 and 532&ndash;534 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="change-of-variables-formula",  # link: left-to-the-reader.html#change-of-variables-formula
+        slug="change-of-variables", status="complete",
+        title="Differentiable Transformations and the Change of Variables Formula",
+        short="The change of variables formula",
+        field="Measure theory and real analysis",
+        src=RUDIN + ", &sect;&sect;7.23&ndash;7.26 &middot; 2023",
+        overview=r"""
+        <p>Theorem 7.24 of Rudin's <i>Real and Complex Analysis</i> says that a map \(T\) of
+        \(\mathbb R^k\) that is differentiable at \(x\) changes the measure of small balls around \(x\) by
+        the factor \(|\det T'(x)|\). Its proof treats separately the case where \(T'(x)\) is invertible,
+        with a topological lemma (7.23) that comes from Brouwer's fixed point theorem, and the singular
+        case. Theorem 7.26 puts this together into the change of variables formula
+        \(\int_Yf\,dm=\int_X(f\circ T)|J_T|\,dm\), and the book derives from it a formula for a monotone
+        absolutely continuous substitution. I filled in the steps of these proofs.</p>
+
+        <p><b>Lemma 7.23 on any ball.</b> The lemma is stated for the unit ball but used in the proof of
+        Theorem 7.24 for \(B(0,r)\). I extended it to \(B(0,r)\) by rescaling, with
+        \(P(x')=F(rx')/r\).</p>
+
+        <p><b>The singular case of Theorem 7.24.</b> When \(A=T'(0)\) is not one-to-one, I constructed the
+        set \(E_\eta\) of the points within \(\eta\) of \(A(B(0,1))\) with \(m(E_\eta)\lt \varepsilon\): the
+        compact set \(A(\overline B(0,1))\) has measure 0, so the outer regularity of Lebesgue measure
+        gives an open \(V\supset A(\overline B(0,1))\) with \(m(V)\lt \varepsilon\), and \(\eta\) can be the
+        distance from \(A(\overline B(0,1))\) to the complement of \(V\). Then I proved
+        \(m(E)\lt \varepsilon r^k\) by scaling \(E\) by \(1/r\) into \(E_\eta\). I also derived the estimate
+        \(|F(x)-x|\lt \varepsilon|x|\) of the invertible case from the definition of the derivative.</p>
+
+        <p><b>A monotone absolutely continuous substitution.</b> For
+        \(\int_\alpha^\beta f(t)\,dt=\int_a^bf(\varphi(x))\varphi'(x)\,dx\), I checked every hypothesis of
+        Theorem 7.26 for \(T=\varphi\) on \(X=V-Z-\Omega\), where \(Z\) is the null set on which
+        \(\varphi'\) does not exist and \(\Omega\) the union of the segments on which \(\varphi\) is
+        constant: \(X\) is measurable, \(\varphi\) is one-to-one and differentiable on \(X\), and
+        \(m(\varphi(V-X))=0\), because an absolutely continuous function maps null sets to null sets (7.18)
+        and \(\varphi(\Omega)\) is countable.</p>
+
+        <p><b>Around these.</b> The steps of the proof of Lemma 7.23; why \(T(B(x,r))\) is
+        \(\sigma\)-compact and so measurable; and the inclusions
+        \(B(0,(1-\varepsilon)r)\subset F(B(0,r))\subset B(0,(1+\varepsilon)r)\) in the invertible
+        case.</p>""",
+        used=r"Brouwer's fixed point theorem, the outer regularity of Lebesgue measure (Theorem 2.17), the positive distance from a compact set to a disjoint closed set, the behaviour of Lebesgue measure under dilations, absolutely continuous functions mapping null sets to null sets (7.18).",
+        notes_pages=4, notes_desc=NOTES_STD,
+        ann_pages=3, ann_desc="Pages 151, 152 and 156 of Rudin, with my notes in the margins.",
+    ),
+    dict(
+        anchor="differentiation-of-measures-and-ftc",  # link: left-to-the-reader.html#differentiation-of-measures-and-ftc
+        slug="differentiation-of-measures-ftc", status="complete",
+        title="Differentiation of Measures and the Fundamental Theorem of Calculus",
+        short="Differentiation of measures and the FTC",
+        field="Measure theory and real analysis",
+        src=RUDIN + ", &sect;&sect;7.3&ndash;7.21 &middot; 2023",
+        overview=r"""
+        <p>Chapter 7 of Rudin's <i>Real and Complex Analysis</i> differentiates measures with respect to
+        Lebesgue measure. The maximal function and its weak-type inequality (Theorem 7.4) lead to Lebesgue's
+        differentiation theorem, to metric density (7.12), and to the easy half of the fundamental theorem
+        of calculus. Then 7.16 asks when \(f(x)-f(a)=\int_a^xf'(t)\,dt\) holds, with a Cantor-type function
+        for which it fails, and Theorem 7.21 proves it when \(f'\) exists at every point and is in \(L^1\).
+        I filled in the steps of these arguments.</p>
+
+        <p><b>Metric density.</b> I proved that no set \(E\subset\mathbb R^1\) satisfies
+        \(\varepsilon\lt m(E\cap I)/m(I)\lt 1-\varepsilon\) for every segment \(I\): almost every point has
+        metric density 0 or 1, and around such a point one of the two inequalities fails for small
+        \(I\).</p>
+
+        <p><b>The Cantor-type function.</b> I computed \(\int_Ig_{n+1}=2^{-n}\) on each interval \(I\) of
+        \(E_n\), explained why \(f_{n+1}=f_n\) off \(E_n\), and found by cases that
+        \(|f_n-f_{n+1}|\le2^{-n-1}\), which is sharper than the book's bound. I extended the book's
+        estimate (7) to \(|f_n-f_{n+2}|\lt 3\cdot2^{-n}\), \(|f_n-f_{n+3}|\lt 3.5\cdot2^{-n}\), and so on, so
+        that \((f_n)\) is uniformly Cauchy and converges uniformly to a nondecreasing \(f\).</p>
+
+        <p><b>When the fundamental theorem of calculus holds.</b> I put together exactly when
+        \(f(x)-f(a)=\int_a^xf'\) holds or fails: a continuous \(f'\) everywhere is enough; differentiability
+        everywhere is not, and neither is differentiability almost everywhere with \(f'\in L^1\); and the
+        formula holds exactly when \(f\) is absolutely continuous. In Theorem 7.21 I explained the choice of
+        \(\delta_x\): \(\{g>f'(x)\}\) is open because \(g\) is lower semicontinuous, and the difference
+        quotient stays below \(f'(x)+\eta\) near \(x\) because \(f'(x)\) exists.</p>
+
+        <p><b>Around these.</b> Why the proof of Theorem 7.4 works as well for a \(\sigma\)-finite regular
+        positive measure, and why the regularity of Lebesgue measure lets one take the supremum over compact
+        sets; why the characteristic function of \(E\) may be used for metric density; and why
+        \(m(E_n)=\delta_n\).</p>""",
+        used=r"the covering lemma 7.3, lower semicontinuity of the maximal function, the regularity of Lebesgue measure (Theorem 2.18), Lebesgue points, uniformly Cauchy sequences, the Vitali&ndash;Carath&eacute;odory theorem (Theorem 2.25), absolute continuity.",
+        notes_pages=4, notes_desc=NOTES_STD,
+        ann_pages=5, ann_desc="Pages 137, 141, 144&ndash;145 and 149 of Rudin, with my notes in the margins.",
+    ),
+    dict(
+        anchor="product-measures",  # link: left-to-the-reader.html#product-measures
+        slug="product-measures", status="complete",
+        title="Product Measures: Completion, Convolution and Distribution Functions",
+        short="Product measures",
+        field="Measure theory",
+        src=RUDIN + ", Ch. 8, Thms. 8.11&ndash;8.18 &middot; 2025",
+        overview=r"""
+        <p>Chapter 8 of Rudin's <i>Real and Complex Analysis</i> builds product measures and proves
+        Fubini's theorem. The product \(m_1\times m_1\) is not complete, and its completion is Lebesgue
+        measure \(m_2\) (Theorem 8.11); Fubini's theorem survives the completion, with sections that are
+        measurable only almost everywhere (Theorem 8.12). Two applications follow: the convolution of two
+        \(L^1\) functions is in \(L^1\) (Theorem 8.14), and integrals of \(\varphi\circ f\) can be computed
+        from the distribution function \(\mu\{f>t\}\) (Theorem 8.16), which gives the
+        Hardy&ndash;Littlewood maximal theorem in \(L^p\) (Theorem 8.18). I filled in the steps that the book
+        passes over.</p>
+
+        <p><b>\(m_k\) is the completion of \(m_r\times m_s\).</b> I proved that \(E\times\mathbb R^s\) is
+        Lebesgue measurable for every measurable \(E\subset\mathbb R^r\), by trapping it between an
+        \(F_\sigma\) and a \(G_\delta\) set; that \(m_r\times m_s\) is translation invariant and agrees with
+        \(m_k\) on \(k\)-cells; and that \(\mathfrak M_k\) adds only sets of measure zero to
+        \(\mathfrak M_r\times\mathfrak M_s\).</p>
+
+        <p><b>Fubini's theorem for completed products.</b> I explained why the section \(h_x\) is measurable
+        for almost every \(x\) when \(h=0\) almost everywhere, and why the iterated and double integrals of
+        \(f\) are those of an \(\mathscr S\times\mathscr T\)-measurable \(g\) equal to \(f\) almost
+        everywhere, through simple functions.</p>
+
+        <p><b>Convolution through measurable versions.</b> I followed the proof of Theorem 8.14 with
+        Theorem 8.12: \(F(x,y)=f(x-y)g(y)\) has an \(\mathscr S\times\mathscr T\)-measurable version with
+        the same double integral, the iterated integral is finite, so \(F\in L^1(\mathbb R^2)\), and
+        \(h(x)=\int F_x\,dm\) is in \(L^1(\mathbb R^1)\) in the sense of measurable extensions.</p>
+
+        <p><b>Distribution functions.</b> I proved that the set \(E=\{(x,t):f(x)>t\}\) in the proof of
+        Theorem 8.16 is measurable, as a countable union of measurable rectangles built from the simple
+        functions of Theorem 1.17, and that a distribution function, being monotonic, is Borel
+        measurable.</p>
+
+        <p><b>Around these.</b> Why \(\|Mf\|_\infty\le\|f\|_\infty\) (8.17); why the estimate (1) in the
+        proof of Theorem 8.18 applies to \(g_t\); and the Borel versions of \(f\) and \(g\) in the proof of
+        Theorem 8.14.</p>""",
+        used=r"the completion of a measure (1.36), the \(F_\sigma\) and \(G_\delta\) description of Lebesgue measurable sets (2.20), translation-invariant measures on \(\mathbb R^k\) (2.20), Fubini's theorem (8.8), simple functions increasing to a measurable function (1.17), H&ouml;lder's inequality.",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=5, ann_desc="Pages 168&ndash;169 and 171&ndash;173 of Rudin, with my notes in the margins.",
+    ),
+    dict(
+        anchor="fiber-bundles",  # link: left-to-the-reader.html#fiber-bundles
+        slug="fiber-bundles", status="complete", corrects=True,
+        title="Fiber Bundles: Charts, the Klein Bottle, Path Lifting and Contractible Bases",
+        short="Fiber bundles",
+        field="Differential geometry and topology (fiber bundles)",
+        src=AMR + ", &sect;3.4, Thm. 3.4.30 and Supplement 3.4B &middot; 2025",
+        overview=r"""
+        <p>Section 3.4 of Abraham, Marsden and Ratiu defines locally trivial fiber bundles
+        (Definition 3.4.27), gives a fiber bundle its manifold structure from bijective charts
+        (Proposition 3.4.28), discusses examples including the Klein bottle (3.4.29), proves the path
+        lifting theorem (Theorem 3.4.30), and shows in Supplement 3.4B that every fiber bundle over a
+        contractible base is trivial (Theorem 3.4.35). I proved the steps that the book leaves out.</p>
+
+        <p class="fix"><b>Correction to the book.</b> Theorem 3.4.30 says that the lift \(\tilde c\) of a
+        path \(c\) with \(\tilde c(0)=c_0\) is unique. It is not, as soon as the typical fiber \(F\) has
+        nonconstant paths: the proof builds the lift from pieces \(\tilde c_i(t)=\chi_i^{-1}(c(t),f_i)\) with
+        each \(f_i\) constant, and replacing the \(f_i\) by paths \(f_i(t)\) in \(F\), chosen so that the
+        pieces still join up, gives other lifts.</p>
+
+        <p><b>The manifold structure.</b> I showed that each fiber \(E_b=\pi^{-1}(b)\) is closed, because
+        points are closed in \(B\) and \(\pi\) is continuous; explained why the \(C^k\) structure that the
+        fiber bundle charts give \(E\) is unique under condition (ii) of Proposition 3.4.28; and showed how
+        charts of \(B\) and \(F\) give charts of \(E\).</p>
+
+        <p><b>The Klein bottle.</b> I worked out what happens along its two coordinates: a full turn in
+        \(b\) comes back to the same point, while a full turn in \(a\) sends \([a,b]\) to \([a,-b]\), a
+        reflection of the fiber. This twist is the reason \(K\) is not the trivial bundle
+        \(S^1\times S^1\) (Exercise 3.4-16).</p>
+
+        <p><b>Path lifting and connectedness.</b> I explained how the intervals \([t_i,t_{i+1}]\) in the
+        proof of Theorem 3.4.30 are chosen; why the case \(k=0\) of Corollary 3.4.31 needs pathwise
+        connected \(B\) and \(F\); and why for \(k\ge1\) connectedness is enough: manifolds are locally
+        pathwise connected, so connected ones are pathwise connected (Proposition 1.6.7).</p>
+
+        <p><b>Bundles over contractible bases.</b> I followed Lemmas 3.4.32&ndash;3.4.34 and
+        Theorem 3.4.35: how the trivializations are modified to agree on \(B\times\{0\}\); why \(E\) is
+        isomorphic to the pull-back \(\chi^*(B\times\{0\}\times F)\), and so trivial; and why, for a
+        contraction \(h\), the pull-back \(h^*E\) restricts to a trivial bundle over \(B\times\{0\}\) and to
+        \(E\) over \(B\times\{1\}\).</p>
+
+        <p><b>Around these.</b> The case \(k=0\) of Definition 3.4.27; the easy direction of
+        Example 3.4.29(C), that a trivial vector bundle is a trivial fiber bundle; and why Lemma 3.4.32 is
+        not a local statement.</p>""",
+        used=r"continuous images of connected sets and local path-connectedness of manifolds (Propositions 1.6.4 and 1.6.7), fiber bundle maps and pull-back bundles (Exercise 3.4-15), homotopies and contractible spaces.",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=5, ann_desc="Pages 166&ndash;167 and 169&ndash;171 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="tensor-fields-as-multilinear-maps",  # link: left-to-the-reader.html#tensor-fields-as-multilinear-maps
+        slug="tensor-fields-multilinear-maps", status="complete", corrects=True,
+        title="Tensor Fields as Multilinear Maps, and Strong Riemannian Metrics",
+        short="Tensor fields as multilinear maps",
+        field="Differential geometry (tensor fields and Riemannian metrics)",
+        src=AMR + ", &sect;6.2, Def. 6.2.12 and Prop. 6.2.20 &middot; 2026",
+        overview=r"""
+        <p>Section 6.2 of Abraham, Marsden and Ratiu defines tensor fields on a manifold as smooth sections
+        of the tensor bundles, introduces weak and strong (pseudo-)Riemannian metrics (Definition 6.2.12),
+        and in Proposition 6.2.20 identifies tensor fields with the maps on one-forms and vector fields that
+        are multilinear over the ring \(\mathcal F(M)\) of smooth functions. I proved what the book states
+        without proof, and found what Proposition 6.2.20 needs on a Banach manifold.</p>
+
+        <p class="fix"><b>Correction to the book.</b> The proof of Proposition 6.2.20 uses that
+        \(\ell(\alpha^1,\dots,X_s)(m)\) depends only on the values of the fields at \(m\). In finite
+        dimensions this follows from \(\mathcal F(M)\)-linearity, because locally
+        \(X=X^i\,\partial/\partial x^i\); for a manifold modelled on an infinite-dimensional Banach space the
+        book's argument does not give it. So the isomorphism holds for the \(\mathcal F(M)\)-multilinear maps
+        with this property, which in finite dimensions are all of them.</p>
+
+        <p><b>Tensor fields are \(\mathcal F(M)\)-multilinear.</b> I showed both directions: a tensor field
+        is multilinear over \(C^\infty(M)\), and a smooth map on \(T^*M\times\cdots\times TM\) that is
+        multilinear over \(C^\infty(M)\) is a tensor field; and why \(t(\alpha^1,\dots,X_s)\) is smooth
+        (Proposition 6.2.11), from the Leibniz rule.</p>
+
+        <p><b>A strong Riemannian metric makes \(T_mM\) a Hilbert space.</b> The book remarks that a strong
+        Riemannian manifold is modelled on a Hilbertizable space. I proved it: the norm
+        \(|\!|\!|x|\!|\!|=\|g(m)(x,\cdot)\|\) is equivalent to the norm of \(T_mM\), because
+        \(v\mapsto g(m)(v,\cdot)\) is an isomorphism of Banach spaces, and the inner product norm
+        \(g(m)(x,x)^{1/2}\) is equivalent to \(|\!|\!|\cdot|\!|\!|\), by the Cauchy&ndash;Schwarz inequality
+        and the continuity of \(g(m)\).</p>
+
+        <p><b>Proposition 6.2.20 in my own way.</b> I built the tensor field \(t\) from \(\ell\) with a chart
+        chosen at each point and fields that are constant in it near the point; showed that \(t(m)\) is
+        well defined by a bump function argument, and that \(t\) is smooth by Proposition 3.4.3. I also
+        worked out the \(C^k\) version, and why maps that are localizable do not need a smooth norm on the
+        model space.</p>
+
+        <p><b>Around these.</b> Why the matrices of a change of coordinates are invertible and unique, and
+        why raising and lowering indices needs a strong metric.</p>""",
+        used=r"dual norms and the equivalence of norms (2.1.9), the Banach isomorphism theorem, the Cauchy&ndash;Schwarz inequality, bump functions on a model space with a smooth norm, local vector bundle maps (Proposition 3.4.3).",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=4, ann_desc="Pages 352&ndash;353 and 357&ndash;358 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="manifolds-with-boundary-and-boundary-orientation",  # link: left-to-the-reader.html#manifolds-with-boundary-and-boundary-orientation
+        slug="boundary-points-boundary-orientation", status="complete", corrects=True,
+        title="Manifolds with Boundary and Stokes&rsquo; Theorem: Boundary Points and the Boundary Orientation",
+        short="Boundary points and the boundary orientation",
+        field="Differential geometry (manifolds with boundary)",
+        src=AMR + ", &sect;8.2, Defs. 8.2.1&ndash;8.2.7 and Thm. 8.2.8 &middot; 2025",
+        overview=r"""
+        <p>Section 8.2 of Abraham, Marsden and Ratiu prepares and proves Stokes' theorem
+        \(\int_{\partial M}\alpha=\int_Md\alpha\) (Theorem 8.2.8): half-spaces of a Banach space and smooth
+        maps on them (Definitions 8.2.1 and 8.2.2), manifolds with boundary (Definition 8.2.5), and the
+        orientation that the boundary inherits from \(M\) (Definition 8.2.7). I filled in the steps that the
+        book leaves out, and corrected one of its remarks.</p>
+
+        <p class="fix"><b>Correction to the book.</b> For an open set \(U\) of the half-space
+        \(E_\lambda=\{\lambda\ge0\}\), the book defines \(\partial U=U\cap\ker\lambda\) and remarks that it is
+        the topological boundary of \(U\) intersected with that of \(E_\lambda\). I computed that
+        intersection: it is \(\operatorname{cl}(U)\cap\ker\lambda\), which can contain points that are not in
+        \(U\). So the remark holds only when \(\operatorname{cl}(U)\cap\ker\lambda\subset U\).</p>
+
+        <p><b>Smooth maps at boundary points.</b> I showed why the derivative of a smooth map at a boundary
+        point does not depend on the extension used to define it, and filled in the isomorphism
+        \(S_f(y,t)=y+tf\) of \(\ker\mu\oplus\mathbb R\) onto \(F\) in Lemma 8.2.3, and the sequence in
+        Lemma 8.2.4.</p>
+
+        <p><b>Manifolds with boundary.</b> I proved that \(\operatorname{cl}(\operatorname{Int}M)=M\), so
+        that \(\partial M\) is the topological boundary of \(\operatorname{Int}M\), and that the tangent space
+        at a boundary point is all of \(E\), not \(E_\lambda\) or \(\ker\lambda\).</p>
+
+        <p><b>The boundary orientation and Stokes' theorem.</b> I showed that the boundary orientation does
+        not depend on the chart or on the outward vector chosen; explained why the fundamental theorem of
+        calculus is applied on each side of 0, and where the sign \((-1)^n\) comes from; and built the
+        outward unit normal of Corollary 8.2.10 by Gram&ndash;Schmidt,
+        \(v=-\partial_n-\sum g^{ij}g(-\partial_n,\partial_i)\,\partial_j\) and
+        \(n=v/\sqrt{g(v,v)}\), which shows that it is smooth.</p>
+
+        <p><b>Around these.</b> Why the model spaces of \(\operatorname{Int}M\) and \(\partial M\) are \(E\)
+        and \(\ker\lambda\), so that \(\dim\partial M=n-1\) for any \(\lambda\); and why only one term of
+        \(\alpha\) survives on \(\partial U\) in the proof of Stokes' theorem.</p>""",
+        used=r"closures and boundaries in the relative topology, the Banach isomorphism theorem, the inverse function theorem, orientations of bases through wedge products, the fundamental theorem of calculus, the Gram&ndash;Schmidt process for a Riemannian metric.",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=5, ann_desc="Pages 458&ndash;460 and 463&ndash;464 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
+    dict(
+        anchor="baire-open-mapping-and-fourier-series",  # link: left-to-the-reader.html#baire-open-mapping-and-fourier-series
+        slug="baire-open-mapping-fourier-divergence", status="complete",
+        title="Baire&rsquo;s Theorem, the Open Mapping Theorem and Divergence of Fourier Series",
+        short="Baire, open mapping and Fourier series",
+        field="Functional analysis and Fourier analysis",
+        src=RUDIN + ", Ch. 5, Thms. 5.6&ndash;5.14 &middot; 2022",
+        overview=r"""
+            <p>Chapter 5 of Rudin's <i>Real and Complex Analysis</i> derives from Baire's theorem (5.6) the
+            Banach&ndash;Steinhaus theorem (5.8) and the open mapping theorem (5.9&ndash;5.10), and applies them:
+            the Fourier series of the functions in a dense \(G_\delta\) subset of \(C(T)\) diverge on a dense
+            \(G_\delta\) set of points (5.12), and no countable dense set is a \(G_\delta\) (5.13). I filled in the
+            steps of these proofs, partly on handwritten pages.</p>
+
+            <p><b>Baire's theorem.</b> I showed that a set is dense exactly when it has a point in every nonempty
+            open set, and filled in the choice of the balls in the proof.</p>
+
+            <p><b>Nowhere dense and somewhere dense sets.</b> I proved the basic facts about nowhere dense sets
+            and their complements, derived the category theorem from Baire's theorem, and proved on two
+            handwritten pages that a set is nowhere dense exactly when it is not somewhere dense, that is, when
+            there is no nonempty open \(O\) with \(\operatorname{cl}(S\cap O)=\operatorname{cl}(O)\). The open
+            mapping theorem uses this: some \(\Lambda(kU)\) is not nowhere dense, so its closure contains an open
+            set.</p>
+
+            <p><b>Banach&ndash;Steinhaus and the open mapping theorem.</b> I explained why
+            \(\varphi(x)=\sup_\alpha\|\Lambda_\alpha x\|\) is lower semicontinuous, the series
+            \(x=\sum x_n\) with \(\|x\|\lt 1+\epsilon\) that finishes the open mapping theorem, and the bound
+            \(\|\Lambda^{-1}\|\le1/\delta\).</p>
+
+            <p><b>Divergence of Fourier series.</b> To show that \(\|\Lambda_n\|=\|D_n\|_1\), I built continuous
+            functions \(f_j\) with \(-1\le f_j\le1\) and \(f_j\to g\) almost everywhere, where \(g=\pm1\)
+            according to the sign of \(D_n\), from the Fej&eacute;r means of \(g\); justified the dominated
+            convergence step; and explained why the set where \(s^*(f;x)=\infty\) is a \(G_\delta\).</p>
+
+            <p><b>Countable dense sets are not \(G_\delta\).</b> On a handwritten page I proved that a finite set
+            is nowhere dense in a space without isolated points, so that the sets \(W_n\) in the proof of
+            Theorem 5.13 are dense and open.</p>
+
+            <p><b>Around these.</b> The Riemann&ndash;Lebesgue lemma (5.14).</p>""",
+        used=r"Baire's theorem, lower semicontinuity of suprema of continuous functions, absolutely convergent series in Banach spaces, Fej&eacute;r means and their convergence, the dominated convergence theorem, the Dirichlet kernel.",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=9, ann_desc="Pages 97&ndash;100 and 102&ndash;103 of Rudin with my notes, and three handwritten pages: two on somewhere dense sets and one for Theorem 5.13.",
+    ),
+    dict(
+        anchor="cauchy-theorem-local-and-global",  # link: left-to-the-reader.html#cauchy-theorem-local-and-global
+        slug="cauchy-theorem-local-global", status="complete",
+        title="Cauchy&rsquo;s Theorem, Local and Global",
+        short="Cauchy&rsquo;s theorem, local and global",
+        field="Complex analysis",
+        src=RUDIN + ", Thms. 10.12&ndash;10.16, 10.35, 10.37 and 10.40 &middot; 2023",
+        overview=r"""
+            <p>Chapter 10 of Rudin's <i>Real and Complex Analysis</i> proves Cauchy's theorem first locally, for
+            a triangle by Goursat's subdivision (Theorem 10.13) and then in a convex set (10.14&ndash;10.15), and
+            then globally: if a cycle \(\Gamma\) in \(\Omega\) winds zero times around every point outside
+            \(\Omega\), then \(\int_\Gamma f=0\) for every \(f\in H(\Omega)\) (Theorem 10.35, proved with
+            Liouville's theorem). It also shows how the index jumps across a path (10.37) and that it does not
+            change under homotopy (10.40). I filled in the steps of these proofs.</p>
+
+            <p><b>Path integrals.</b> I explained why \(\int_\gamma f(z)\,dz\) is a Riemann integral that equals
+            the Lebesgue integral, so that the properties of both can be used.</p>
+
+            <p><b>Cauchy's theorem for a triangle.</b> I proved that the nested triangles
+            \(\Delta\supset\Delta_1\supset\Delta_2\supset\cdots\) have exactly one common point \(z_0\); explained
+            why the integral of the linear part \(f(z_0)+f'(z_0)(z-z_0)\) vanishes, as the derivative of an entire
+            function; and how the exceptional point \(p\) is handled.</p>
+
+            <p><b>The global Cauchy theorem.</b> I filled in the continuity of
+            \(h(z)=\frac1{2\pi i}\int_\Gamma g(z,w)\,dw\) by uniform continuity, the removable singularity of
+            \(g(\cdot,w)\), the holomorphy of \(h_1\), and why the entire function \(\varphi\) is bounded, so that
+            Liouville's theorem applies.</p>
+
+            <p><b>The index jump.</b> In Theorem 10.37 I explained the paths \(C\), \(f\), \(g\) and \(h\) and the
+            regions they bound, and why the disc \(D(2a-\zeta;2r)\) contains the closed disc
+            \(\overline D(a;r)\) except the point \(\zeta\), which gives \(\operatorname{Ind}_g(a-bi)=0\).</p>
+
+            <p><b>Homotopy.</b> I showed that \(\Omega\)-homotopic curves lie in one component of \(\Omega\);
+            explained the polygonal paths \(\gamma_k\) and the inequality \(|\alpha-\gamma_k(s)|>\epsilon\) in the
+            proof of Theorem 10.40; and showed that its condition \(\alpha\notin\Omega\) can be relaxed to
+            \(\alpha\notin H(I^2)\), by replacing \(\Omega\) with \(\Omega-\{\alpha\}\).</p>
+
+            <p><b>Around these.</b> Why \(\int_\gamma z^n\,dz=0\) needs \(0\notin\gamma^*\) for negative \(n\);
+            Theorems 10.14 and 10.15; and why the inequality in Lemma 10.39 must be strict.</p>""",
+        used=r"Riemann and Lebesgue integrals, nested compact sets, uniform continuity on compact sets, Morera's theorem, removable singularities (Theorem 10.20), Liouville's theorem, the index on the components of the complement of a path (Theorem 10.10), connectedness of open sets in the plane.",
+        notes_pages=5, notes_desc=NOTES_STD,
+        ann_pages=10, ann_desc="Pages 201, 205&ndash;207 and 218&ndash;223 of Rudin, with my notes in the margins.",
+    ),
+    dict(
+        anchor="volume-forms-and-haar-measure",  # link: left-to-the-reader.html#volume-forms-and-haar-measure
+        slug="volume-forms-haar-measure", status="complete", corrects=True,
+        title=r"Volume Forms and Haar Measure: the Lemma \(i_X\mu=*X^\flat\) and the Modular Function",
+        short="Volume forms and Haar measure",
+        field="Differential geometry and Lie groups",
+        src=AMR + ", &sect;7.5, Lemma 7.5.22 and Props. 7.5.23 and 7.5.25 &middot; 2026",
+        overview=r"""
+            <p>The end of Section 7.5 of Abraham, Marsden and Ratiu treats the volume form and the
+            \(\alpha\)-densities of a pseudo-Riemannian manifold, the Hodge star and the codifferential, the lemma
+            \(i_X\mu=*X^\flat\) (7.5.22) that gives the divergence formula \(\operatorname{div}X=-\delta X^\flat\)
+            (7.5.23), and Haar measure on Lie groups (7.5.25). I proved the lemma in full and worked out the
+            modular function.</p>
+
+            <p class="fix"><b>Corrections to the book.</b> In the proof of Lemma 7.5.22 the book writes
+            \(\sqrt{g(X(x),X(x))}\); for an indefinite metric it must be \(\sqrt{|g(X(x),X(x))|}\).
+            Proposition 7.5.25 needs \(G\) connected as well as compact: in general
+            \(R_g^*\mu=c(g)\mu\) with \(c(g)=\det(\operatorname{Ad}_{g^{-1}})\), and connectedness makes
+            \(c(g)\) positive, so that \(R_g\) preserves orientation and integration gives \(c(g)=1\).</p>
+
+            <p><b>The lemma \(i_X\mu=*X^\flat\).</b> The book's proof uses an orthonormal basis adapted to
+            \(X(x)\), which does not exist when \(X(x)\) is a null vector. I proved the lemma in two separate
+            ways: for \(g(X(x),X(x))\ne0\) with such a basis, and for null \(X(x)\) by a permutation computation
+            in an arbitrary orthonormal basis. I also showed why equality on \((v_2,\dots,v_n)\) gives equality
+            on all inputs.</p>
+
+            <p><b>The divergence formula.</b> I wrote out the steps of Proposition 7.5.23: Cartan's formula and
+            \(d\mu=0\) give \(L_X\mu=d\,i_X\mu=d*X^\flat\), and \(*\) acts on the function \(\delta X^\flat\)
+            pointwise.</p>
+
+            <p><b>Haar measure and the modular function.</b> I proved that the left-invariant volume form is
+            unique up to a constant, and that its right translates are again left invariant, so that
+            \(R_g^*\mu=c(g)\mu\); and I computed \(c(g)=\det(\operatorname{Ad}_{g^{-1}})\) from
+            \(T_eR_g=T_eL_g\circ\operatorname{Ad}_{g^{-1}}\). For \(G\) compact and connected, \(c(g)>0\), and
+            integration over \(G\) gives \(c=1\), so \(\mu\) is right invariant.</p>
+
+            <p><b>Around these.</b> Why the \(\alpha\)-density is unique, and smooth on any \(M\), orientable or
+            not; and the invariance of integrals under translations.</p>""",
+        used=r"orthonormal bases for indefinite metrics, antisymmetrization and the wedge product (Proposition 7.2.10), the Hodge star on a basis (7.2.6), permutations and their signs, Cartan's formula, the adjoint representation, the change of variables formula (8.1.7), connectedness.",
+        notes_pages=4, notes_desc=NOTES_STD,
+        ann_pages=3, ann_desc="Pages 441&ndash;443 of Abraham&ndash;Marsden&ndash;Ratiu, with my notes in the margins.",
+    ),
 ]
 
 STATUS = {"complete": ("complete", "Complete"), "attempt": ("partial", "Attempt")}
