@@ -2168,6 +2168,10 @@ READER = r"""    <h1>Left to the Reader (Math)</h1>
     argument fails. Each entry has a short overview, my typeset notes, and the book
     pages with my annotations.</p>
 
+    <p><b>In each entry, the first document sets out my work in an organized, typeset form; the second
+    is the original, the book&rsquo;s own pages, where I did that work in text boxes and, at times, on
+    handwritten pages.</b></p>
+
     <div class="legend-row">
       <div class="legend">
         <span><span class="chip complete">Complete</span> completed proof</span>
